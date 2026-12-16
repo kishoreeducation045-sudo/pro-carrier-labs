@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
+import { isAdminEmail } from "@/lib/utils";
 
 export async function GET() {
   try {
@@ -29,12 +31,25 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
+    const { data: userProfile } = await adminSupabase
+      .from("users")
+      .select("role")
+      .eq("id", user.id)
+      .single();
+
+    const isAdmin =
+      ["admin", "super_admin", "course_admin", "content_manager"].includes(userProfile?.role) ||
+      isAdminEmail(user.email);
+    if (!isAdmin) {
+      return NextResponse.json({ error: "Forbidden: Admin privileges required" }, { status: 403 });
+    }
+
     const body = await request.json();
     const { settings } = body; // Array of { key, value, label }
 
     if (Array.isArray(settings)) {
       for (const item of settings) {
-        await adminSupabase
+        const { error: upsertError } = await adminSupabase
           .from("site_settings")
           .upsert(
             {
@@ -46,8 +61,14 @@ export async function POST(request: NextRequest) {
             },
             { onConflict: "key" }
           );
+        if (upsertError) throw upsertError;
       }
     }
+
+    revalidatePath("/", "layout");
+    revalidatePath("/");
+    revalidatePath("/workshops");
+    revalidatePath("/admin/site-settings");
 
     return NextResponse.json({ success: true, message: "Site settings updated" });
   } catch (error: any) {

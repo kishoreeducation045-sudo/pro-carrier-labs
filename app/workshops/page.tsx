@@ -4,7 +4,8 @@ import Footer from "@/components/marketing/Footer";
 import { createAdminClient } from "@/lib/supabase/server";
 import { Clock, ArrowRight, CheckCircle2 } from "lucide-react";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 interface WorkshopItem {
   id: string;

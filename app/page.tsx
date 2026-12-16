@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createClient, createAdminClient } from "@/lib/supabase/server";
 import Navbar from "@/components/marketing/Navbar";
 import HeroSection from "@/components/marketing/HeroSection";
 import FeaturedCohort from "@/components/marketing/FeaturedCohort";
@@ -11,17 +11,19 @@ import FAQSection from "@/components/marketing/FAQSection";
 import Footer from "@/components/marketing/Footer";
 import FloatingCTA from "@/components/marketing/FloatingCTA";
 
-// Revalidate every 60s — admin changes show quickly without redeploy
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 async function getHomeData() {
   try {
-    const supabase = await createClient();
+    const supabase = process.env.SUPABASE_SERVICE_ROLE_KEY
+      ? await createAdminClient()
+      : await createClient();
 
     // Cohort settings (featured live session)
     const { data: cohort } = await supabase
       .from("cohort_settings")
-      .select("*, courses(title)")
+      .select("*")
       .eq("is_active", true)
       .order("created_at", { ascending: false })
       .limit(1)

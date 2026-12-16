@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
+import { isAdminEmail } from "@/lib/utils";
 
 export async function GET() {
   try {
@@ -28,6 +30,19 @@ export async function POST(request: NextRequest) {
 
     if (authError || !user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const { data: userProfile } = await adminSupabase
+      .from("users")
+      .select("role")
+      .eq("id", user.id)
+      .single();
+
+    const isAdmin =
+      ["admin", "super_admin", "course_admin", "content_manager"].includes(userProfile?.role) ||
+      isAdminEmail(user.email);
+    if (!isAdmin) {
+      return NextResponse.json({ error: "Forbidden: Admin privileges required" }, { status: 403 });
     }
 
     const body = await request.json();
@@ -105,6 +120,11 @@ export async function POST(request: NextRequest) {
       result = data;
     }
 
+    revalidatePath("/", "layout");
+    revalidatePath("/");
+    revalidatePath("/workshops");
+    revalidatePath("/admin/courses");
+
     return NextResponse.json({ success: true, course: result });
   } catch (error: any) {
     console.error("Error creating/updating course:", error);
@@ -126,14 +146,15 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    // Verify admin role
     const { data: userProfile } = await adminSupabase
       .from("users")
       .select("role")
       .eq("id", user.id)
       .single();
 
-    const isAdmin = ["admin", "super_admin", "course_admin"].includes(userProfile?.role);
+    const isAdmin =
+      ["admin", "super_admin", "course_admin", "content_manager"].includes(userProfile?.role) ||
+      isAdminEmail(user.email);
     if (!isAdmin) {
       return NextResponse.json({ error: "Forbidden: Admin privileges required" }, { status: 403 });
     }
@@ -164,6 +185,11 @@ export async function DELETE(request: NextRequest) {
       .eq("id", id);
 
     if (deleteError) throw deleteError;
+
+    revalidatePath("/", "layout");
+    revalidatePath("/");
+    revalidatePath("/workshops");
+    revalidatePath("/admin/courses");
 
     return NextResponse.json({ success: true, message: "Course deleted successfully" });
   } catch (error: any) {

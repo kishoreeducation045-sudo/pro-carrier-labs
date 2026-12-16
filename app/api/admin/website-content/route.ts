@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
+import { isAdminEmail } from "@/lib/utils";
 
 interface SettingRow {
   key: string;
@@ -47,7 +49,9 @@ export async function POST(request: NextRequest) {
       .eq("id", user.id)
       .single();
 
-    const isAdmin = ["admin", "super_admin", "course_admin"].includes(userProfile?.role);
+    const isAdmin =
+      ["admin", "super_admin", "course_admin", "content_manager"].includes(userProfile?.role) ||
+      isAdminEmail(user.email);
     if (!isAdmin) {
       return NextResponse.json({ error: "Forbidden: Admin privileges required" }, { status: 403 });
     }
@@ -248,6 +252,11 @@ export async function POST(request: NextRequest) {
 
       if (upsertError) throw upsertError;
     }
+
+    revalidatePath("/", "layout");
+    revalidatePath("/");
+    revalidatePath("/workshops");
+    revalidatePath("/admin/website-content");
 
     return NextResponse.json({ success: true, message: "Website content saved successfully" });
   } catch (error: unknown) {

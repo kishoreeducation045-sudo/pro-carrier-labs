@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
+import { isAdminEmail } from "@/lib/utils";
 
 export async function GET() {
   try {
@@ -42,7 +44,9 @@ export async function POST(request: NextRequest) {
       .eq("id", user.id)
       .single();
 
-    const isAdmin = ["admin", "super_admin", "course_admin"].includes(userProfile?.role);
+    const isAdmin =
+      ["admin", "super_admin", "course_admin", "content_manager"].includes(userProfile?.role) ||
+      isAdminEmail(user.email);
     if (!isAdmin) {
       return NextResponse.json({ error: "Forbidden: Admin required" }, { status: 403 });
     }
@@ -143,6 +147,12 @@ export async function POST(request: NextRequest) {
         }
       }
     }
+
+    revalidatePath("/", "layout");
+    revalidatePath("/");
+    revalidatePath("/workshops");
+    revalidatePath("/admin");
+    revalidatePath("/admin/cohort");
 
     return NextResponse.json({ success: true, cohort: cohortResult });
   } catch (error: any) {

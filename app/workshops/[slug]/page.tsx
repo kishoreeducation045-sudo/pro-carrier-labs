@@ -5,7 +5,8 @@ import { createAdminClient } from "@/lib/supabase/server";
 import WorkshopEnrollButton from "./WorkshopEnrollButton";
 import { Clock, CheckCircle2, Shield, Calendar, Users, Award, Zap } from "lucide-react";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 interface CurriculumModule {
   title?: string;
