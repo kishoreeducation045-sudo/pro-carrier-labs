@@ -9,7 +9,7 @@ export async function GET() {
     const { data: cohort, error } = await adminSupabase
       .from("cohort_settings")
       .select("*")
-      .order("created_at", { ascending: false })
+      .order("updated_at", { ascending: false })
       .limit(1)
       .single();
 

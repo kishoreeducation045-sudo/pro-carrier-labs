@@ -25,7 +25,7 @@ async function getHomeData() {
       .from("cohort_settings")
       .select("*")
       .eq("is_active", true)
-      .order("created_at", { ascending: false })
+      .order("updated_at", { ascending: false })
       .limit(1)
       .single();
 
