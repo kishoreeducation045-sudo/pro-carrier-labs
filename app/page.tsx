@@ -10,6 +10,7 @@ import InstructorSection from "@/components/marketing/InstructorSection";
 import FAQSection from "@/components/marketing/FAQSection";
 import Footer from "@/components/marketing/Footer";
 import FloatingCTA from "@/components/marketing/FloatingCTA";
+import LaunchOfferPopup from "@/components/marketing/LaunchOfferPopup";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -195,6 +196,9 @@ export default async function HomePage() {
 
       {/* Floating CTA (sticky bottom) */}
       <FloatingCTA cohort={cohort} />
+
+      {/* Launch Offer Popup */}
+      <LaunchOfferPopup />
     </main>
   );
 }
