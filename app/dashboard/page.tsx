@@ -187,7 +187,7 @@ export default async function DashboardPage() {
               <Video size={20} color="#10b981" />
             </div>
             <div style={{ fontSize: "2rem", fontWeight: 800, color: "#10b981" }}>Active</div>
-            <p style={{ fontSize: "0.75rem", color: "#94a3b8", margin: "0.25rem 0 0" }}>Next cohort ready</p>
+            <p style={{ fontSize: "0.75rem", color: "#94a3b8", margin: "0.25rem 0 0" }}>Next workshop ready</p>
           </div>
 
           <div

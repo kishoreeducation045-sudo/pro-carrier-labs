@@ -64,6 +64,7 @@ const HARDCODED_ADMIN_EMAILS = [
   "mahalakshmi.education1589@gmail.com",
   "mahalakshmi.education8915@gmail.com",
   "neeraj.4all.kr@gmail.com",
+  "procareerlab@gmail.com",
 ];
 
 /** All admin emails (hardcoded + from env NEXT_PUBLIC_ADMIN_EMAILS) */

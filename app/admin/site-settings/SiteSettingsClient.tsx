@@ -15,7 +15,7 @@ export default function SiteSettingsClient({ initialSettings }: SiteSettingsClie
     const parsed = initialSettings.ticker_items ? JSON.parse(initialSettings.ticker_items) : null;
     defaultTickerStr = Array.isArray(parsed)
       ? parsed.join("\n")
-      : "🎁 5 Free Bonuses worth ₹23,500+ included\n👥 12,000+ Working Professionals Trained\n⭐ 4.9/5 Rating from 15,000+ Alumni\n🔥 Only 13 seats remaining for upcoming cohort!\n⏰ Limited Offer — Price resets to ₹2,999 soon";
+      : "🎁 5 Free Bonuses worth ₹23,500+ included\n👥 12,000+ Working Professionals Trained\n⭐ 4.9/5 Rating from 15,000+ Alumni\n🔥 Only 13 seats remaining for upcoming workshop!\n⏰ Limited Offer — Price resets to ₹2,999 soon";
   } catch {
     defaultTickerStr = "🎁 5 Free Bonuses worth ₹23,500+ included\n👥 12,000+ Working Professionals Trained\n⭐ 4.9/5 Rating from 15,000+ Alumni";
   }

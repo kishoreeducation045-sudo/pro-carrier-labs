@@ -14,7 +14,7 @@ const STEPS = [
     icon: <BookOpen size={28} />,
     title: "Enroll & Join Live Sessions",
     description:
-      "Pay securely via UPI, card, or netbanking. Get instant access to materials and join live Zoom sessions with Neeraj and the cohort.",
+      "Pay securely via UPI, card, or netbanking. Get instant access to materials and join live Zoom sessions with Neeraj and the workshop.",
   },
   {
     step: "03",

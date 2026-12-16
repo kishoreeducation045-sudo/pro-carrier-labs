@@ -189,7 +189,7 @@ export default async function HomePage() {
       />
 
       {/* Footer */}
-      <Footer />
+      <Footer workshops={courses ?? undefined} />
 
       {/* Floating CTA (sticky bottom) */}
       <FloatingCTA cohort={cohort} />

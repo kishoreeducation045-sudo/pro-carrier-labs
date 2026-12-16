@@ -223,10 +223,10 @@ export default function CohortEditorClient({
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
           <div>
-            <label style={LABEL_STYLE}>Live Badge Text (e.g. &quot;Live Cohort • 15th November&quot;)</label>
+            <label style={LABEL_STYLE}>Live Badge Text (e.g. &quot;Live Workshop • 15th November&quot;)</label>
             <input
               type="text"
-              placeholder="Live Cohort • 15th November"
+              placeholder="Live Workshop • 15th November"
               value={hero.hero_badge_text}
               onChange={(e) => updateHero("hero_badge_text", e.target.value)}
               style={INPUT_STYLE}
@@ -464,11 +464,11 @@ export default function CohortEditorClient({
       {/* ── SECTION 4: Schedule & Zoom ── */}
       <div style={CARD_STYLE}>
         <h2 style={SECTION_TITLE_STYLE}>
-          <Calendar size={18} color="#f5a623" /> 4. Cohort Schedule & Zoom Meeting
+          <Calendar size={18} color="#f5a623" /> 4. Workshop Schedule & Zoom Meeting
         </h2>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.5rem" }} className="two-col">
           <div>
-            <label style={LABEL_STYLE}>Cohort Title</label>
+            <label style={LABEL_STYLE}>Workshop Title</label>
             <input
               type="text"
               value={cohort.title}
@@ -488,7 +488,7 @@ export default function CohortEditorClient({
             />
           </div>
           <div>
-            <label style={LABEL_STYLE}>Cohort Date & Start Time *</label>
+            <label style={LABEL_STYLE}>Workshop Date & Start Time *</label>
             <input
               type="datetime-local"
               required
@@ -509,7 +509,7 @@ export default function CohortEditorClient({
             />
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-            <label style={LABEL_STYLE}>Cohort Status</label>
+            <label style={LABEL_STYLE}>Workshop Status</label>
             <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#94a3b8", cursor: "pointer" }}>
               <input
                 type="checkbox"
@@ -558,7 +558,7 @@ export default function CohortEditorClient({
             />
           </div>
           <div>
-            <label style={LABEL_STYLE}>Max Cohort Seats</label>
+            <label style={LABEL_STYLE}>Max Workshop Seats</label>
             <input
               type="number"
               min={1}

@@ -101,7 +101,7 @@ export default function FeaturedCohort({ cohort }: FeaturedCohortProps) {
               marginBottom: "1rem",
             }}
           >
-            🔥 Featured Live Cohort
+            🔥 Featured Live Workshop
           </span>
           <h2
             style={{
@@ -133,7 +133,7 @@ export default function FeaturedCohort({ cohort }: FeaturedCohortProps) {
           {/* Countdown */}
           <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
             <p style={{ color: "#64748b", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "1rem", letterSpacing: "0.05em", textTransform: "uppercase" }}>
-              {countdown.expired ? "Cohort has started" : "Cohort starts in"}
+              {countdown.expired ? "Workshop has started" : "Workshop starts in"}
             </p>
             <div className="countdown-wrap" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "0.85rem", flexWrap: "wrap" }}>
               <CountdownBox value={countdown.days} label="Days" />

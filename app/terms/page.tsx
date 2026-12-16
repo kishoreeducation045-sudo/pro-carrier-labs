@@ -191,10 +191,10 @@ export default function TermsPage() {
               <p>
                 For any questions regarding these Terms, contact us at:{" "}
                 <a
-                  href="mailto:neeraj.4all.kr@gmail.com"
+                  href="mailto:procareerlab@gmail.com"
                   style={{ color: "#60a5fa", textDecoration: "none" }}
                 >
-                  neeraj.4all.kr@gmail.com
+                  procareerlab@gmail.com
                 </a>
                 <br />
                 ProCareerLabs, Bangalore, Karnataka, India.

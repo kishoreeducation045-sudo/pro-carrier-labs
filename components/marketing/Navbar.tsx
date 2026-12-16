@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, Zap } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { isAdminEmail } from "@/lib/utils";
 import MarqueeTicker from "./MarqueeTicker";
@@ -133,20 +133,19 @@ export default function Navbar({ tickerItems }: NavbarProps = {}) {
               flexShrink: 0,
             }}
           >
-            <div
+            <img
+              src="/logo.png"
+              alt="ProCareerLabs Logo"
+              width={34}
+              height={34}
               style={{
                 width: 34,
                 height: 34,
-                background: "linear-gradient(135deg, #1e6fff, #f5a623)",
                 borderRadius: 10,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
+                objectFit: "contain",
                 flexShrink: 0,
               }}
-            >
-              <Zap size={18} color="#fff" fill="#fff" />
-            </div>
+            />
             <span
               className="navbar-logo-text"
               style={{

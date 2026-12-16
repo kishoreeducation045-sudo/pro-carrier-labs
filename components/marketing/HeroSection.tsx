@@ -71,7 +71,7 @@ export default function HeroSection({ cohort, heroContent }: HeroSectionProps) {
   const discount = Math.round(((originalPrice - price) / originalPrice) * 100);
 
   // Hero copy — admin-set with sensible defaults
-  const badgeText = heroContent?.badgeText || `Live Cohort • ${cohortDate}`;
+  const badgeText = heroContent?.badgeText || `Live Workshop • ${cohortDate}`;
   const ctaText = heroContent?.ctaText || "YES! Reserve My Spot";
   const ratingValue = heroContent?.ratingValue || "4.9";
   const ratingLabel = heroContent?.ratingLabel || "Avg Rating";

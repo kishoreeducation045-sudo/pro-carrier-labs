@@ -89,10 +89,10 @@ export default function PrivacyPage() {
               <p style={{ marginTop: "0.75rem" }}>
                 For any privacy-related queries, contact us at:{" "}
                 <a
-                  href="mailto:neeraj.4all.kr@gmail.com"
+                  href="mailto:procareerlab@gmail.com"
                   style={{ color: "#60a5fa", textDecoration: "none" }}
                 >
-                  neeraj.4all.kr@gmail.com
+                  procareerlab@gmail.com
                 </a>
               </p>
             </Section>
@@ -187,10 +187,10 @@ export default function PrivacyPage() {
               <p style={{ marginTop: "0.75rem" }}>
                 To exercise any of these rights, email:{" "}
                 <a
-                  href="mailto:neeraj.4all.kr@gmail.com"
+                  href="mailto:procareerlab@gmail.com"
                   style={{ color: "#60a5fa", textDecoration: "none" }}
                 >
-                  neeraj.4all.kr@gmail.com
+                  procareerlab@gmail.com
                 </a>
               </p>
             </Section>
@@ -215,10 +215,10 @@ export default function PrivacyPage() {
               <p>
                 For any privacy concerns, write to us at:{" "}
                 <a
-                  href="mailto:neeraj.4all.kr@gmail.com"
+                  href="mailto:procareerlab@gmail.com"
                   style={{ color: "#60a5fa", textDecoration: "none" }}
                 >
-                  neeraj.4all.kr@gmail.com
+                  procareerlab@gmail.com
                 </a>
                 <br />
                 ProCareerLabs, Bangalore, Karnataka, India.

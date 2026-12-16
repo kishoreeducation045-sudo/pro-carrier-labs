@@ -148,10 +148,10 @@ export default async function ContactPage() {
                 For enterprise, partnerships & urgent queries
               </p>
               <a
-                href="mailto:neeraj.4all.kr@gmail.com"
+                href="mailto:procareerlab@gmail.com"
                 style={{ color: "#60a5fa", fontSize: "0.875rem", textDecoration: "none", fontWeight: 600 }}
               >
-                neeraj.4all.kr@gmail.com
+                procareerlab@gmail.com
               </a>
             </div>
           </div>

@@ -35,7 +35,7 @@ export default function AdminSidebar() {
 
   const navItems = [
     { name: "Analytics Overview", href: "/admin", icon: <LayoutDashboard size={18} /> },
-    { name: "Homepage and Cohort", href: "/admin/cohort", icon: <Calendar size={18} />, highlight: true },
+    { name: "Homepage and Workshop", href: "/admin/cohort", icon: <Calendar size={18} />, highlight: true },
     { name: "Changes in Website", href: "/admin/website-content", icon: <LayoutTemplate size={18} /> },
     { name: "Workshop Management", href: "/admin/workshops", icon: <BookOpen size={18} /> },
     { name: "Users & Details", href: "/admin/users", icon: <UserCheck size={18} /> },

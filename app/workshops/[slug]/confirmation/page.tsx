@@ -167,7 +167,7 @@ export default async function WorkshopConfirmationPage({
                 transition: "all 0.2s",
               }}
             >
-              <MessageSquare size={18} /> Join WhatsApp Cohort Group <ArrowRight size={18} />
+              <MessageSquare size={18} /> Join WhatsApp Workshop Group <ArrowRight size={18} />
             </a>
           </div>
 

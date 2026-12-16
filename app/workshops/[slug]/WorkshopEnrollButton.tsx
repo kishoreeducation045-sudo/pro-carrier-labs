@@ -148,7 +148,7 @@ export default function WorkshopEnrollButton({
             </div>
 
             <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: "0 0 1.25rem", lineHeight: 1.5 }}>
-              Your details are used to issue your verified <strong>Student ID</strong>, grant <strong>WhatsApp Cohort Access</strong>, and send the live session link.
+              Your details are used to issue your verified <strong>Student ID</strong>, grant <strong>WhatsApp Workshop Access</strong>, and send the live session link.
             </p>
 
             <form onSubmit={handleProceedToPayment} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>

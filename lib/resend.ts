@@ -40,7 +40,7 @@ export async function sendWelcomeEmail({
               <span style="font-size: 24px; font-weight: 800; color: #f5a623; letter-spacing: 0.05em;">${studentId}</span>
             </div>
             <p style="color: #94a3b8; font-size: 15px; line-height: 1.6;">
-              Use this Student ID for verifying certificates, accessing live cohorts, and community support.
+              Use this Student ID for verifying certificates, accessing live workshops, and community support.
             </p>
             <div style="margin-top: 32px; text-align: center;">
               <a href="${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/dashboard" style="background: #1e6fff; color: #ffffff; text-decoration: none; padding: 14px 28px; border-radius: 8px; font-weight: 700; display: inline-block;">Go to Student Dashboard →</a>
@@ -131,7 +131,7 @@ export async function sendEnrollmentConfirmationEmail({
             </div>
           </div>
           <div style="border-top: 1px solid rgba(255,255,255,0.08); padding: 20px; text-align: center; color: #64748b; font-size: 12px;">
-            Need help? Contact neeraj.4all.kr@gmail.com
+            Need help? Contact procareerlab@gmail.com
           </div>
         </div>
       `,

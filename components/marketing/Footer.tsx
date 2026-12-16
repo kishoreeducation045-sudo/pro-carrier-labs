@@ -1,17 +1,47 @@
 "use client";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Zap, Mail, Globe, MessageSquare, Share2 } from "lucide-react";
+import { Mail, Globe, MessageSquare, Share2 } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
 
-export default function Footer() {
+interface FooterWorkshop {
+  title: string;
+  slug: string;
+}
+
+interface FooterProps {
+  workshops?: FooterWorkshop[];
+}
+
+export default function Footer({ workshops: initialWorkshops }: FooterProps = {}) {
   const year = new Date().getFullYear();
+  const [workshops, setWorkshops] = useState<FooterWorkshop[]>(initialWorkshops ?? []);
+
+  useEffect(() => {
+    let active = true;
+    const supabase = createClient();
+    supabase
+      .from("courses")
+      .select("title, slug")
+      .eq("status", "published")
+      .order("order_index", { ascending: true })
+      .then(({ data }) => {
+        if (active && data) {
+          setWorkshops(data);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const links = {
     Workshops: [
       { label: "All Workshops", href: "/workshops" },
-      { label: "AI Masterclass", href: "/workshops/ai-masterclass" },
-      { label: "Prompt Engineering Pro", href: "/workshops/prompt-engineering-pro" },
-      { label: "Fullstack AI Bootcamp", href: "/workshops/fullstack-ai-developer" },
-      { label: "No-Code AI Automation", href: "/workshops/nocode-ai-automation" },
+      ...workshops.map((w) => ({
+        label: w.title,
+        href: `/workshops/${w.slug}`,
+      })),
     ],
     Legal: [
       { label: "Privacy Policy", href: "/privacy" },
@@ -52,19 +82,19 @@ export default function Footer() {
                 marginBottom: "1rem",
               }}
             >
-              <div
+              <img
+                src="/logo.png"
+                alt="ProCareerLabs Logo"
+                width={36}
+                height={36}
                 style={{
                   width: 36,
                   height: 36,
-                  background: "linear-gradient(135deg, #1e6fff, #f5a623)",
                   borderRadius: 10,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
+                  objectFit: "contain",
+                  flexShrink: 0,
                 }}
-              >
-                <Zap size={20} color="#fff" fill="#fff" />
-              </div>
+              />
               <span style={{ fontWeight: 800, fontSize: "1.125rem", color: "#f9fafb", letterSpacing: "-0.02em" }}>
                 Pro<span style={{ color: "#1e6fff" }}>Career</span>Labs
               </span>
@@ -76,12 +106,12 @@ export default function Footer() {
             {/* Contact */}
             <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem", marginBottom: "1.5rem" }}>
               <a
-                href="mailto:neeraj.4all.kr@gmail.com"
+                href="mailto:procareerlab@gmail.com"
                 style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#94a3b8", fontSize: "0.875rem", textDecoration: "none", transition: "color 0.2s" }}
                 onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "#1e6fff")}
                 onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "#94a3b8")}
               >
-                <Mail size={14} color="#1e6fff" /> neeraj.4all.kr@gmail.com
+                <Mail size={14} color="#1e6fff" /> procareerlab@gmail.com
               </a>
               <Link
                 href="/contact"

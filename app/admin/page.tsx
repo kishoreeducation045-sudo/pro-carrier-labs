@@ -94,7 +94,7 @@ export default async function AdminDashboardPage() {
               gap: "0.5rem",
             }}
           >
-            <Calendar size={16} /> Edit Live Cohort
+            <Calendar size={16} /> Edit Live Workshop
           </Link>
           <Link
             href="/admin/workshops"
@@ -194,7 +194,7 @@ export default async function AdminDashboardPage() {
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", color: "#64748b", marginBottom: "0.75rem" }}>
-            <span style={{ fontSize: "0.875rem", fontWeight: 600 }}>Live Cohort Seats</span>
+            <span style={{ fontSize: "0.875rem", fontWeight: 600 }}>Live Workshop Seats</span>
             <TrendingUp size={20} color="#ef4444" />
           </div>
           <div style={{ fontSize: "2rem", fontWeight: 900, color: "#f5a623" }}>
@@ -224,7 +224,7 @@ export default async function AdminDashboardPage() {
         >
           <div>
             <span style={{ fontSize: "0.75rem", color: "#10b981", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.05em" }}>
-              Active Homepage Cohort
+              Active Homepage Workshop
             </span>
             <h3 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0.25rem 0 0.5rem" }}>
               {activeCohort.title}
@@ -245,7 +245,7 @@ export default async function AdminDashboardPage() {
               textDecoration: "none",
             }}
           >
-            Update Live Cohort Details →
+            Update Live Workshop Details →
           </Link>
         </div>
       )}

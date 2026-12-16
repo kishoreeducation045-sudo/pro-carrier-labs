@@ -151,10 +151,10 @@ export default function RefundPolicyPage() {
                 <li>
                   Email us at{" "}
                   <a
-                    href="mailto:neeraj.4all.kr@gmail.com"
+                    href="mailto:procareerlab@gmail.com"
                     style={{ color: "#60a5fa", textDecoration: "none" }}
                   >
-                    neeraj.4all.kr@gmail.com
+                    procareerlab@gmail.com
                   </a>{" "}
                   with the subject line: <strong style={{ color: "#f9fafb" }}>Refund Request — [Your Name]</strong>
                 </li>
@@ -215,10 +215,10 @@ export default function RefundPolicyPage() {
               >
                 <p style={{ color: "#f9fafb", fontWeight: 600, marginBottom: "0.25rem" }}>ProCareerLabs Support</p>
                 <a
-                  href="mailto:neeraj.4all.kr@gmail.com"
+                  href="mailto:procareerlab@gmail.com"
                   style={{ color: "#60a5fa", textDecoration: "none", fontSize: "0.9rem" }}
                 >
-                  neeraj.4all.kr@gmail.com
+                  procareerlab@gmail.com
                 </a>
                 <p style={{ color: "#64748b", fontSize: "0.85rem", marginTop: "0.25rem" }}>
                   Bangalore, Karnataka, India
