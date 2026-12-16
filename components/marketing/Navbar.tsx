@@ -8,6 +8,14 @@ import { isAdminEmail } from "@/lib/utils";
 import MarqueeTicker from "./MarqueeTicker";
 import ThemeToggle from "../ThemeToggle";
 
+interface NavbarUser {
+  id?: string;
+  email?: string | null;
+  role?: string;
+  app_metadata?: { role?: string; [key: string]: unknown };
+  user_metadata?: { role?: string; [key: string]: unknown };
+}
+
 interface NavbarProps {
   tickerItems?: string[];
 }
@@ -15,13 +23,13 @@ interface NavbarProps {
 export default function Navbar({ tickerItems }: NavbarProps = {}) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<NavbarUser | null>(null);
 
   useEffect(() => {
     const supabase = createClient();
     supabase.auth.getUser().then(async ({ data }) => {
       if (data.user) {
-        let fullUser: any = { ...data.user };
+        const fullUser: NavbarUser = { ...data.user };
         try {
           const { data: profile } = await supabase
             .from("users")

@@ -21,7 +21,12 @@ const DEFAULTS: Stat[] = [
   { value: "10 hrs / wk", label: "Avg Time Saved After Class" },
 ];
 
-const ICONS = [<Users size={22} />, <Trophy size={22} />, <TrendingUp size={22} />, <Clock size={22} />];
+const ICONS = [
+  <Users key="users" size={22} />,
+  <Trophy key="trophy" size={22} />,
+  <TrendingUp key="trending" size={22} />,
+  <Clock key="clock" size={22} />,
+];
 
 function AnimatedStat({ value, label, icon }: { value: string; label: string; icon: React.ReactNode }) {
   const [display, setDisplay] = useState("0");
