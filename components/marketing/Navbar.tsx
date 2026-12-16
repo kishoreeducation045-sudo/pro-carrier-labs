@@ -134,7 +134,7 @@ export default function Navbar({ tickerItems }: NavbarProps = {}) {
             }}
           >
             <img
-              src="/logo.png"
+              src="/logo.jpeg"
               alt="ProCareerLabs Logo"
               width={34}
               height={34}

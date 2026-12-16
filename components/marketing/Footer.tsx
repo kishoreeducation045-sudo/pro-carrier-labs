@@ -83,7 +83,7 @@ export default function Footer({ workshops: initialWorkshops }: FooterProps = {}
               }}
             >
               <img
-                src="/logo.png"
+                src="/logo.jpeg"
                 alt="ProCareerLabs Logo"
                 width={36}
                 height={36}
