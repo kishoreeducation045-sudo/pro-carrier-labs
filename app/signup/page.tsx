@@ -103,7 +103,7 @@ function SignupForm() {
       <div
         style={{
           minHeight: "100vh",
-          background: "#0a0f1e",
+          background: "var(--bg-page)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -112,11 +112,11 @@ function SignupForm() {
       >
         <div style={{ textAlign: "center", maxWidth: 400 }}>
           <div style={{ fontSize: "4rem", marginBottom: "1rem" }}>✉️</div>
-          <h2 style={{ color: "#f9fafb", fontWeight: 800, fontSize: "1.5rem", margin: "0 0 0.75rem" }}>
+          <h2 style={{ color: "var(--text-primary)", fontWeight: 800, fontSize: "1.5rem", margin: "0 0 0.75rem" }}>
             Check your email!
           </h2>
-          <p style={{ color: "#94a3b8", lineHeight: 1.7 }}>
-            We sent a confirmation link to <strong style={{ color: "#f9fafb" }}>{form.email}</strong>.
+          <p style={{ color: "var(--text-secondary)", lineHeight: 1.7 }}>
+            We sent a confirmation link to <strong style={{ color: "var(--text-primary)" }}>{form.email}</strong>.
             Click it to activate your account and start learning.
           </p>
           <Link href="/login" style={{ display: "inline-block", marginTop: "1.5rem", color: "#1e6fff", fontWeight: 600, textDecoration: "none" }}>
@@ -399,7 +399,7 @@ function SignupForm() {
 
 export default function SignupPage() {
   return (
-    <Suspense fallback={<div style={{ minHeight: "100vh", background: "#0a0f1e" }} />}>
+    <Suspense fallback={<div style={{ minHeight: "100vh", background: "var(--bg-page)" }} />}>
       <SignupForm />
     </Suspense>
   );

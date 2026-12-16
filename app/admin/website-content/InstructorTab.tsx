@@ -816,7 +816,7 @@ export default function InstructorTab({
       {showPreview && (
         <div
           style={{
-            background: "linear-gradient(180deg, #0d1526 0%, #0a0f1e 100%)",
+            background: "var(--bg-page)",
             border: "1px solid rgba(245, 166, 35, 0.35)",
             borderRadius: 24,
             padding: "2.5rem 2rem",

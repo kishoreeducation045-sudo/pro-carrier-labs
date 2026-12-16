@@ -96,34 +96,10 @@ export default function HeroSection({ cohort, heroContent }: HeroSectionProps) {
         paddingBottom: 80,
         position: "relative",
         overflow: "hidden",
+        background: "var(--bg-page)",
       }}
       className="hero-section-container"
     >
-      {/* Background gradient blobs */}
-      <div
-        style={{
-          position: "absolute",
-          top: "10%",
-          left: "-10%",
-          width: 600,
-          height: 600,
-          background: "radial-gradient(circle, rgba(30,111,255,0.12) 0%, transparent 70%)",
-          borderRadius: "50%",
-          pointerEvents: "none",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          bottom: "5%",
-          right: "-5%",
-          width: 500,
-          height: 500,
-          background: "radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 70%)",
-          borderRadius: "50%",
-          pointerEvents: "none",
-        }}
-      />
 
       <div
         style={{

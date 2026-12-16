@@ -139,18 +139,18 @@ export default async function WorkshopDetailPage({
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                 <Users size={18} color="var(--accent-gold)" />
                 <div>
-                  <div style={{ fontSize: "0.75rem", color: "#64748b" }}>Audience</div>
-                  <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "#f9fafb" }}>
+                  <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>Audience</div>
+                  <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--text-primary)" }}>
                     {workshop.difficulty_level || "All Professionals"}
                   </div>
                 </div>
               </div>
 
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                <Award size={18} color="#10b981" />
+                <Award size={18} color="var(--accent-green)" />
                 <div>
-                  <div style={{ fontSize: "0.75rem", color: "#64748b" }}>Format</div>
-                  <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "#f9fafb" }}>
+                  <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>Format</div>
+                  <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--text-primary)" }}>
                     Live on Zoom + WhatsApp Community
                   </div>
                 </div>
@@ -159,7 +159,7 @@ export default async function WorkshopDetailPage({
 
             {/* What You'll Learn / Features */}
             <div style={{ marginBottom: "3rem" }}>
-              <h2 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0 0 1.25rem", color: "#f9fafb" }}>
+              <h2 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0 0 1.25rem", color: "var(--text-primary)" }}>
                 What&apos;s Included in this Workshop
               </h2>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>

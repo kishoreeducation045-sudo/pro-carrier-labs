@@ -128,7 +128,7 @@ export default async function HomePage() {
   }
 
   return (
-    <main style={{ background: "#0a0f1e", minHeight: "100vh" }}>
+    <main style={{ background: "var(--bg-page)", minHeight: "100vh", color: "var(--text-primary)" }}>
       {/* Unified Ticker + Nav Header */}
       <Navbar tickerItems={tickerItems} />
 

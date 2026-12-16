@@ -391,7 +391,7 @@ export default function FaqTab({
       {showPreview && (
         <div
           style={{
-            background: "linear-gradient(180deg, #0a0f1e 0%, #0d1526 100%)",
+            background: "var(--bg-page-alt)",
             border: "1px solid rgba(30, 111, 255, 0.35)",
             borderRadius: 24,
             padding: "2.5rem 2rem",
@@ -454,7 +454,7 @@ export default function FaqTab({
                     padding: "1.125rem 1.5rem",
                     background: "none",
                     border: "none",
-                    color: previewOpen === i ? "var(--text-primary)" : "#d1d5db",
+                    color: previewOpen === i ? "var(--text-primary)" : "var(--text-secondary)",
                     fontWeight: 600,
                     fontSize: "0.9375rem",
                     cursor: "pointer",

@@ -59,7 +59,7 @@ export default function InstructorSection({
       className="instructor-section-wrap"
       style={{
         padding: "5rem 1.5rem",
-        background: "linear-gradient(180deg, #0d1526 0%, #0a0f1e 100%)",
+        background: "var(--bg-page)",
       }}
     >
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
