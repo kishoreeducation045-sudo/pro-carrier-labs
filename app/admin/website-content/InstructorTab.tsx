@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { formatGoogleDriveUrl } from "@/lib/utils";
 import {
   UserCheck,
   Plus,
@@ -87,6 +88,10 @@ export default function InstructorTab({
   const [editingStatIndex, setEditingStatIndex] = useState<number | null>(null);
   const [editStatValue, setEditStatValue] = useState("");
   const [editStatLabel, setEditStatLabel] = useState("");
+
+  const resolvedPreviewUrl = formatGoogleDriveUrl((imageUrl || "").trim() || "/neeraj-suit.jpg");
+  const isExternalPreview =
+    resolvedPreviewUrl.startsWith("http://") || resolvedPreviewUrl.startsWith("https://");
 
   // Handlers for Credentials
   const handleAddCredential = (e: React.FormEvent) => {
@@ -270,7 +275,7 @@ export default function InstructorTab({
               type="text"
               value={imageUrl}
               onChange={(e) => setImageUrl(e.target.value)}
-              placeholder="e.g. /neeraj-suit.jpg or https://..."
+              placeholder="e.g. /neeraj-suit.jpg or https://drive.google.com/file/d/.../view"
               style={{
                 width: "100%",
                 background: "var(--bg-surface-muted)",
@@ -281,17 +286,30 @@ export default function InstructorTab({
                 fontSize: "0.9375rem",
               }}
             />
+            <p style={{ margin: "0.35rem 0 0", fontSize: "0.72rem", color: "var(--text-muted)" }}>
+              For Google Drive links, make sure sharing is set to &ldquo;Anyone with the link&rdquo;.
+            </p>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "1rem", background: "var(--bg-surface-subtle)", padding: "0.5rem 1rem", borderRadius: 10, border: "1px solid var(--border-subtle)" }}>
-            <div style={{ width: 44, height: 44, borderRadius: 8, overflow: "hidden", background: "#1f2937", flexShrink: 0 }}>
-              <Image
-                src={imageUrl || "/neeraj-suit.jpg"}
-                alt="Thumbnail"
-                width={44}
-                height={44}
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-              />
+            <div style={{ width: 44, height: 44, borderRadius: 8, overflow: "hidden", background: "var(--bg-surface-muted)", flexShrink: 0 }}>
+              {isExternalPreview ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={resolvedPreviewUrl}
+                  alt="Thumbnail"
+                  referrerPolicy="no-referrer"
+                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                />
+              ) : (
+                <Image
+                  src={resolvedPreviewUrl}
+                  alt="Thumbnail"
+                  width={44}
+                  height={44}
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
+              )}
             </div>
             <span style={{ fontSize: "0.75rem", color: "var(--text-secondary)" }}>
               Active photo preview
@@ -856,14 +874,24 @@ export default function InstructorTab({
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1.5fr", gap: "2.5rem", alignItems: "center" }}>
             {/* Photo & Stats preview */}
             <div>
-              <div style={{ borderRadius: 20, overflow: "hidden", border: "1px solid var(--border-subtle)", boxShadow: "0 20px 40px rgba(0,0,0,0.5)" }}>
-                <Image
-                  src={imageUrl || "/neeraj-suit.jpg"}
-                  alt={name}
-                  width={400}
-                  height={480}
-                  style={{ width: "100%", height: "auto", display: "block", objectFit: "cover" }}
-                />
+              <div style={{ borderRadius: 20, overflow: "hidden", border: "1px solid var(--border-subtle)", boxShadow: "var(--shadow-lg)" }}>
+                {isExternalPreview ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={resolvedPreviewUrl}
+                    alt={name}
+                    referrerPolicy="no-referrer"
+                    style={{ width: "100%", height: "auto", display: "block", objectFit: "cover" }}
+                  />
+                ) : (
+                  <Image
+                    src={resolvedPreviewUrl}
+                    alt={name}
+                    width={400}
+                    height={480}
+                    style={{ width: "100%", height: "auto", display: "block", objectFit: "cover" }}
+                  />
+                )}
               </div>
 
               <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(stats.length, 3)}, 1fr)`, gap: "0.5rem", marginTop: "1rem" }}>

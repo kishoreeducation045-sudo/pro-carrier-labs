@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2, ArrowRight } from "lucide-react";
+import { formatGoogleDriveUrl } from "@/lib/utils";
 
 export interface InstructorStat {
   value: string;
@@ -47,7 +48,9 @@ export default function InstructorSection({
   const displayBio =
     bio ||
     "Neeraj Kumar is India's leading AI & LinkedIn growth strategist. He has trained over 12,000 working professionals across the country to leverage AI tools and LinkedIn to build income streams — without writing a single line of code.";
-  const displayImage = imageUrl || "/neeraj-suit.jpg";
+  const displayImage = formatGoogleDriveUrl((imageUrl || "").trim() || "/neeraj-suit.jpg");
+  const isExternalImage =
+    displayImage.startsWith("http://") || displayImage.startsWith("https://");
   const displayCredentials = credentials && credentials.length > 0 ? credentials : DEFAULT_CREDENTIALS;
   const displayStats = stats && stats.length > 0 ? stats : DEFAULT_STATS;
   const displayCtaText = ctaText || "Learn from Neeraj";
@@ -113,13 +116,23 @@ export default function InstructorSection({
                 boxShadow: "var(--shadow-lg)",
               }}
             >
-              <Image
-                src={displayImage}
-                alt={displayName}
-                width={500}
-                height={600}
-                style={{ width: "100%", height: "auto", display: "block", objectFit: "cover" }}
-              />
+              {isExternalImage ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={displayImage}
+                  alt={displayName}
+                  referrerPolicy="no-referrer"
+                  style={{ width: "100%", height: "auto", display: "block", objectFit: "cover" }}
+                />
+              ) : (
+                <Image
+                  src={displayImage}
+                  alt={displayName}
+                  width={500}
+                  height={600}
+                  style={{ width: "100%", height: "auto", display: "block", objectFit: "cover" }}
+                />
+              )}
             </div>
 
             {/* Stats row */}
