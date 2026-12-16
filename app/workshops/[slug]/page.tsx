@@ -3,7 +3,7 @@ import Navbar from "@/components/marketing/Navbar";
 import Footer from "@/components/marketing/Footer";
 import { createAdminClient } from "@/lib/supabase/server";
 import WorkshopEnrollButton from "./WorkshopEnrollButton";
-import { Clock, CheckCircle2, Shield, Calendar, Users, Award, Zap } from "lucide-react";
+import { Clock, CheckCircle2, Shield, Users, Award } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -13,6 +13,25 @@ interface CurriculumModule {
   description?: string;
   duration_minutes?: number;
 }
+
+const STANDARD_WORKSHOP_AGENDA: CurriculumModule[] = [
+  {
+    title: "AI Basics Made Simple",
+    description: "Understand how AI tools work in plain English — no coding or tech background needed.",
+  },
+  {
+    title: "Save Time on Daily Work",
+    description: "Use AI for emails, documents, presentations, research, and everyday tasks.",
+  },
+  {
+    title: "Career Growth & Extra Income",
+    description: "Practical ways to apply AI skills at your job, freelancing, or side projects.",
+  },
+  {
+    title: "Live Walkthrough & Q&A",
+    description: "Step-by-step live demo, ready-to-use templates, and answers to all your questions.",
+  },
+];
 
 export default async function WorkshopDetailPage({
   params,
@@ -33,7 +52,7 @@ export default async function WorkshopDetailPage({
   }
 
   const features = Array.isArray(workshop.features) ? workshop.features : [];
-  const curriculum = (Array.isArray(workshop.curriculum) ? workshop.curriculum : []) as CurriculumModule[];
+  const curriculum = STANDARD_WORKSHOP_AGENDA;
   const originalPrice = workshop.original_price_inr || 2999;
   const discount = Math.round(
     ((originalPrice - workshop.price_inr) / originalPrice) * 100
@@ -268,14 +287,6 @@ export default async function WorkshopDetailPage({
                 <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.8125rem", color: "#94a3b8" }}>
                   <Shield size={16} color="#10b981" />
                   <span>100% Satisfaction Guarantee</span>
-                </div>
-                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.8125rem", color: "#94a3b8" }}>
-                  <Calendar size={16} color="#f5a623" />
-                  <span>Calendar Invite + WhatsApp Reminders sent instantly</span>
-                </div>
-                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.8125rem", color: "#94a3b8" }}>
-                  <Zap size={16} color="#1e6fff" />
-                  <span>No login required — instant seat registration</span>
                 </div>
               </div>
             </div>
