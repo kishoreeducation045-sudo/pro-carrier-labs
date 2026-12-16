@@ -43,9 +43,7 @@ const themeInitScript = `
 (function(){
   try {
     var saved = localStorage.getItem('pcl-theme');
-    var theme = (saved === 'light' || saved === 'dark')
-      ? saved
-      : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var theme = (saved === 'light' || saved === 'dark') ? saved : 'light';
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.style.colorScheme = theme;
   } catch (e) {}

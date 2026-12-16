@@ -431,6 +431,23 @@ export default function Navbar({ tickerItems }: NavbarProps = {}) {
       </nav>
 
       <style>{`
+        @media (max-width: 768px) {
+          .navbar-inner {
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            gap: 0.75rem !important;
+            flex-wrap: nowrap !important;
+          }
+          .navbar-inner::-webkit-scrollbar {
+            display: none;
+          }
+          .navbar-inner > * {
+            flex-shrink: 0 !important;
+          }
+        }
         @media (max-width: 380px) {
           .navbar-logo-text {
             font-size: 0.9375rem !important;

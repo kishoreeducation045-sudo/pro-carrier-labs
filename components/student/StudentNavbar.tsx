@@ -54,6 +54,7 @@ export default function StudentNavbar({
       }}
     >
       <div
+        className="student-navbar-inner"
         style={{
           maxWidth: 1280,
           margin: "0 auto",
@@ -198,6 +199,22 @@ export default function StudentNavbar({
           </button>
         </div>
       </div>
+      <style>{`
+        @media (max-width: 768px) {
+          .student-navbar-inner {
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+          }
+          .student-navbar-inner::-webkit-scrollbar {
+            display: none;
+          }
+          .student-navbar-inner > * {
+            flex-shrink: 0 !important;
+          }
+        }
+      `}</style>
     </header>
   );
 }

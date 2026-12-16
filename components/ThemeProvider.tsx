@@ -36,27 +36,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved === "light" || saved === "dark") {
         initial = saved;
-      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        initial = "dark";
       }
     } catch {}
     setThemeState(initial);
     applyThemeToDom(initial);
     setMounted(true);
-
-    const media = window.matchMedia?.("(prefers-color-scheme: dark)");
-    const handleMediaChange = (e: MediaQueryListEvent) => {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved !== "light" && saved !== "dark") {
-          const next = e.matches ? "dark" : "light";
-          setThemeState(next);
-          applyThemeToDom(next);
-        }
-      } catch {}
-    };
-    media?.addEventListener?.("change", handleMediaChange);
-    return () => media?.removeEventListener?.("change", handleMediaChange);
   }, []);
 
   const setTheme = (next: Theme) => {
