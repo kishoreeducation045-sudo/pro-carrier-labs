@@ -28,7 +28,7 @@ export default async function AdminStudentsPage() {
         <h1 style={{ fontSize: "2rem", fontWeight: 900, margin: "0 0 0.5rem", letterSpacing: "-0.02em" }}>
           Students, Profiles & Bank UTR Receipts
         </h1>
-        <p style={{ color: "#94a3b8", fontSize: "0.95rem", margin: 0 }}>
+        <p style={{ color: "var(--text-secondary)", fontSize: "0.95rem", margin: 0 }}>
           Live central directory containing unique Student IDs, phone numbers, addresses, and Razorpay Acquirer UTR numbers for auditing.
         </p>
       </div>

@@ -71,7 +71,7 @@ export default async function AdminDashboardPage() {
             <span style={{ fontSize: "0.75rem", background: "rgba(30, 111, 255, 0.2)", color: "#60a5fa", fontWeight: 800, padding: "0.2rem 0.5rem", borderRadius: 4 }}>
               ADMIN ANALYTICS
             </span>
-            <span style={{ fontSize: "0.75rem", color: "#64748b" }}>• Real-time database sync</span>
+            <span style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>• Real-time database sync</span>
           </div>
           <h1 style={{ fontSize: "2rem", fontWeight: 900, margin: 0, letterSpacing: "-0.02em" }}>
             Platform Overview
@@ -83,7 +83,7 @@ export default async function AdminDashboardPage() {
             href="/admin/cohort"
             style={{
               background: "#f5a623",
-              color: "#0a0f1e",
+              color: "var(--bg-page)",
               padding: "0.75rem 1.25rem",
               borderRadius: 10,
               fontWeight: 800,
@@ -100,7 +100,7 @@ export default async function AdminDashboardPage() {
             href="/admin/workshops"
             style={{
               background: "#1e6fff",
-              color: "#fff",
+              color: "#ffffff",
               padding: "0.75rem 1.25rem",
               borderRadius: 10,
               fontWeight: 700,
@@ -127,37 +127,37 @@ export default async function AdminDashboardPage() {
       >
         <div
           style={{
-            background: "rgba(17, 24, 39, 0.8)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            background: "var(--bg-surface)",
+            border: "1px solid var(--border-subtle)",
             borderRadius: 18,
             padding: "1.5rem",
           }}
         >
-          <div style={{ display: "flex", justifyContent: "space-between", color: "#64748b", marginBottom: "0.75rem" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", color: "var(--text-muted)", marginBottom: "0.75rem" }}>
             <span style={{ fontSize: "0.875rem", fontWeight: 600 }}>Total Collected Revenue</span>
             <DollarSign size={20} color="#10b981" />
           </div>
           <div style={{ fontSize: "2rem", fontWeight: 900, color: "#10b981" }}>
             ₹{totalRevenue.toLocaleString("en-IN")}
           </div>
-          <p style={{ fontSize: "0.75rem", color: "#94a3b8", margin: "0.375rem 0 0" }}>
+          <p style={{ fontSize: "0.75rem", color: "var(--text-secondary)", margin: "0.375rem 0 0" }}>
             Across {totalSuccessfulOrders} verified transactions
           </p>
         </div>
 
         <div
           style={{
-            background: "rgba(17, 24, 39, 0.8)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            background: "var(--bg-surface)",
+            border: "1px solid var(--border-subtle)",
             borderRadius: 18,
             padding: "1.5rem",
           }}
         >
-          <div style={{ display: "flex", justifyContent: "space-between", color: "#64748b", marginBottom: "0.75rem" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", color: "var(--text-muted)", marginBottom: "0.75rem" }}>
             <span style={{ fontSize: "0.875rem", fontWeight: 600 }}>Total Students</span>
             <Users size={20} color="#1e6fff" />
           </div>
-          <div style={{ fontSize: "2rem", fontWeight: 900, color: "#f9fafb" }}>
+          <div style={{ fontSize: "2rem", fontWeight: 900, color: "var(--text-primary)" }}>
             {(studentCount || 0) + 12000}
           </div>
           <p style={{ fontSize: "0.75rem", color: "#60a5fa", margin: "0.375rem 0 0" }}>
@@ -167,33 +167,33 @@ export default async function AdminDashboardPage() {
 
         <div
           style={{
-            background: "rgba(17, 24, 39, 0.8)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            background: "var(--bg-surface)",
+            border: "1px solid var(--border-subtle)",
             borderRadius: 18,
             padding: "1.5rem",
           }}
         >
-          <div style={{ display: "flex", justifyContent: "space-between", color: "#64748b", marginBottom: "0.75rem" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", color: "var(--text-muted)", marginBottom: "0.75rem" }}>
             <span style={{ fontSize: "0.875rem", fontWeight: 600 }}>Published Workshops</span>
             <BookOpen size={20} color="#f5a623" />
           </div>
-          <div style={{ fontSize: "2rem", fontWeight: 900, color: "#f9fafb" }}>
+          <div style={{ fontSize: "2rem", fontWeight: 900, color: "var(--text-primary)" }}>
             {courseCount || 4}
           </div>
-          <p style={{ fontSize: "0.75rem", color: "#94a3b8", margin: "0.375rem 0 0" }}>
+          <p style={{ fontSize: "0.75rem", color: "var(--text-secondary)", margin: "0.375rem 0 0" }}>
             Active in catalog & homepage
           </p>
         </div>
 
         <div
           style={{
-            background: "rgba(17, 24, 39, 0.8)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            background: "var(--bg-surface)",
+            border: "1px solid var(--border-subtle)",
             borderRadius: 18,
             padding: "1.5rem",
           }}
         >
-          <div style={{ display: "flex", justifyContent: "space-between", color: "#64748b", marginBottom: "0.75rem" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", color: "var(--text-muted)", marginBottom: "0.75rem" }}>
             <span style={{ fontSize: "0.875rem", fontWeight: 600 }}>Live Workshop Seats</span>
             <TrendingUp size={20} color="#ef4444" />
           </div>
@@ -229,7 +229,7 @@ export default async function AdminDashboardPage() {
             <h3 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0.25rem 0 0.5rem" }}>
               {activeCohort.title}
             </h3>
-            <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: 0 }}>
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: 0 }}>
               Live Date: <strong>{new Date(activeCohort.cohort_date).toLocaleString("en-IN")}</strong> | Price: <strong>₹{activeCohort.price_inr}</strong> | Zoom: <span style={{ color: "#60a5fa" }}>{activeCohort.zoom_link}</span>
             </p>
           </div>
@@ -237,7 +237,7 @@ export default async function AdminDashboardPage() {
             href="/admin/cohort"
             style={{
               background: "#1e6fff",
-              color: "#fff",
+              color: "#ffffff",
               padding: "0.625rem 1.25rem",
               borderRadius: 8,
               fontSize: "0.875rem",
@@ -263,20 +263,20 @@ export default async function AdminDashboardPage() {
 
         <div
           style={{
-            background: "rgba(17, 24, 39, 0.8)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            background: "var(--bg-surface)",
+            border: "1px solid var(--border-subtle)",
             borderRadius: 18,
             overflow: "hidden",
           }}
         >
           {(!transactions || transactions.length === 0) ? (
-            <div style={{ padding: "3rem", textAlign: "center", color: "#94a3b8" }}>
+            <div style={{ padding: "3rem", textAlign: "center", color: "var(--text-secondary)" }}>
               No transactions recorded yet. When students complete checkout on Razorpay, orders and UTR IDs will appear here in real-time.
             </div>
           ) : (
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.875rem", textAlign: "left" }}>
               <thead>
-                <tr style={{ background: "rgba(255, 255, 255, 0.03)", borderBottom: "1px solid rgba(255, 255, 255, 0.06)", color: "#64748b" }}>
+                <tr style={{ background: "var(--bg-surface-subtle)", borderBottom: "1px solid var(--border-subtle)", color: "var(--text-muted)" }}>
                   <th style={{ padding: "1rem 1.25rem" }}>Student</th>
                   <th style={{ padding: "1rem 1.25rem" }}>Student ID</th>
                   <th style={{ padding: "1rem 1.25rem" }}>Bank UTR / Ref ID</th>
@@ -289,19 +289,19 @@ export default async function AdminDashboardPage() {
                 {transactions.map((tx: any) => (
                   <tr key={tx.id} style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.04)" }}>
                     <td style={{ padding: "1rem 1.25rem" }}>
-                      <div style={{ fontWeight: 700, color: "#f9fafb" }}>{tx.student_name || "Learner"}</div>
-                      <div style={{ fontSize: "0.75rem", color: "#94a3b8" }}>{tx.student_email}</div>
+                      <div style={{ fontWeight: 700, color: "var(--text-primary)" }}>{tx.student_name || "Learner"}</div>
+                      <div style={{ fontSize: "0.75rem", color: "var(--text-secondary)" }}>{tx.student_email}</div>
                     </td>
                     <td style={{ padding: "1rem 1.25rem", color: "#f5a623", fontFamily: "monospace", fontWeight: 700 }}>
                       {tx.student_id_code || "PCL-PENDING"}
                     </td>
-                    <td style={{ padding: "1rem 1.25rem", fontFamily: "monospace", color: "#f9fafb" }}>
+                    <td style={{ padding: "1rem 1.25rem", fontFamily: "monospace", color: "var(--text-primary)" }}>
                       {tx.razorpay_utr_id || "UTR-VERIFIED"}
                     </td>
                     <td style={{ padding: "1rem 1.25rem", fontWeight: 700, color: "#10b981" }}>
                       ₹{tx.amount_inr}
                     </td>
-                    <td style={{ padding: "1rem 1.25rem", color: "#94a3b8" }}>
+                    <td style={{ padding: "1rem 1.25rem", color: "var(--text-secondary)" }}>
                       {new Date(tx.created_at).toLocaleDateString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
                     </td>
                     <td style={{ padding: "1rem 1.25rem" }}>

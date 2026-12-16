@@ -2,8 +2,9 @@
 import { useState, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
-import { Eye, EyeOff, Zap, Mail, Lock } from "lucide-react";
+import { Eye, EyeOff, Mail, Lock } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import ThemeToggle from "@/components/ThemeToggle";
 
 function GoogleIcon() {
   return (
@@ -142,26 +143,17 @@ function LoginForm() {
     <div
       style={{
         minHeight: "100vh",
-        background: "#0a0f1e",
+        background: "var(--bg-page)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         padding: "2rem 1.5rem",
+        position: "relative",
       }}
     >
-      {/* Background glow */}
-      <div
-        style={{
-          position: "fixed",
-          top: "20%",
-          left: "50%",
-          transform: "translateX(-50%)",
-          width: 600,
-          height: 600,
-          background: "radial-gradient(circle, rgba(30,111,255,0.08) 0%, transparent 70%)",
-          pointerEvents: "none",
-        }}
-      />
+      <div style={{ position: "fixed", top: "1.25rem", right: "1.25rem", zIndex: 20 }}>
+        <ThemeToggle />
+      </div>
 
       <div style={{ width: "100%", maxWidth: 440, position: "relative", zIndex: 1 }}>
         {/* Logo */}
@@ -176,21 +168,20 @@ function LoginForm() {
             marginBottom: "2rem",
           }}
         >
-          <div
+          <img
+            src="/logo.jpeg"
+            alt="ProCareerLabs Logo"
+            width={40}
+            height={40}
             style={{
               width: 40,
               height: 40,
-              background: "linear-gradient(135deg, #1e6fff, #f5a623)",
               borderRadius: 11,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
+              objectFit: "contain",
             }}
-          >
-            <Zap size={22} color="#fff" fill="#fff" />
-          </div>
-          <span style={{ fontWeight: 800, fontSize: "1.25rem", color: "#f9fafb", letterSpacing: "-0.02em" }}>
-            Pro<span style={{ color: "#1e6fff" }}>Career</span>Labs
+          />
+          <span style={{ fontWeight: 800, fontSize: "1.25rem", color: "var(--text-primary)", letterSpacing: "-0.02em" }}>
+            Pro<span style={{ color: "var(--accent-blue)" }}>Career</span>Labs
           </span>
         </Link>
 
@@ -198,25 +189,25 @@ function LoginForm() {
         <div
           className="login-card"
           style={{
-            background: "rgba(17,24,39,0.95)",
-            border: "1px solid rgba(255,255,255,0.08)",
-            borderRadius: 24,
+            background: "var(--bg-surface)",
+            border: "1px solid var(--border-subtle)",
+            borderRadius: 20,
             padding: "2.5rem",
-            boxShadow: "0 32px 64px rgba(0,0,0,0.4)",
+            boxShadow: "var(--shadow-lg)",
           }}
         >
           <h1
             style={{
               fontSize: "1.75rem",
               fontWeight: 800,
-              color: "#f9fafb",
+              color: "var(--text-primary)",
               margin: "0 0 0.375rem",
               letterSpacing: "-0.02em",
             }}
           >
             Welcome back
           </h1>
-          <p style={{ color: "#64748b", margin: "0 0 1.75rem", fontSize: "0.9375rem" }}>
+          <p style={{ color: "var(--text-secondary)", margin: "0 0 1.75rem", fontSize: "0.9375rem" }}>
             Sign in to continue learning
           </p>
 
@@ -231,11 +222,11 @@ function LoginForm() {
               alignItems: "center",
               justifyContent: "center",
               gap: "0.75rem",
-              background: "rgba(255,255,255,0.05)",
-              border: "1px solid rgba(255,255,255,0.12)",
+              background: "var(--bg-surface-muted)",
+              border: "1px solid var(--border-default)",
               borderRadius: 12,
               padding: "0.875rem",
-              color: "#f9fafb",
+              color: "var(--text-primary)",
               fontWeight: 600,
               fontSize: "0.9375rem",
               cursor: loading ? "not-allowed" : "pointer",
@@ -256,20 +247,20 @@ function LoginForm() {
               marginBottom: "1.5rem",
             }}
           >
-            <div style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.08)" }} />
-            <span style={{ color: "#475569", fontSize: "0.8125rem" }}>or with email</span>
-            <div style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.08)" }} />
+            <div style={{ flex: 1, height: 1, background: "var(--border-subtle)" }} />
+            <span style={{ color: "var(--text-muted)", fontSize: "0.8125rem" }}>or with email</span>
+            <div style={{ flex: 1, height: 1, background: "var(--border-subtle)" }} />
           </div>
 
           {/* Error Banner */}
           {error && (
             <div
               style={{
-                background: "rgba(239,68,68,0.1)",
-                border: "1px solid rgba(239,68,68,0.25)",
+                background: "var(--accent-red-soft)",
+                border: "1px solid var(--accent-red-border)",
                 borderRadius: 10,
                 padding: "0.75rem 1rem",
-                color: "#fca5a5",
+                color: "var(--accent-red)",
                 fontSize: "0.875rem",
                 marginBottom: "1.25rem",
                 lineHeight: 1.5,
@@ -282,11 +273,11 @@ function LoginForm() {
           <form onSubmit={handleEmailLogin} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
             {/* Email Field */}
             <div>
-              <label style={{ display: "block", color: "#94a3b8", fontSize: "0.875rem", fontWeight: 500, marginBottom: "0.5rem" }}>
+              <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.875rem", fontWeight: 500, marginBottom: "0.5rem" }}>
                 Email address
               </label>
               <div style={{ position: "relative" }}>
-                <Mail size={16} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "#64748b" }} />
+                <Mail size={16} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }} />
                 <input
                   type="email"
                   required
@@ -302,13 +293,13 @@ function LoginForm() {
             {/* Password Field */}
             <div>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.5rem" }}>
-                <label style={{ color: "#94a3b8", fontSize: "0.875rem", fontWeight: 500 }}>Password</label>
-                <Link href="/forgot-password" style={{ color: "#1e6fff", fontSize: "0.8125rem", textDecoration: "none" }}>
+                <label style={{ color: "var(--text-secondary)", fontSize: "0.875rem", fontWeight: 500 }}>Password</label>
+                <Link href="/forgot-password" style={{ color: "var(--accent-blue-text)", fontSize: "0.8125rem", textDecoration: "none" }}>
                   Forgot password?
                 </Link>
               </div>
               <div style={{ position: "relative" }}>
-                <Lock size={16} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "#64748b" }} />
+                <Lock size={16} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }} />
                 <input
                   type={showPassword ? "text" : "password"}
                   required
@@ -359,9 +350,9 @@ function LoginForm() {
             </button>
           </form>
 
-          <p style={{ textAlign: "center", color: "#64748b", fontSize: "0.875rem", marginTop: "1.5rem" }}>
+          <p style={{ textAlign: "center", color: "var(--text-secondary)", fontSize: "0.875rem", marginTop: "1.5rem" }}>
             Don't have an account?{" "}
-            <Link href={`/signup?next=${encodeURIComponent(next)}`} style={{ color: "#1e6fff", fontWeight: 600, textDecoration: "none" }}>
+            <Link href={`/signup?next=${encodeURIComponent(next)}`} style={{ color: "var(--accent-blue-text)", fontWeight: 600, textDecoration: "none" }}>
               Create one free
             </Link>
           </p>
@@ -382,7 +373,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div style={{ minHeight: "100vh", background: "#0a0f1e" }} />}>
+    <Suspense fallback={<div style={{ minHeight: "100vh", background: "var(--bg-page)" }} />}>
       <LoginForm />
     </Suspense>
   );

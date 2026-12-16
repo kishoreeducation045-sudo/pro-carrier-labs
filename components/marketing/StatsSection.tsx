@@ -68,21 +68,24 @@ function AnimatedStat({ value, label, icon }: { value: string; label: string; ic
       ref={ref}
       className="stat-card"
       style={{
-        background: "rgba(17,24,39,0.8)",
-        border: "1px solid rgba(255,255,255,0.06)",
+        background: "var(--bg-surface)",
+        border: "1px solid var(--border-subtle)",
         borderRadius: 16,
         padding: "2rem",
         textAlign: "center",
+        boxShadow: "var(--shadow-sm)",
         transition: "all 0.2s",
         cursor: "default",
       }}
       onMouseEnter={(e) => {
-        (e.currentTarget as HTMLElement).style.borderColor = "rgba(30,111,255,0.3)";
+        (e.currentTarget as HTMLElement).style.borderColor = "var(--accent-blue-border)";
         (e.currentTarget as HTMLElement).style.transform = "translateY(-4px)";
+        (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-md)";
       }}
       onMouseLeave={(e) => {
-        (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.06)";
+        (e.currentTarget as HTMLElement).style.borderColor = "var(--border-subtle)";
         (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
+        (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-sm)";
       }}
     >
       <div
@@ -90,14 +93,14 @@ function AnimatedStat({ value, label, icon }: { value: string; label: string; ic
         style={{
           width: 48,
           height: 48,
-          background: "rgba(30,111,255,0.12)",
-          border: "1px solid rgba(30,111,255,0.2)",
+          background: "var(--accent-blue-soft)",
+          border: "1px solid var(--accent-blue-border)",
           borderRadius: 12,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           margin: "0 auto 1rem",
-          color: "#1e6fff",
+          color: "var(--accent-blue)",
         }}
       >
         {icon}
@@ -106,14 +109,14 @@ function AnimatedStat({ value, label, icon }: { value: string; label: string; ic
         style={{
           fontSize: "clamp(1.5rem, 3.5vw, 2.25rem)",
           fontWeight: 900,
-          color: "#1e6fff",
+          color: "var(--accent-blue)",
           margin: "0 0 0.25rem",
           letterSpacing: "-0.02em",
         }}
       >
         {display}
       </p>
-      <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: 0 }}>{label}</p>
+      <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: 0 }}>{label}</p>
     </div>
   );
 }

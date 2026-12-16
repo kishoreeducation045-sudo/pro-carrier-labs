@@ -22,11 +22,11 @@ interface CohortEditorClientProps {
 
 const INPUT_STYLE: React.CSSProperties = {
   width: "100%",
-  background: "rgba(255,255,255,0.05)",
-  border: "1px solid rgba(255,255,255,0.12)",
+  background: "var(--bg-surface-muted)",
+  border: "1px solid var(--border-default)",
   borderRadius: 10,
   padding: "0.75rem 1rem",
-  color: "#fff",
+  color: "var(--text-primary)",
   fontSize: "0.9375rem",
   outline: "none",
   boxSizing: "border-box",
@@ -34,7 +34,7 @@ const INPUT_STYLE: React.CSSProperties = {
 
 const LABEL_STYLE: React.CSSProperties = {
   display: "block",
-  color: "#94a3b8",
+  color: "var(--text-secondary)",
   fontSize: "0.8125rem",
   fontWeight: 600,
   marginBottom: "0.375rem",
@@ -43,8 +43,8 @@ const LABEL_STYLE: React.CSSProperties = {
 };
 
 const CARD_STYLE: React.CSSProperties = {
-  background: "rgba(17, 24, 39, 0.85)",
-  border: "1px solid rgba(255, 255, 255, 0.08)",
+  background: "var(--bg-surface)",
+  border: "1px solid var(--border-subtle)",
   borderRadius: 20,
   padding: "2rem",
 };
@@ -53,7 +53,7 @@ const SECTION_TITLE_STYLE: React.CSSProperties = {
   fontSize: "1.125rem",
   fontWeight: 800,
   margin: "0 0 1.5rem",
-  color: "#f9fafb",
+  color: "var(--text-primary)",
   display: "flex",
   alignItems: "center",
   gap: "0.5rem",
@@ -218,7 +218,7 @@ export default function CohortEditorClient({
         <h2 style={SECTION_TITLE_STYLE}>
           <Type size={18} color="#60a5fa" /> 1. Hero Section — Text Copy
         </h2>
-        <p style={{ color: "#64748b", fontSize: "0.8125rem", margin: "0 0 1.5rem" }}>
+        <p style={{ color: "var(--text-muted)", fontSize: "0.8125rem", margin: "0 0 1.5rem" }}>
           Leave any field blank to use the built-in default text.
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
@@ -312,8 +312,8 @@ export default function CohortEditorClient({
         <h2 style={SECTION_TITLE_STYLE}>
           <ImageIcon size={18} color="#f5a623" /> 2. Hero Image Manager
         </h2>
-        <p style={{ color: "#64748b", fontSize: "0.8125rem", margin: "0 0 1.5rem" }}>
-          Paste a Google Drive share link (File → Share → Copy Link). Make sure the file is shared as <strong style={{ color: "#94a3b8" }}>&quot;Anyone with the link&quot;</strong>.
+        <p style={{ color: "var(--text-muted)", fontSize: "0.8125rem", margin: "0 0 1.5rem" }}>
+          Paste a Google Drive share link (File → Share → Copy Link). Make sure the file is shared as <strong style={{ color: "var(--text-secondary)" }}>&quot;Anyone with the link&quot;</strong>.
           If left blank, the default instructor photo is used.
         </p>
 
@@ -373,11 +373,11 @@ export default function CohortEditorClient({
         {imagePreview ? (
           <div
             style={{
-              border: "1px solid rgba(255,255,255,0.1)",
+              border: "1px solid var(--border-default)",
               borderRadius: 14,
               overflow: "hidden",
               position: "relative",
-              background: "#111827",
+              background: "var(--bg-surface)",
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -393,7 +393,7 @@ export default function CohortEditorClient({
                 top: 8,
                 left: 8,
                 background: "rgba(16,185,129,0.9)",
-                color: "#fff",
+                color: "var(--text-primary)",
                 fontSize: "0.6875rem",
                 fontWeight: 800,
                 padding: "0.2rem 0.5rem",
@@ -430,7 +430,7 @@ export default function CohortEditorClient({
         </h2>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.5rem" }} className="two-col">
           {([1, 2, 3, 4] as const).map((n) => (
-            <div key={n} style={{ background: "rgba(255,255,255,0.03)", borderRadius: 12, padding: "1rem" }}>
+            <div key={n} style={{ background: "var(--bg-surface-subtle)", borderRadius: 12, padding: "1rem" }}>
               <p style={{ color: "#1e6fff", fontWeight: 800, fontSize: "0.75rem", margin: "0 0 0.75rem", textTransform: "uppercase" }}>
                 Stat {n}
               </p>
@@ -510,7 +510,7 @@ export default function CohortEditorClient({
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
             <label style={LABEL_STYLE}>Workshop Status</label>
-            <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#94a3b8", cursor: "pointer" }}>
+            <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--text-secondary)", cursor: "pointer" }}>
               <input
                 type="checkbox"
                 checked={cohort.is_active}
@@ -518,7 +518,7 @@ export default function CohortEditorClient({
               />
               Active (visible on homepage)
             </label>
-            <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#94a3b8", cursor: "pointer" }}>
+            <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--text-secondary)", cursor: "pointer" }}>
               <input
                 type="checkbox"
                 checked={cohort.show_countdown}
@@ -554,7 +554,7 @@ export default function CohortEditorClient({
               min={0}
               value={cohort.original_price_inr}
               onChange={(e) => updateCohort("original_price_inr", e.target.value)}
-              style={{ ...INPUT_STYLE, color: "#64748b" }}
+              style={{ ...INPUT_STYLE, color: "var(--text-muted)" }}
             />
           </div>
           <div>

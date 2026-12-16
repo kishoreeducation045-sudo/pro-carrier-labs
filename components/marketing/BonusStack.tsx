@@ -103,7 +103,7 @@ export default function BonusStack({
       className="bonus-section-wrap"
       style={{
         padding: "5rem 1.5rem",
-        background: "linear-gradient(180deg, #0d1526 0%, #0a0f1e 100%)",
+        background: "var(--bg-page)",
       }}
     >
       <div style={{ maxWidth: 900, margin: "0 auto" }}>
@@ -111,9 +111,9 @@ export default function BonusStack({
           <span
             style={{
               display: "inline-block",
-              background: "rgba(245,166,35,0.1)",
-              border: "1px solid rgba(245,166,35,0.3)",
-              color: "#f5a623",
+              background: "var(--accent-gold-soft)",
+              border: "1px solid var(--accent-gold-border)",
+              color: "var(--accent-gold)",
               fontSize: "0.8125rem",
               fontWeight: 700,
               padding: "0.375rem 1rem",
@@ -129,14 +129,14 @@ export default function BonusStack({
             style={{
               fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)",
               fontWeight: 800,
-              color: "#f9fafb",
+              color: "var(--text-primary)",
               margin: "0 0 0.75rem",
               letterSpacing: "-0.02em",
             }}
           >
             {renderTitle()}
           </h2>
-          <p style={{ color: "#94a3b8", margin: 0 }}>
+          <p style={{ color: "var(--text-secondary)", margin: 0 }}>
             {displaySubtitle}
           </p>
         </div>
@@ -150,34 +150,34 @@ export default function BonusStack({
                 display: "flex",
                 alignItems: "center",
                 gap: "1.25rem",
-                background: "rgba(17,24,39,0.8)",
-                border: "1px solid rgba(255,255,255,0.06)",
+                background: "var(--bg-surface)",
+                border: "1px solid var(--border-subtle)",
+                boxShadow: "var(--shadow-sm)",
                 borderRadius: 14,
                 padding: "1.25rem 1.5rem",
                 transition: "all 0.2s",
               }}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = "rgba(30,111,255,0.3)";
-                (e.currentTarget as HTMLElement).style.background = "rgba(30,111,255,0.05)";
+                (e.currentTarget as HTMLElement).style.borderColor = "var(--accent-blue-border)";
+                (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-md)";
               }}
               onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.06)";
-                (e.currentTarget as HTMLElement).style.background = "rgba(17,24,39,0.8)";
+                (e.currentTarget as HTMLElement).style.borderColor = "var(--border-subtle)";
+                (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-sm)";
               }}
             >
-              {/* Icon with dark background */}
+              {/* Icon */}
               <div
                 style={{
                   width: 48,
                   height: 48,
                   flexShrink: 0,
-                  background: "rgba(10, 15, 30, 0.95)",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
+                  background: "var(--bg-surface-muted)",
+                  border: "1px solid var(--border-subtle)",
                   borderRadius: 12,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  boxShadow: "inset 0 1px 1px rgba(255,255,255,0.05), 0 4px 12px rgba(0,0,0,0.3)",
                   overflow: "hidden",
                 }}
               >
@@ -194,23 +194,23 @@ export default function BonusStack({
               </div>
 
               <div style={{ flex: 1, minWidth: 0 }}>
-                <p style={{ color: "#f9fafb", fontWeight: 700, margin: "0 0 0.25rem", fontSize: "1rem" }}>
+                <p style={{ color: "var(--text-primary)", fontWeight: 700, margin: "0 0 0.25rem", fontSize: "1rem" }}>
                   {bonus.title}
                 </p>
-                <p style={{ color: "#64748b", fontSize: "0.875rem", margin: 0, lineHeight: 1.6 }}>
+                <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: 0, lineHeight: 1.6 }}>
                   {bonus.description}
                 </p>
               </div>
 
               <div className="bonus-card-price" style={{ flexShrink: 0, textAlign: "right" }}>
-                <p style={{ color: "#64748b", fontSize: "0.75rem", textDecoration: "line-through", margin: "0 0 2px" }}>
+                <p style={{ color: "var(--text-muted)", fontSize: "0.75rem", textDecoration: "line-through", margin: "0 0 2px" }}>
                   ₹{bonus.value.toLocaleString("en-IN")}
                 </p>
                 <p
                   style={{
-                    background: "rgba(16,185,129,0.15)",
-                    border: "1px solid rgba(16,185,129,0.3)",
-                    color: "#10b981",
+                    background: "var(--accent-green-soft)",
+                    border: "1px solid var(--accent-green-border)",
+                    color: "var(--accent-green)",
                     fontWeight: 700,
                     fontSize: "0.75rem",
                     padding: "0.2rem 0.5rem",
@@ -232,15 +232,16 @@ export default function BonusStack({
           style={{
             marginTop: "1.5rem",
             padding: "1.25rem 1.5rem",
-            background: "linear-gradient(135deg, rgba(245,166,35,0.08), rgba(30,111,255,0.06))",
-            border: "1px solid rgba(245,166,35,0.2)",
+            background: "var(--bg-surface)",
+            border: "1px solid var(--accent-gold-border)",
+            boxShadow: "var(--shadow-sm)",
             borderRadius: 14,
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
           }}
         >
-          <span style={{ color: "#f9fafb", fontWeight: 700, fontSize: "1rem" }}>
+          <span style={{ color: "var(--text-primary)", fontWeight: 700, fontSize: "1rem" }}>
             Total Value of All Bonuses
           </span>
           <span style={{ color: "#f5a623", fontWeight: 900, fontSize: "1.5rem" }}>

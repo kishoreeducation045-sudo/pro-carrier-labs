@@ -78,12 +78,12 @@ export default async function AdminUsersPage() {
             fontWeight: 900,
             margin: "0 0 0.5rem",
             letterSpacing: "-0.02em",
-            color: "#f9fafb",
+            color: "var(--text-primary)",
           }}
         >
           Users & Details
         </h1>
-        <p style={{ color: "#94a3b8", fontSize: "0.95rem", margin: 0, maxWidth: 750 }}>
+        <p style={{ color: "var(--text-secondary)", fontSize: "0.95rem", margin: 0, maxWidth: 750 }}>
           Central live registry of every user who has logged in to the platform. View their registered name, verified email address, roles, and account activity.
         </p>
       </div>

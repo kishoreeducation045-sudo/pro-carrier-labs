@@ -181,19 +181,19 @@ export default function InstructorTab({
       {/* 1. Header & Profile Settings */}
       <div
         style={{
-          background: "rgba(17, 24, 39, 0.85)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          background: "var(--bg-surface)",
+          border: "1px solid var(--border-subtle)",
           borderRadius: 20,
           padding: "1.75rem",
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
           <div>
-            <h2 style={{ fontSize: "1.125rem", fontWeight: 800, color: "#f9fafb", margin: "0 0 0.25rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <h2 style={{ fontSize: "1.125rem", fontWeight: 800, color: "var(--text-primary)", margin: "0 0 0.25rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
               <UserCheck size={18} color="#f5a623" />
               Instructor Profile & Section Settings
             </h2>
-            <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: 0 }}>
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: 0 }}>
               Edit the instructor name, bio paragraph, photo, and call-to-action button.
             </p>
           </div>
@@ -204,9 +204,9 @@ export default function InstructorTab({
               display: "inline-flex",
               alignItems: "center",
               gap: "0.375rem",
-              background: "rgba(255,255,255,0.05)",
-              border: "1px solid rgba(255,255,255,0.12)",
-              color: "#cbd5e1",
+              background: "var(--bg-surface-muted)",
+              border: "1px solid var(--border-default)",
+              color: "var(--text-secondary)",
               fontSize: "0.8125rem",
               padding: "0.4rem 0.75rem",
               borderRadius: 8,
@@ -219,7 +219,7 @@ export default function InstructorTab({
 
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.25rem", marginBottom: "1.25rem" }}>
           <div>
-            <label style={{ display: "block", color: "#cbd5e1", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
+            <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
               Badge Pill Text
             </label>
             <input
@@ -229,18 +229,18 @@ export default function InstructorTab({
               placeholder="e.g. YOUR INSTRUCTOR"
               style={{
                 width: "100%",
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.12)",
+                background: "var(--bg-surface-muted)",
+                border: "1px solid var(--border-default)",
                 borderRadius: 10,
                 padding: "0.75rem 1rem",
-                color: "#fff",
+                color: "var(--text-primary)",
                 fontSize: "0.9375rem",
               }}
             />
           </div>
 
           <div>
-            <label style={{ display: "block", color: "#cbd5e1", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
+            <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
               Main Heading / Instructor Name
             </label>
             <input
@@ -250,11 +250,11 @@ export default function InstructorTab({
               placeholder="e.g. Meet Neeraj Kumar"
               style={{
                 width: "100%",
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.12)",
+                background: "var(--bg-surface-muted)",
+                border: "1px solid var(--border-default)",
                 borderRadius: 10,
                 padding: "0.75rem 1rem",
-                color: "#fff",
+                color: "var(--text-primary)",
                 fontSize: "0.9375rem",
               }}
             />
@@ -263,7 +263,7 @@ export default function InstructorTab({
 
         <div style={{ display: "grid", gridTemplateColumns: "1.5fr 1fr", gap: "1.25rem", marginBottom: "1.25rem" }}>
           <div>
-            <label style={{ display: "block", color: "#cbd5e1", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
+            <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
               Photo Image URL or Path
             </label>
             <input
@@ -273,17 +273,17 @@ export default function InstructorTab({
               placeholder="e.g. /neeraj-suit.jpg or https://..."
               style={{
                 width: "100%",
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.12)",
+                background: "var(--bg-surface-muted)",
+                border: "1px solid var(--border-default)",
                 borderRadius: 10,
                 padding: "0.75rem 1rem",
-                color: "#fff",
+                color: "var(--text-primary)",
                 fontSize: "0.9375rem",
               }}
             />
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "1rem", background: "rgba(255,255,255,0.03)", padding: "0.5rem 1rem", borderRadius: 10, border: "1px solid rgba(255,255,255,0.08)" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "1rem", background: "var(--bg-surface-subtle)", padding: "0.5rem 1rem", borderRadius: 10, border: "1px solid var(--border-subtle)" }}>
             <div style={{ width: 44, height: 44, borderRadius: 8, overflow: "hidden", background: "#1f2937", flexShrink: 0 }}>
               <Image
                 src={imageUrl || "/neeraj-suit.jpg"}
@@ -293,14 +293,14 @@ export default function InstructorTab({
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
               />
             </div>
-            <span style={{ fontSize: "0.75rem", color: "#94a3b8" }}>
+            <span style={{ fontSize: "0.75rem", color: "var(--text-secondary)" }}>
               Active photo preview
             </span>
           </div>
         </div>
 
         <div style={{ marginBottom: "1.25rem" }}>
-          <label style={{ display: "block", color: "#cbd5e1", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
+          <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
             Biography Text
           </label>
           <textarea
@@ -310,11 +310,11 @@ export default function InstructorTab({
             placeholder="Write instructor biography, background, and achievement highlights..."
             style={{
               width: "100%",
-              background: "rgba(255,255,255,0.05)",
-              border: "1px solid rgba(255,255,255,0.12)",
+              background: "var(--bg-surface-muted)",
+              border: "1px solid var(--border-default)",
               borderRadius: 10,
               padding: "0.75rem 1rem",
-              color: "#fff",
+              color: "var(--text-primary)",
               fontSize: "0.9375rem",
               lineHeight: 1.6,
               resize: "vertical",
@@ -324,7 +324,7 @@ export default function InstructorTab({
 
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.25rem" }}>
           <div>
-            <label style={{ display: "block", color: "#cbd5e1", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
+            <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
               CTA Button Label
             </label>
             <input
@@ -334,18 +334,18 @@ export default function InstructorTab({
               placeholder="e.g. Learn from Neeraj"
               style={{
                 width: "100%",
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.12)",
+                background: "var(--bg-surface-muted)",
+                border: "1px solid var(--border-default)",
                 borderRadius: 10,
                 padding: "0.75rem 1rem",
-                color: "#fff",
+                color: "var(--text-primary)",
                 fontSize: "0.9375rem",
               }}
             />
           </div>
 
           <div>
-            <label style={{ display: "block", color: "#cbd5e1", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
+            <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
               CTA Button Destination Link
             </label>
             <input
@@ -355,11 +355,11 @@ export default function InstructorTab({
               placeholder="e.g. /workshops"
               style={{
                 width: "100%",
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.12)",
+                background: "var(--bg-surface-muted)",
+                border: "1px solid var(--border-default)",
                 borderRadius: 10,
                 padding: "0.75rem 1rem",
-                color: "#fff",
+                color: "var(--text-primary)",
                 fontSize: "0.9375rem",
               }}
             />
@@ -370,18 +370,18 @@ export default function InstructorTab({
       {/* 2. Key Stats Manager */}
       <div
         style={{
-          background: "rgba(17, 24, 39, 0.85)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          background: "var(--bg-surface)",
+          border: "1px solid var(--border-subtle)",
           borderRadius: 20,
           padding: "1.75rem",
         }}
       >
         <div style={{ marginBottom: "1.25rem" }}>
-          <h2 style={{ fontSize: "1.125rem", fontWeight: 800, color: "#f9fafb", margin: "0 0 0.25rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+          <h2 style={{ fontSize: "1.125rem", fontWeight: 800, color: "var(--text-primary)", margin: "0 0 0.25rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
             <TrendingUp size={18} color="#60a5fa" />
             Instructor Stat Boxes ({stats.length})
           </h2>
-          <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: 0 }}>
+          <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: 0 }}>
             Highlighted statistics appearing below the instructor photo (e.g. 12K+ Trained, 150+ Workshops, 4.9★ Avg Rating).
           </p>
         </div>
@@ -393,7 +393,7 @@ export default function InstructorTab({
               key={idx}
               style={{
                 background: "rgba(10, 15, 30, 0.7)",
-                border: "1px solid rgba(255, 255, 255, 0.08)",
+                border: "1px solid var(--border-subtle)",
                 borderRadius: 14,
                 padding: "1rem 1.25rem",
                 display: "flex",
@@ -429,7 +429,7 @@ export default function InstructorTab({
                       border: "1px solid rgba(255,255,255,0.15)",
                       borderRadius: 8,
                       padding: "0.5rem 0.75rem",
-                      color: "#fff",
+                      color: "var(--text-primary)",
                       fontSize: "0.875rem",
                     }}
                   />
@@ -441,7 +441,7 @@ export default function InstructorTab({
                         flex: 1,
                         background: "#10b981",
                         border: "none",
-                        color: "#fff",
+                        color: "#ffffff",
                         fontWeight: 700,
                         padding: "0.375rem",
                         borderRadius: 6,
@@ -461,7 +461,7 @@ export default function InstructorTab({
                       style={{
                         background: "rgba(255,255,255,0.1)",
                         border: "none",
-                        color: "#cbd5e1",
+                        color: "var(--text-secondary)",
                         padding: "0.375rem 0.75rem",
                         borderRadius: 6,
                         cursor: "pointer",
@@ -478,12 +478,12 @@ export default function InstructorTab({
                     <span style={{ color: "#1e6fff", fontWeight: 800, fontSize: "1.375rem", display: "block" }}>
                       {st.value}
                     </span>
-                    <span style={{ color: "#94a3b8", fontSize: "0.8125rem", fontWeight: 500 }}>
+                    <span style={{ color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 500 }}>
                       {st.label}
                     </span>
                   </div>
 
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: "0.625rem" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid var(--border-subtle)", paddingTop: "0.625rem" }}>
                     <div style={{ display: "flex", gap: "0.25rem" }}>
                       <button
                         type="button"
@@ -492,7 +492,7 @@ export default function InstructorTab({
                         style={{
                           background: "transparent",
                           border: "none",
-                          color: idx === 0 ? "#475569" : "#94a3b8",
+                          color: idx === 0 ? "#475569" : "var(--text-secondary)",
                           cursor: idx === 0 ? "not-allowed" : "pointer",
                           padding: "0.25rem",
                         }}
@@ -506,7 +506,7 @@ export default function InstructorTab({
                         style={{
                           background: "transparent",
                           border: "none",
-                          color: idx === stats.length - 1 ? "#475569" : "#94a3b8",
+                          color: idx === stats.length - 1 ? "#475569" : "var(--text-secondary)",
                           cursor: idx === stats.length - 1 ? "not-allowed" : "pointer",
                           padding: "0.25rem",
                         }}
@@ -569,11 +569,11 @@ export default function InstructorTab({
             placeholder="Stat Value (e.g. 500+)"
             style={{
               flex: "1 1 140px",
-              background: "rgba(255,255,255,0.05)",
-              border: "1px solid rgba(255,255,255,0.12)",
+              background: "var(--bg-surface-muted)",
+              border: "1px solid var(--border-default)",
               borderRadius: 8,
               padding: "0.625rem 0.875rem",
-              color: "#fff",
+              color: "var(--text-primary)",
               fontSize: "0.875rem",
             }}
           />
@@ -584,11 +584,11 @@ export default function InstructorTab({
             placeholder="Stat Label (e.g. 5-Star Reviews)"
             style={{
               flex: "2 1 200px",
-              background: "rgba(255,255,255,0.05)",
-              border: "1px solid rgba(255,255,255,0.12)",
+              background: "var(--bg-surface-muted)",
+              border: "1px solid var(--border-default)",
               borderRadius: 8,
               padding: "0.625rem 0.875rem",
-              color: "#fff",
+              color: "var(--text-primary)",
               fontSize: "0.875rem",
             }}
           />
@@ -600,7 +600,7 @@ export default function InstructorTab({
               gap: "0.375rem",
               background: "#1e6fff",
               border: "none",
-              color: "#fff",
+              color: "#ffffff",
               fontWeight: 700,
               fontSize: "0.875rem",
               padding: "0.625rem 1.125rem",
@@ -616,18 +616,18 @@ export default function InstructorTab({
       {/* 3. Credentials & Highlights Checklist */}
       <div
         style={{
-          background: "rgba(17, 24, 39, 0.85)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          background: "var(--bg-surface)",
+          border: "1px solid var(--border-subtle)",
           borderRadius: 20,
           padding: "1.75rem",
         }}
       >
         <div style={{ marginBottom: "1.25rem" }}>
-          <h2 style={{ fontSize: "1.125rem", fontWeight: 800, color: "#f9fafb", margin: "0 0 0.25rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+          <h2 style={{ fontSize: "1.125rem", fontWeight: 800, color: "var(--text-primary)", margin: "0 0 0.25rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
             <CheckCircle2 size={18} color="#10b981" />
             Credentials & Achievements ({credentials.length})
           </h2>
-          <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: 0 }}>
+          <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: 0 }}>
             Bullet points displayed next to the bio with verified checkmark icons.
           </p>
         </div>
@@ -641,11 +641,11 @@ export default function InstructorTab({
             placeholder="e.g. Featured Keynote Speaker at Google Cloud Summit"
             style={{
               flex: 1,
-              background: "rgba(255,255,255,0.05)",
-              border: "1px solid rgba(255,255,255,0.12)",
+              background: "var(--bg-surface-muted)",
+              border: "1px solid var(--border-default)",
               borderRadius: 10,
               padding: "0.75rem 1rem",
-              color: "#fff",
+              color: "var(--text-primary)",
               fontSize: "0.9375rem",
             }}
           />
@@ -657,7 +657,7 @@ export default function InstructorTab({
               gap: "0.375rem",
               background: "#10b981",
               border: "none",
-              color: "#fff",
+              color: "#ffffff",
               fontWeight: 700,
               fontSize: "0.875rem",
               padding: "0.75rem 1.25rem",
@@ -676,7 +676,7 @@ export default function InstructorTab({
               key={idx}
               style={{
                 background: "rgba(10, 15, 30, 0.6)",
-                border: "1px solid rgba(255, 255, 255, 0.06)",
+                border: "1px solid var(--border-subtle)",
                 borderRadius: 12,
                 padding: "0.875rem 1rem",
                 display: "flex",
@@ -698,7 +698,7 @@ export default function InstructorTab({
                       border: "1px solid rgba(30,111,255,0.5)",
                       borderRadius: 6,
                       padding: "0.375rem 0.625rem",
-                      color: "#fff",
+                      color: "var(--text-primary)",
                       fontSize: "0.9375rem",
                     }}
                   />
@@ -716,7 +716,7 @@ export default function InstructorTab({
                       style={{
                         background: "#10b981",
                         border: "none",
-                        color: "#fff",
+                        color: "#ffffff",
                         padding: "0.375rem 0.625rem",
                         borderRadius: 6,
                         cursor: "pointer",
@@ -735,7 +735,7 @@ export default function InstructorTab({
                       style={{
                         background: "rgba(255,255,255,0.1)",
                         border: "none",
-                        color: "#cbd5e1",
+                        color: "var(--text-secondary)",
                         padding: "0.375rem",
                         borderRadius: 6,
                         cursor: "pointer",
@@ -753,7 +753,7 @@ export default function InstructorTab({
                       style={{
                         background: "transparent",
                         border: "none",
-                        color: idx === 0 ? "#475569" : "#94a3b8",
+                        color: idx === 0 ? "#475569" : "var(--text-secondary)",
                         cursor: idx === 0 ? "not-allowed" : "pointer",
                         padding: "0.25rem",
                       }}
@@ -767,7 +767,7 @@ export default function InstructorTab({
                       style={{
                         background: "transparent",
                         border: "none",
-                        color: idx === credentials.length - 1 ? "#475569" : "#94a3b8",
+                        color: idx === credentials.length - 1 ? "#475569" : "var(--text-secondary)",
                         cursor: idx === credentials.length - 1 ? "not-allowed" : "pointer",
                         padding: "0.25rem",
                       }}
@@ -848,7 +848,7 @@ export default function InstructorTab({
             >
               {badge}
             </span>
-            <h2 style={{ fontSize: "2rem", fontWeight: 800, color: "#f9fafb", margin: 0 }}>
+            <h2 style={{ fontSize: "2rem", fontWeight: 800, color: "var(--text-primary)", margin: 0 }}>
               {name}
             </h2>
           </div>
@@ -856,7 +856,7 @@ export default function InstructorTab({
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1.5fr", gap: "2.5rem", alignItems: "center" }}>
             {/* Photo & Stats preview */}
             <div>
-              <div style={{ borderRadius: 20, overflow: "hidden", border: "1px solid rgba(255,255,255,0.08)", boxShadow: "0 20px 40px rgba(0,0,0,0.5)" }}>
+              <div style={{ borderRadius: 20, overflow: "hidden", border: "1px solid var(--border-subtle)", boxShadow: "0 20px 40px rgba(0,0,0,0.5)" }}>
                 <Image
                   src={imageUrl || "/neeraj-suit.jpg"}
                   alt={name}
@@ -868,9 +868,9 @@ export default function InstructorTab({
 
               <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(stats.length, 3)}, 1fr)`, gap: "0.5rem", marginTop: "1rem" }}>
                 {stats.map((s, i) => (
-                  <div key={i} style={{ background: "rgba(17,24,39,0.9)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 10, padding: "0.75rem", textAlign: "center" }}>
+                  <div key={i} style={{ background: "var(--bg-surface)", border: "1px solid var(--border-subtle)", borderRadius: 10, padding: "0.75rem", textAlign: "center" }}>
                     <p style={{ color: "#1e6fff", fontWeight: 800, fontSize: "1.125rem", margin: 0 }}>{s.value}</p>
-                    <p style={{ color: "#64748b", fontSize: "0.6875rem", margin: 0 }}>{s.label}</p>
+                    <p style={{ color: "var(--text-muted)", fontSize: "0.6875rem", margin: 0 }}>{s.label}</p>
                   </div>
                 ))}
               </div>
@@ -878,7 +878,7 @@ export default function InstructorTab({
 
             {/* Bio & Credentials preview */}
             <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-              <p style={{ color: "#94a3b8", fontSize: "0.9375rem", margin: 0, lineHeight: 1.7, whiteSpace: "pre-line" }}>
+              <p style={{ color: "var(--text-secondary)", fontSize: "0.9375rem", margin: 0, lineHeight: 1.7, whiteSpace: "pre-line" }}>
                 {bio}
               </p>
 
@@ -886,7 +886,7 @@ export default function InstructorTab({
                 {credentials.map((cred, i) => (
                   <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: "0.625rem" }}>
                     <CheckCircle2 size={16} color="#10b981" style={{ flexShrink: 0, marginTop: 2 }} />
-                    <span style={{ color: "#94a3b8", fontSize: "0.875rem", lineHeight: 1.5 }}>{cred}</span>
+                    <span style={{ color: "var(--text-secondary)", fontSize: "0.875rem", lineHeight: 1.5 }}>{cred}</span>
                   </div>
                 ))}
               </div>
@@ -897,7 +897,7 @@ export default function InstructorTab({
                   alignItems: "center",
                   gap: "0.5rem",
                   background: "#1e6fff",
-                  color: "#fff",
+                  color: "#ffffff",
                   fontWeight: 700,
                   fontSize: "0.875rem",
                   padding: "0.875rem 1.75rem",

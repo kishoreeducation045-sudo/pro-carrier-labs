@@ -61,7 +61,7 @@ export default function FAQSection({ badge, title, faqs }: FAQSectionProps = {})
       className="faq-section-wrap"
       style={{
         padding: "5rem 1.5rem",
-        background: "linear-gradient(180deg, #0a0f1e 0%, #0d1526 100%)",
+        background: "var(--bg-page-alt)",
       }}
     >
       <div style={{ maxWidth: 800, margin: "0 auto" }}>
@@ -69,9 +69,9 @@ export default function FAQSection({ badge, title, faqs }: FAQSectionProps = {})
           <span
             style={{
               display: "inline-block",
-              background: "rgba(30,111,255,0.1)",
-              border: "1px solid rgba(30,111,255,0.25)",
-              color: "#60a5fa",
+              background: "var(--accent-blue-soft)",
+              border: "1px solid var(--accent-blue-border)",
+              color: "var(--accent-blue-text)",
               fontSize: "0.8125rem",
               fontWeight: 700,
               padding: "0.375rem 1rem",
@@ -87,7 +87,7 @@ export default function FAQSection({ badge, title, faqs }: FAQSectionProps = {})
             style={{
               fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)",
               fontWeight: 800,
-              color: "#f9fafb",
+              color: "var(--text-primary)",
               margin: 0,
               letterSpacing: "-0.02em",
             }}
@@ -98,8 +98,9 @@ export default function FAQSection({ badge, title, faqs }: FAQSectionProps = {})
 
         <div
           style={{
-            background: "rgba(17,24,39,0.8)",
-            border: "1px solid rgba(255,255,255,0.06)",
+            background: "var(--bg-surface)",
+            border: "1px solid var(--border-subtle)",
+            boxShadow: "var(--shadow-sm)",
             borderRadius: 20,
             overflow: "hidden",
           }}
@@ -108,7 +109,7 @@ export default function FAQSection({ badge, title, faqs }: FAQSectionProps = {})
             <div
               key={i}
               style={{
-                borderBottom: i < displayFaqs.length - 1 ? "1px solid rgba(255,255,255,0.04)" : "none",
+                borderBottom: i < displayFaqs.length - 1 ? "1px solid var(--border-subtle)" : "none",
               }}
             >
               <button
@@ -120,7 +121,7 @@ export default function FAQSection({ badge, title, faqs }: FAQSectionProps = {})
                   padding: "1.375rem 1.75rem",
                   background: "none",
                   border: "none",
-                  color: open === i ? "#f9fafb" : "#d1d5db",
+                  color: open === i ? "var(--text-primary)" : "var(--text-secondary)",
                   fontWeight: 600,
                   fontSize: "1rem",
                   cursor: "pointer",
@@ -135,7 +136,7 @@ export default function FAQSection({ badge, title, faqs }: FAQSectionProps = {})
                 <div
                   style={{
                     flexShrink: 0,
-                    color: open === i ? "#1e6fff" : "#64748b",
+                    color: open === i ? "var(--accent-blue)" : "var(--text-muted)",
                     transition: "transform 0.3s ease",
                     transform: open === i ? "rotate(180deg)" : "rotate(0deg)",
                   }}
@@ -155,7 +156,7 @@ export default function FAQSection({ badge, title, faqs }: FAQSectionProps = {})
                   className="faq-answer-text"
                   style={{
                     padding: "0 1.75rem 1.375rem",
-                    color: "#94a3b8",
+                    color: "var(--text-secondary)",
                     fontSize: "0.9375rem",
                     lineHeight: 1.7,
                     margin: 0,

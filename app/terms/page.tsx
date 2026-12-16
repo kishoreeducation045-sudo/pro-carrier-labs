@@ -12,15 +12,15 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
       style={{
         fontSize: "1.25rem",
         fontWeight: 700,
-        color: "#f9fafb",
+        color: "var(--text-primary)",
         marginBottom: "1rem",
         paddingBottom: "0.5rem",
-        borderBottom: "1px solid rgba(255,255,255,0.06)",
+        borderBottom: "1px solid var(--border-subtle)",
       }}
     >
       {title}
     </h2>
-    <div style={{ color: "#94a3b8", fontSize: "0.95rem", lineHeight: 1.8 }}>{children}</div>
+    <div style={{ color: "var(--text-secondary)", fontSize: "0.95rem", lineHeight: 1.8 }}>{children}</div>
   </div>
 );
 
@@ -30,9 +30,9 @@ export default function TermsPage() {
       <Navbar />
       <main
         style={{
-          background: "#0a0f1e",
+          background: "var(--bg-page)",
           minHeight: "100vh",
-          padding: "7rem 1.5rem 5rem",
+          padding: "7.5rem 1.5rem 5rem",
         }}
       >
         <div style={{ maxWidth: 800, margin: "0 auto" }}>
@@ -41,9 +41,9 @@ export default function TermsPage() {
             <span
               style={{
                 display: "inline-block",
-                background: "rgba(30,111,255,0.12)",
-                border: "1px solid rgba(30,111,255,0.3)",
-                color: "#60a5fa",
+                background: "var(--accent-blue-soft)",
+                border: "1px solid var(--accent-blue-border)",
+                color: "var(--accent-blue-text)",
                 fontSize: "0.75rem",
                 fontWeight: 600,
                 letterSpacing: "0.08em",
@@ -59,14 +59,14 @@ export default function TermsPage() {
               style={{
                 fontSize: "clamp(1.75rem, 4vw, 2.5rem)",
                 fontWeight: 800,
-                color: "#f9fafb",
+                color: "var(--text-primary)",
                 marginBottom: "0.75rem",
                 letterSpacing: "-0.02em",
               }}
             >
               Terms of Service
             </h1>
-            <p style={{ color: "#64748b", fontSize: "0.9rem" }}>
+            <p style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>
               Last updated: November 2026 &nbsp;·&nbsp; Effective immediately
             </p>
           </div>
@@ -74,8 +74,9 @@ export default function TermsPage() {
           {/* Card */}
           <div
             style={{
-              background: "rgba(255,255,255,0.03)",
-              border: "1px solid rgba(255,255,255,0.07)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-subtle)",
+              boxShadow: "var(--shadow-sm)",
               borderRadius: 16,
               padding: "clamp(1.5rem, 4vw, 3rem)",
             }}

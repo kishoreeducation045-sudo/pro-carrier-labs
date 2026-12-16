@@ -10,12 +10,12 @@ import {
   Receipt,
   RotateCcw,
   Shield,
-  Zap,
   LogOut,
   ExternalLink,
   LayoutTemplate,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import ThemeToggle from "../ThemeToggle";
 
 export default function AdminSidebar() {
   const pathname = usePathname();
@@ -48,8 +48,8 @@ export default function AdminSidebar() {
     <aside
       style={{
         width: 260,
-        background: "#0d1526",
-        borderRight: "1px solid rgba(255, 255, 255, 0.08)",
+        background: "var(--bg-sidebar)",
+        borderRight: "1px solid var(--border-subtle)",
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
@@ -69,28 +69,22 @@ export default function AdminSidebar() {
             gap: "0.5rem",
             textDecoration: "none",
             padding: "0 0.75rem 1.5rem",
-            borderBottom: "1px solid rgba(255, 255, 255, 0.06)",
+            borderBottom: "1px solid var(--border-subtle)",
             marginBottom: "1.5rem",
           }}
         >
-          <div
-            style={{
-              width: 34,
-              height: 34,
-              background: "linear-gradient(135deg, #1e6fff, #f5a623)",
-              borderRadius: 8,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <Zap size={18} color="#fff" fill="#fff" />
-          </div>
+          <img
+            src="/logo.jpeg"
+            alt="ProCareerLabs Logo"
+            width={34}
+            height={34}
+            style={{ width: 34, height: 34, borderRadius: 8, objectFit: "contain" }}
+          />
           <div>
-            <div style={{ fontWeight: 800, fontSize: "1.0625rem", color: "#f9fafb", letterSpacing: "-0.02em" }}>
-              Pro<span style={{ color: "#1e6fff" }}>Career</span>Labs
+            <div style={{ fontWeight: 800, fontSize: "1.0625rem", color: "var(--text-primary)", letterSpacing: "-0.02em" }}>
+              Pro<span style={{ color: "var(--accent-blue)" }}>Career</span>Labs
             </div>
-            <div style={{ fontSize: "0.6875rem", color: "#f5a623", fontWeight: 700, letterSpacing: "0.08em" }}>
+            <div style={{ fontSize: "0.6875rem", color: "var(--accent-gold)", fontWeight: 700, letterSpacing: "0.08em" }}>
               ADMIN CONSOLE
             </div>
           </div>
@@ -113,24 +107,22 @@ export default function AdminSidebar() {
                   fontSize: "0.875rem",
                   fontWeight: 600,
                   textDecoration: "none",
-                  color: isActive ? "#f9fafb" : "#94a3b8",
-                  background: isActive
-                    ? "linear-gradient(135deg, rgba(30, 111, 255, 0.25), rgba(30, 111, 255, 0.1))"
-                    : "transparent",
-                  border: isActive ? "1px solid rgba(30, 111, 255, 0.4)" : "1px solid transparent",
+                  color: isActive ? "var(--accent-blue-text)" : "var(--text-secondary)",
+                  background: isActive ? "var(--accent-blue-soft)" : "transparent",
+                  border: isActive ? "1px solid var(--accent-blue-border)" : "1px solid transparent",
                   transition: "all 0.15s ease",
                 }}
               >
                 <div style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}>
-                  <span style={{ color: isActive ? "#1e6fff" : "#64748b" }}>{item.icon}</span>
+                  <span style={{ color: isActive ? "var(--accent-blue)" : "var(--text-muted)" }}>{item.icon}</span>
                   <span>{item.name}</span>
                 </div>
                 {item.highlight && (
                   <span
                     style={{
                       fontSize: "0.625rem",
-                      background: "rgba(245, 166, 35, 0.2)",
-                      color: "#f5a623",
+                      background: "var(--accent-gold-soft)",
+                      color: "var(--accent-gold)",
                       fontWeight: 800,
                       padding: "0.15rem 0.4rem",
                       borderRadius: 4,
@@ -146,7 +138,11 @@ export default function AdminSidebar() {
       </div>
 
       {/* Footer / Shortcuts */}
-      <div style={{ borderTop: "1px solid rgba(255, 255, 255, 0.06)", paddingTop: "1rem" }}>
+      <div style={{ borderTop: "1px solid var(--border-subtle)", paddingTop: "1rem" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0.25rem 0.875rem 0.75rem" }}>
+          <span style={{ fontSize: "0.8125rem", color: "var(--text-secondary)", fontWeight: 600 }}>Theme</span>
+          <ThemeToggle compact />
+        </div>
         <Link
           href="/"
           target="_blank"
@@ -155,7 +151,7 @@ export default function AdminSidebar() {
             alignItems: "center",
             justifyContent: "space-between",
             padding: "0.5rem 0.875rem",
-            color: "#94a3b8",
+            color: "var(--text-secondary)",
             fontSize: "0.8125rem",
             textDecoration: "none",
             borderRadius: 8,
@@ -174,9 +170,9 @@ export default function AdminSidebar() {
             alignItems: "center",
             gap: "0.5rem",
             padding: "0.625rem 0.875rem",
-            background: "rgba(239, 68, 68, 0.1)",
-            border: "1px solid rgba(239, 68, 68, 0.2)",
-            color: "#fca5a5",
+            background: "var(--accent-red-soft)",
+            border: "1px solid var(--accent-red-border)",
+            color: "var(--accent-red)",
             borderRadius: 8,
             fontSize: "0.8125rem",
             fontWeight: 600,

@@ -98,8 +98,8 @@ export default function EnrollButton({ courseId, courseTitle, price }: EnrollBut
         >
           <div
             style={{
-              background: "#111827",
-              border: "1px solid rgba(255, 255, 255, 0.12)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-default)",
               borderRadius: 20,
               maxWidth: 480,
               width: "100%",
@@ -108,16 +108,16 @@ export default function EnrollButton({ courseId, courseTitle, price }: EnrollBut
               position: "relative",
             }}
           >
-            <h3 style={{ fontSize: "1.375rem", fontWeight: 800, color: "#f9fafb", margin: "0 0 0.5rem" }}>
+            <h3 style={{ fontSize: "1.375rem", fontWeight: 800, color: "var(--text-primary)", margin: "0 0 0.5rem" }}>
               Confirm Student Information
             </h3>
-            <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: "0 0 1.5rem" }}>
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: "0 0 1.5rem" }}>
               These details will be attached to your unique ProCareerLabs Student ID and verified Razorpay bank UTR receipt.
             </p>
 
             <form onSubmit={handleProceedToRazorpay} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
               <div>
-                <label style={{ display: "block", color: "#94a3b8", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
+                <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
                   WhatsApp / Contact Number *
                 </label>
                 <input
@@ -129,17 +129,17 @@ export default function EnrollButton({ courseId, courseTitle, price }: EnrollBut
                   className="input-field"
                   style={{
                     width: "100%",
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid rgba(255,255,255,0.12)",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
                     borderRadius: 10,
                     padding: "0.75rem 1rem",
-                    color: "#fff",
+                    color: "var(--text-primary)",
                   }}
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", color: "#94a3b8", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
+                <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
                   Billing Address (Optional)
                 </label>
                 <input
@@ -150,18 +150,18 @@ export default function EnrollButton({ courseId, courseTitle, price }: EnrollBut
                   className="input-field"
                   style={{
                     width: "100%",
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid rgba(255,255,255,0.12)",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
                     borderRadius: 10,
                     padding: "0.75rem 1rem",
-                    color: "#fff",
+                    color: "var(--text-primary)",
                   }}
                 />
               </div>
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "1rem" }}>
                 <div>
-                  <label style={{ display: "block", color: "#94a3b8", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
+                  <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
                     City / State
                   </label>
                   <input
@@ -172,11 +172,11 @@ export default function EnrollButton({ courseId, courseTitle, price }: EnrollBut
                     className="input-field"
                     style={{
                       width: "100%",
-                      background: "rgba(255,255,255,0.05)",
-                      border: "1px solid rgba(255,255,255,0.12)",
+                      background: "var(--bg-surface-muted)",
+                      border: "1px solid var(--border-default)",
                       borderRadius: 10,
                       padding: "0.75rem 1rem",
-                      color: "#fff",
+                      color: "var(--text-primary)",
                     }}
                   />
                 </div>
@@ -188,9 +188,9 @@ export default function EnrollButton({ courseId, courseTitle, price }: EnrollBut
                   onClick={() => setShowModal(false)}
                   style={{
                     flex: 1,
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid rgba(255,255,255,0.1)",
-                    color: "#94a3b8",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
+                    color: "var(--text-secondary)",
                     padding: "0.875rem",
                     borderRadius: 10,
                     fontWeight: 600,
@@ -206,7 +206,7 @@ export default function EnrollButton({ courseId, courseTitle, price }: EnrollBut
                     flex: 2,
                     background: "#1e6fff",
                     border: "none",
-                    color: "#fff",
+                    color: "#ffffff",
                     padding: "0.875rem",
                     borderRadius: 10,
                     fontWeight: 700,

@@ -31,18 +31,18 @@ export default async function WorkshopConfirmationPage({
   const displayUtr = utr || orderId || "UTR_VERIFIED_RZP";
 
   return (
-    <div style={{ minHeight: "100vh", background: "#0a0f1e", color: "#f9fafb" }}>
+    <div style={{ minHeight: "100vh", background: "var(--bg-page)", color: "var(--text-primary)" }}>
       <Navbar />
 
-      <main style={{ maxWidth: 760, margin: "0 auto", padding: "5rem 1.5rem 7rem" }}>
+      <main style={{ maxWidth: 760, margin: "0 auto", padding: "7rem 1.5rem 7rem" }}>
         {/* Success Card */}
         <div
           style={{
-            background: "linear-gradient(180deg, rgba(17, 24, 39, 0.95) 0%, rgba(13, 21, 38, 0.95) 100%)",
-            border: "1px solid rgba(16, 185, 129, 0.3)",
+            background: "var(--bg-surface)",
+            border: "1px solid var(--accent-green-border)",
             borderRadius: 24,
             padding: "3rem 2rem",
-            boxShadow: "0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(16, 185, 129, 0.1)",
+            boxShadow: "var(--shadow-lg)",
             textAlign: "center",
           }}
         >
@@ -81,19 +81,19 @@ export default async function WorkshopConfirmationPage({
             Enrollment Confirmed
           </span>
 
-          <h1 style={{ fontSize: "clamp(1.875rem, 3vw, 2.5rem)", fontWeight: 900, margin: "0 0 0.75rem", letterSpacing: "-0.02em" }}>
+          <h1 style={{ fontSize: "clamp(1.875rem, 3vw, 2.5rem)", fontWeight: 900, margin: "0 0 0.75rem", letterSpacing: "-0.02em", color: "var(--text-primary)" }}>
             You&apos;re Officially In! 🎉
           </h1>
 
-          <p style={{ color: "#94a3b8", fontSize: "1.0625rem", margin: "0 0 2rem", lineHeight: 1.6 }}>
-            Your seat is locked for <strong style={{ color: "#f9fafb" }}>{workshopTitle}</strong>.
+          <p style={{ color: "var(--text-secondary)", fontSize: "1.0625rem", margin: "0 0 2rem", lineHeight: 1.6 }}>
+            Your seat is locked for <strong style={{ color: "var(--text-primary)" }}>{workshopTitle}</strong>.
           </p>
 
           {/* Ticket Information Box */}
           <div
             style={{
-              background: "rgba(10, 15, 30, 0.8)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              background: "var(--bg-surface-muted)",
+              border: "1px solid var(--border-subtle)",
               borderRadius: 16,
               padding: "1.5rem",
               marginBottom: "2rem",
@@ -101,50 +101,50 @@ export default async function WorkshopConfirmationPage({
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "1rem" }}>
-              <Ticket size={18} color="#f5a623" />
-              <span style={{ fontSize: "0.875rem", fontWeight: 700, color: "#f9fafb" }}>
+              <Ticket size={18} color="var(--accent-gold)" />
+              <span style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--text-primary)" }}>
                 Verified Student Registration Ticket
               </span>
             </div>
 
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", fontSize: "0.875rem" }}>
               <div>
-                <span style={{ color: "#64748b", display: "block", fontSize: "0.75rem" }}>Student ID</span>
-                <span style={{ color: "#60a5fa", fontWeight: 800, fontFamily: "monospace" }}>{displayStudentId}</span>
+                <span style={{ color: "var(--text-muted)", display: "block", fontSize: "0.75rem" }}>Student ID</span>
+                <span style={{ color: "var(--accent-blue-text)", fontWeight: 800, fontFamily: "monospace" }}>{displayStudentId}</span>
               </div>
               <div>
-                <span style={{ color: "#64748b", display: "block", fontSize: "0.75rem" }}>Payment UTR / Ref</span>
-                <span style={{ color: "#10b981", fontWeight: 700, fontFamily: "monospace" }}>{displayUtr}</span>
+                <span style={{ color: "var(--text-muted)", display: "block", fontSize: "0.75rem" }}>Payment UTR / Ref</span>
+                <span style={{ color: "var(--accent-green)", fontWeight: 700, fontFamily: "monospace" }}>{displayUtr}</span>
               </div>
               <div>
-                <span style={{ color: "#64748b", display: "block", fontSize: "0.75rem" }}>Workshop Mode</span>
-                <span style={{ color: "#f9fafb", fontWeight: 600 }}>Live Interactive on Zoom</span>
+                <span style={{ color: "var(--text-muted)", display: "block", fontSize: "0.75rem" }}>Workshop Mode</span>
+                <span style={{ color: "var(--text-primary)", fontWeight: 600 }}>Live Interactive on Zoom</span>
               </div>
               <div>
-                <span style={{ color: "#64748b", display: "block", fontSize: "0.75rem" }}>Duration</span>
-                <span style={{ color: "#f9fafb", fontWeight: 600 }}>{workshop?.course_duration_hours || 3} Hours</span>
+                <span style={{ color: "var(--text-muted)", display: "block", fontSize: "0.75rem" }}>Duration</span>
+                <span style={{ color: "var(--text-primary)", fontWeight: 600 }}>{workshop?.course_duration_hours || 3} Hours</span>
               </div>
             </div>
           </div>
 
-          {/* WhatsApp Cohort Access Banner */}
+          {/* WhatsApp Workshop Access Banner */}
           <div
             style={{
-              background: "linear-gradient(135deg, rgba(37, 211, 102, 0.15), rgba(18, 140, 126, 0.1))",
-              border: "1px solid rgba(37, 211, 102, 0.35)",
+              background: "var(--accent-green-soft)",
+              border: "1px solid var(--accent-green-border)",
               borderRadius: 18,
               padding: "1.75rem",
               marginBottom: "2rem",
               textAlign: "center",
             }}
           >
-            <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", color: "#25d366", fontWeight: 800, fontSize: "0.875rem", marginBottom: "0.5rem" }}>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", color: "var(--accent-green)", fontWeight: 800, fontSize: "0.875rem", marginBottom: "0.5rem" }}>
               <MessageSquare size={18} /> STEP 1: JOIN THE PRIVATE WHATSAPP GROUP
             </div>
-            <h3 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0 0 0.5rem", color: "#f9fafb" }}>
+            <h3 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0 0 0.5rem", color: "var(--text-primary)" }}>
               Receive Zoom Links, Prompts & Workbook
             </h3>
-            <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: "0 0 1.25rem", lineHeight: 1.5 }}>
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: "0 0 1.25rem", lineHeight: 1.5 }}>
               Neeraj will share the private meeting links, agenda checklist, and all 5 free bonuses directly inside this group.
             </p>
 

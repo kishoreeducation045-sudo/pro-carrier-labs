@@ -67,9 +67,9 @@ export default function InstructorSection({
           <span
             style={{
               display: "inline-block",
-              background: "rgba(245,166,35,0.1)",
-              border: "1px solid rgba(245,166,35,0.25)",
-              color: "#f5a623",
+              background: "var(--accent-gold-soft)",
+              border: "1px solid var(--accent-gold-border)",
+              color: "var(--accent-gold)",
               fontSize: "0.8125rem",
               fontWeight: 700,
               padding: "0.375rem 1rem",
@@ -85,7 +85,7 @@ export default function InstructorSection({
             style={{
               fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)",
               fontWeight: 800,
-              color: "#f9fafb",
+              color: "var(--text-primary)",
               margin: 0,
               letterSpacing: "-0.02em",
             }}
@@ -109,8 +109,8 @@ export default function InstructorSection({
               style={{
                 borderRadius: 24,
                 overflow: "hidden",
-                border: "1px solid rgba(255,255,255,0.08)",
-                boxShadow: "0 32px 64px rgba(0,0,0,0.5), 0 0 60px rgba(30,111,255,0.1)",
+                border: "1px solid var(--border-subtle)",
+                boxShadow: "var(--shadow-lg)",
               }}
             >
               <Image
@@ -136,17 +136,18 @@ export default function InstructorSection({
                   key={`${stat.label}-${i}`}
                   className="instructor-stat-box"
                   style={{
-                    background: "rgba(17,24,39,0.8)",
-                    border: "1px solid rgba(255,255,255,0.06)",
+                    background: "var(--bg-surface)",
+                    border: "1px solid var(--border-subtle)",
+                    boxShadow: "var(--shadow-sm)",
                     borderRadius: 12,
                     padding: "1rem",
                     textAlign: "center",
                   }}
                 >
-                  <p style={{ color: "#1e6fff", fontWeight: 800, fontSize: "1.25rem", margin: 0 }}>
+                  <p style={{ color: "var(--accent-blue)", fontWeight: 800, fontSize: "1.25rem", margin: 0 }}>
                     {stat.value}
                   </p>
-                  <p style={{ color: "#64748b", fontSize: "0.75rem", margin: 0 }}>{stat.label}</p>
+                  <p style={{ color: "var(--text-muted)", fontSize: "0.75rem", margin: 0 }}>{stat.label}</p>
                 </div>
               ))}
             </div>
@@ -154,7 +155,7 @@ export default function InstructorSection({
 
           {/* Bio */}
           <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-            <p style={{ color: "#94a3b8", fontSize: "1.0625rem", margin: 0, lineHeight: 1.7, whiteSpace: "pre-line" }}>
+            <p style={{ color: "var(--text-secondary)", fontSize: "1.0625rem", margin: 0, lineHeight: 1.7, whiteSpace: "pre-line" }}>
               {displayBio}
             </p>
 
@@ -168,8 +169,8 @@ export default function InstructorSection({
                     gap: "0.75rem",
                   }}
                 >
-                  <CheckCircle2 size={18} color="#10b981" style={{ flexShrink: 0, marginTop: 2 }} />
-                  <span style={{ color: "#94a3b8", fontSize: "0.9375rem", lineHeight: 1.6 }}>{item}</span>
+                  <CheckCircle2 size={18} color="var(--accent-green)" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span style={{ color: "var(--text-secondary)", fontSize: "0.9375rem", lineHeight: 1.6 }}>{item}</span>
                 </div>
               ))}
             </div>
@@ -181,7 +182,7 @@ export default function InstructorSection({
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "0.625rem",
-                background: "#1e6fff",
+                background: "var(--accent-blue)",
                 color: "#fff",
                 fontWeight: 700,
                 fontSize: "1rem",
@@ -189,7 +190,7 @@ export default function InstructorSection({
                 borderRadius: 9999,
                 textDecoration: "none",
                 alignSelf: "flex-start",
-                boxShadow: "0 0 24px rgba(30,111,255,0.3)",
+                boxShadow: "var(--shadow-sm)",
                 transition: "all 0.2s",
               }}
             >

@@ -41,9 +41,11 @@ export default function FloatingCTA({ cohort }: FloatingCTAProps) {
         left: 0,
         right: 0,
         zIndex: 100,
-        background: "rgba(10,15,30,0.97)",
-        backdropFilter: "blur(16px)",
-        borderTop: "1px solid rgba(30,111,255,0.2)",
+        background: "var(--bg-nav-scrolled)",
+        backdropFilter: "blur(14px)",
+        WebkitBackdropFilter: "blur(14px)",
+        borderTop: "1px solid var(--border-subtle)",
+        boxShadow: "var(--shadow-lg)",
         padding: "1rem 1.5rem",
         display: "flex",
         alignItems: "center",
@@ -54,12 +56,12 @@ export default function FloatingCTA({ cohort }: FloatingCTAProps) {
     >
       <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flex: 1, minWidth: 0 }}>
         <div>
-          <p style={{ color: "#f9fafb", fontWeight: 700, margin: 0, fontSize: "clamp(0.8125rem, 2vw, 0.9375rem)" }}>
+          <p style={{ color: "var(--text-primary)", fontWeight: 700, margin: 0, fontSize: "clamp(0.8125rem, 2vw, 0.9375rem)" }}>
             Only{" "}
-            <span style={{ color: "#f5a623" }}>{seatsLeft} seats left</span> at{" "}
-            <span style={{ color: "#1e6fff" }}>₹{price}</span>
+            <span style={{ color: "var(--accent-gold)" }}>{seatsLeft} seats left</span> at{" "}
+            <span style={{ color: "var(--accent-blue)" }}>₹{price}</span>
           </p>
-          <p className="floating-cta-sub" style={{ color: "#64748b", margin: 0, fontSize: "0.75rem" }}>
+          <p className="floating-cta-sub" style={{ color: "var(--text-muted)", margin: 0, fontSize: "0.75rem" }}>
             Price increases after seats fill
           </p>
         </div>
@@ -72,8 +74,8 @@ export default function FloatingCTA({ cohort }: FloatingCTAProps) {
           display: "inline-flex",
           alignItems: "center",
           gap: "0.35rem",
-          background: "#f5a623",
-          color: "#0a0f1e",
+          background: "var(--accent-gold-bg)",
+          color: "#0f172a",
           fontWeight: 800,
           fontSize: "0.875rem",
           padding: "0.65rem 1.25rem",
@@ -81,7 +83,7 @@ export default function FloatingCTA({ cohort }: FloatingCTAProps) {
           textDecoration: "none",
           whiteSpace: "nowrap",
           flexShrink: 0,
-          boxShadow: "0 0 24px rgba(245,166,35,0.35)",
+          boxShadow: "var(--shadow-sm)",
         }}
       >
         Enroll Now <ArrowRight size={15} />
@@ -92,7 +94,7 @@ export default function FloatingCTA({ cohort }: FloatingCTAProps) {
         style={{
           background: "none",
           border: "none",
-          color: "#64748b",
+          color: "var(--text-muted)",
           cursor: "pointer",
           padding: "0.25rem",
           flexShrink: 0,

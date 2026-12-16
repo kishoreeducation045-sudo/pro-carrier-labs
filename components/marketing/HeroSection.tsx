@@ -147,9 +147,9 @@ export default function HeroSection({ cohort, heroContent }: HeroSectionProps) {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "0.5rem",
-                background: "rgba(30,111,255,0.12)",
-                border: "1px solid rgba(30,111,255,0.3)",
-                color: "#60a5fa",
+                background: "var(--accent-blue-soft)",
+                border: "1px solid var(--accent-blue-border)",
+                color: "var(--accent-blue-text)",
                 fontSize: "0.8125rem",
                 fontWeight: 600,
                 padding: "0.375rem 1rem",
@@ -161,9 +161,7 @@ export default function HeroSection({ cohort, heroContent }: HeroSectionProps) {
                   width: 6,
                   height: 6,
                   borderRadius: "50%",
-                  background: "#1e6fff",
-                  boxShadow: "0 0 8px #1e6fff",
-                  animation: "pulse-glow 2s infinite",
+                  background: "var(--accent-blue)",
                   display: "inline-block",
                 }}
               />
@@ -179,7 +177,7 @@ export default function HeroSection({ cohort, heroContent }: HeroSectionProps) {
               fontWeight: 900,
               lineHeight: 1.15,
               letterSpacing: "-0.03em",
-              color: "#f9fafb",
+              color: "var(--text-primary)",
               margin: 0,
               transitionDelay: "120ms",
             }}
@@ -189,24 +187,10 @@ export default function HeroSection({ cohort, heroContent }: HeroSectionProps) {
             ) : (
               <>
                 How Working Professionals Are Using{" "}
-                <span
-                  style={{
-                    background: "linear-gradient(135deg, #1e6fff, #60a5fa)",
-                    WebkitBackgroundClip: "text",
-                    backgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                  }}
-                >
+                <span style={{ color: "var(--accent-blue)" }}>
                   AI to Earn
                 </span>{" "}
-                <span
-                  style={{
-                    background: "linear-gradient(135deg, #f5a623, #fbbf24)",
-                    WebkitBackgroundClip: "text",
-                    backgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                  }}
-                >
+                <span style={{ color: "var(--accent-gold)" }}>
                   ₹50K–₹1L Extra
                 </span>{" "}
                 Every Month
@@ -219,7 +203,7 @@ export default function HeroSection({ cohort, heroContent }: HeroSectionProps) {
             className="reveal"
             style={{
               fontSize: "clamp(0.95rem, 2.5vw, 1.125rem)",
-              color: "#94a3b8",
+              color: "var(--text-secondary)",
               margin: 0,
               transitionDelay: "240ms",
               lineHeight: 1.6,
@@ -232,8 +216,9 @@ export default function HeroSection({ cohort, heroContent }: HeroSectionProps) {
           <div
             className="reveal hero-session-card"
             style={{
-              background: "rgba(17,24,39,0.8)",
-              border: "1px solid rgba(255,255,255,0.08)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-subtle)",
+              boxShadow: "var(--shadow-sm)",
               borderRadius: 16,
               padding: "1.25rem",
               display: "grid",
@@ -250,7 +235,7 @@ export default function HeroSection({ cohort, heroContent }: HeroSectionProps) {
               <div key={item.label} style={{ textAlign: "center" }}>
                 <div
                   style={{
-                    color: "#1e6fff",
+                    color: "var(--accent-blue)",
                     display: "flex",
                     justifyContent: "center",
                     marginBottom: "0.25rem",
@@ -258,10 +243,10 @@ export default function HeroSection({ cohort, heroContent }: HeroSectionProps) {
                 >
                   {item.icon}
                 </div>
-                <p style={{ color: "#64748b", fontSize: "0.75rem", margin: 0, marginBottom: 2 }}>
+                <p style={{ color: "var(--text-muted)", fontSize: "0.75rem", margin: 0, marginBottom: 2 }}>
                   {item.label}
                 </p>
-                <p style={{ color: "#f9fafb", fontWeight: 700, fontSize: "clamp(0.8125rem, 2vw, 0.9375rem)", margin: 0 }}>
+                <p style={{ color: "var(--text-primary)", fontWeight: 700, fontSize: "clamp(0.8125rem, 2vw, 0.9375rem)", margin: 0 }}>
                   {item.value}
                 </p>
               </div>
@@ -286,14 +271,14 @@ export default function HeroSection({ cohort, heroContent }: HeroSectionProps) {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "0.5rem",
-                background: "#f5a623",
-                color: "#0a0f1e",
+                background: "var(--accent-gold-bg)",
+                color: "#0f172a",
                 fontWeight: 800,
                 fontSize: "1rem",
                 padding: "1rem 2rem",
                 borderRadius: 9999,
                 textDecoration: "none",
-                boxShadow: "0 0 30px rgba(245,166,35,0.35)",
+                boxShadow: "var(--shadow-md)",
                 transition: "all 0.2s",
               }}
             >
@@ -302,14 +287,14 @@ export default function HeroSection({ cohort, heroContent }: HeroSectionProps) {
             </Link>
 
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-              <span style={{ fontSize: "0.875rem", color: "#64748b", textDecoration: "line-through" }}>
+              <span style={{ fontSize: "0.875rem", color: "var(--text-muted)", textDecoration: "line-through" }}>
                 ₹{originalPrice}
               </span>
               <span
                 style={{
-                  background: "rgba(16,185,129,0.15)",
-                  border: "1px solid rgba(16,185,129,0.3)",
-                  color: "#10b981",
+                  background: "var(--accent-green-soft)",
+                  border: "1px solid var(--accent-green-border)",
+                  color: "var(--accent-green)",
                   fontSize: "0.8125rem",
                   fontWeight: 700,
                   padding: "0.25rem 0.625rem",
@@ -324,7 +309,7 @@ export default function HeroSection({ cohort, heroContent }: HeroSectionProps) {
           {/* Trust signals */}
           <p
             className="reveal"
-            style={{ fontSize: "0.8125rem", color: "#64748b", margin: 0, transitionDelay: "600ms" }}
+            style={{ fontSize: "0.8125rem", color: "var(--text-muted)", margin: 0, transitionDelay: "600ms" }}
           >
             🔒 Secure checkout · UPI, Cards, Netbanking
           </p>
@@ -340,8 +325,8 @@ export default function HeroSection({ cohort, heroContent }: HeroSectionProps) {
               position: "relative",
               borderRadius: 24,
               overflow: "hidden",
-              border: "1px solid rgba(255,255,255,0.08)",
-              boxShadow: "0 32px 64px rgba(0,0,0,0.5), 0 0 60px rgba(30,111,255,0.15)",
+              border: "1px solid var(--border-subtle)",
+              boxShadow: "var(--shadow-lg)",
             }}
           >
             {heroImageSrc && isGoogleDriveImage ? (
@@ -378,52 +363,54 @@ export default function HeroSection({ cohort, heroContent }: HeroSectionProps) {
                 bottom: 0,
                 left: 0,
                 right: 0,
-                height: 120,
-                background: "linear-gradient(transparent, #0a0f1e)",
+                height: 96,
+                background: "linear-gradient(transparent, var(--bg-page))",
               }}
             />
           </div>
 
-          {/* Floating students badge */}
+          {/* Floating students badge (subtle glassmorphism) */}
           <div
             className="hero-badge-students"
             style={{
               position: "absolute",
               bottom: 32,
               left: -24,
-              background: "rgba(17,24,39,0.95)",
-              border: "1px solid rgba(245,166,35,0.3)",
+              background: "var(--bg-glass)",
+              border: "1px solid var(--accent-gold-border)",
               borderRadius: 14,
               padding: "1rem 1.25rem",
               backdropFilter: "blur(12px)",
-              boxShadow: "0 8px 32px rgba(0,0,0,0.4)",
+              WebkitBackdropFilter: "blur(12px)",
+              boxShadow: "var(--shadow-md)",
             }}
           >
-            <p style={{ color: "#f5a623", fontWeight: 800, fontSize: "clamp(1.15rem, 3vw, 1.5rem)", margin: 0 }}>
+            <p style={{ color: "var(--accent-gold)", fontWeight: 800, fontSize: "clamp(1.15rem, 3vw, 1.5rem)", margin: 0 }}>
               {studentsCount}
             </p>
-            <p style={{ color: "#94a3b8", fontSize: "0.75rem", margin: 0 }}>{studentsLabel}</p>
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.75rem", margin: 0 }}>{studentsLabel}</p>
           </div>
 
-          {/* Floating rating badge */}
+          {/* Floating rating badge (subtle glassmorphism) */}
           <div
             className="hero-badge-rating"
             style={{
               position: "absolute",
               top: 24,
               right: -16,
-              background: "rgba(17,24,39,0.95)",
-              border: "1px solid rgba(30,111,255,0.3)",
+              background: "var(--bg-glass)",
+              border: "1px solid var(--accent-blue-border)",
               borderRadius: 14,
               padding: "0.875rem 1.25rem",
               backdropFilter: "blur(12px)",
-              boxShadow: "0 8px 32px rgba(0,0,0,0.4)",
+              WebkitBackdropFilter: "blur(12px)",
+              boxShadow: "var(--shadow-md)",
             }}
           >
-            <p style={{ color: "#fbbf24", fontWeight: 800, fontSize: "clamp(1rem, 2.5vw, 1.25rem)", margin: 0 }}>
+            <p style={{ color: "var(--accent-gold)", fontWeight: 800, fontSize: "clamp(1rem, 2.5vw, 1.25rem)", margin: 0 }}>
               ⭐ {ratingValue}
             </p>
-            <p style={{ color: "#94a3b8", fontSize: "0.75rem", margin: 0 }}>{ratingLabel}</p>
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.75rem", margin: 0 }}>{ratingLabel}</p>
           </div>
         </div>
       </div>

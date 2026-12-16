@@ -48,7 +48,7 @@ export default async function WorkshopsCatalogPage() {
   }
 
   return (
-    <div style={{ minHeight: "100vh", background: "#0a0f1e", color: "#f9fafb" }}>
+    <div style={{ minHeight: "100vh", background: "var(--bg-page)", color: "var(--text-primary)" }}>
       <Navbar tickerItems={tickerItems} />
 
       <main className="workshops-page-main" style={{ maxWidth: 1280, margin: "0 auto", padding: "8.5rem 1.5rem 6rem" }}>
@@ -56,9 +56,9 @@ export default async function WorkshopsCatalogPage() {
         <div style={{ textAlign: "center", maxWidth: 800, margin: "0 auto 4rem" }}>
           <span
             style={{
-              background: "rgba(30, 111, 255, 0.12)",
-              border: "1px solid rgba(30, 111, 255, 0.3)",
-              color: "#60a5fa",
+              background: "var(--accent-blue-soft)",
+              border: "1px solid var(--accent-blue-border)",
+              color: "var(--accent-blue-text)",
               fontSize: "0.8125rem",
               fontWeight: 800,
               padding: "0.375rem 1rem",
@@ -71,10 +71,10 @@ export default async function WorkshopsCatalogPage() {
           >
             PROCAREERLABS LIVE WORKSHOPS
           </span>
-          <h1 style={{ fontSize: "clamp(2rem, 4vw, 3.25rem)", fontWeight: 900, margin: "0 0 1rem", letterSpacing: "-0.02em" }}>
-            Live, Hands-On <span style={{ color: "#1e6fff" }}>AI & Career</span> Workshops
+          <h1 style={{ fontSize: "clamp(2rem, 4vw, 3.25rem)", fontWeight: 900, margin: "0 0 1rem", letterSpacing: "-0.02em", color: "var(--text-primary)" }}>
+            Live, Hands-On <span style={{ color: "var(--accent-blue)" }}>AI & Career</span> Workshops
           </h1>
-          <p style={{ color: "#94a3b8", fontSize: "1.125rem", lineHeight: 1.6, margin: 0 }}>
+          <p style={{ color: "var(--text-secondary)", fontSize: "1.125rem", lineHeight: 1.6, margin: 0 }}>
             Join over 12,000+ working professionals in high-intensity masterclasses. Practical workflows, pre-built prompt vaults, and live mentorship.
           </p>
         </div>
@@ -90,31 +90,31 @@ export default async function WorkshopsCatalogPage() {
               <div
                 key={workshop.id}
                 style={{
-                  background: "rgba(17, 24, 39, 0.9)",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
-                  borderRadius: 24,
+                  background: "var(--bg-surface)",
+                  border: "1px solid var(--border-subtle)",
+                  borderRadius: 20,
                   overflow: "hidden",
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "space-between",
-                  transition: "all 0.3s ease",
-                  boxShadow: "0 10px 30px rgba(0,0,0,0.3)",
+                  transition: "all 0.25s ease",
+                  boxShadow: "var(--shadow-sm)",
                 }}
               >
                 <div>
                   <div
                     style={{
-                      background: "linear-gradient(135deg, rgba(30, 111, 255, 0.18), rgba(245, 166, 35, 0.08))",
+                      background: "var(--bg-surface-subtle)",
                       padding: "2rem",
-                      borderBottom: "1px solid rgba(255, 255, 255, 0.06)",
+                      borderBottom: "1px solid var(--border-subtle)",
                     }}
                   >
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
                       <span
                         style={{
-                          background: "rgba(245, 166, 35, 0.15)",
-                          border: "1px solid rgba(245, 166, 35, 0.3)",
-                          color: "#f5a623",
+                          background: "var(--accent-gold-soft)",
+                          border: "1px solid var(--accent-gold-border)",
+                          color: "var(--accent-gold)",
                           fontSize: "0.75rem",
                           fontWeight: 700,
                           padding: "0.25rem 0.625rem",
@@ -123,28 +123,28 @@ export default async function WorkshopsCatalogPage() {
                       >
                         {workshop.category || "Artificial Intelligence"}
                       </span>
-                      <span style={{ fontSize: "0.8125rem", color: "#94a3b8", display: "flex", alignItems: "center", gap: "0.375rem" }}>
+                      <span style={{ fontSize: "0.8125rem", color: "var(--text-secondary)", display: "flex", alignItems: "center", gap: "0.375rem" }}>
                         <Clock size={14} /> {workshop.course_duration_hours} Hours
                       </span>
                     </div>
 
-                    <h2 style={{ fontSize: "1.375rem", fontWeight: 800, margin: "0 0 0.5rem", color: "#f9fafb" }}>
+                    <h2 style={{ fontSize: "1.375rem", fontWeight: 800, margin: "0 0 0.5rem", color: "var(--text-primary)" }}>
                       {workshop.title}
                     </h2>
-                    <p style={{ color: "#94a3b8", fontSize: "0.9375rem", margin: 0, lineHeight: 1.5 }}>
+                    <p style={{ color: "var(--text-secondary)", fontSize: "0.9375rem", margin: 0, lineHeight: 1.5 }}>
                       {workshop.headline || workshop.description}
                     </p>
                   </div>
 
                   <div style={{ padding: "2rem" }}>
                     <div style={{ marginBottom: "1.5rem" }}>
-                      <p style={{ fontSize: "0.8125rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.75rem" }}>
+                      <p style={{ fontSize: "0.8125rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.75rem" }}>
                         What you get in this workshop:
                       </p>
                       <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "0.625rem" }}>
                         {features.slice(0, 4).map((feat, idx) => (
-                          <li key={idx} style={{ display: "flex", alignItems: "flex-start", gap: "0.5rem", fontSize: "0.875rem", color: "#cbd5e1" }}>
-                            <CheckCircle2 size={16} color="#10b981" style={{ flexShrink: 0, marginTop: 2 }} />
+                          <li key={idx} style={{ display: "flex", alignItems: "flex-start", gap: "0.5rem", fontSize: "0.875rem", color: "var(--text-secondary)" }}>
+                            <CheckCircle2 size={16} color="var(--accent-green)" style={{ flexShrink: 0, marginTop: 2 }} />
                             <span>{feat}</span>
                           </li>
                         ))}
@@ -155,16 +155,16 @@ export default async function WorkshopsCatalogPage() {
 
                 <div style={{ padding: "0 2rem 2rem" }}>
                   <div style={{ display: "flex", alignItems: "baseline", gap: "0.75rem", marginBottom: "1.25rem" }}>
-                    <span style={{ fontSize: "1.875rem", fontWeight: 900, color: "#f9fafb" }}>
+                    <span style={{ fontSize: "1.875rem", fontWeight: 900, color: "var(--text-primary)" }}>
                       ₹{workshop.price_inr}
                     </span>
                     {workshop.original_price_inr && (
-                      <span style={{ fontSize: "1rem", color: "#64748b", textDecoration: "line-through" }}>
+                      <span style={{ fontSize: "1rem", color: "var(--text-muted)", textDecoration: "line-through" }}>
                         ₹{workshop.original_price_inr}
                       </span>
                     )}
                     {discount > 0 && (
-                      <span style={{ background: "rgba(16, 185, 129, 0.15)", color: "#10b981", fontSize: "0.75rem", fontWeight: 800, padding: "0.2rem 0.5rem", borderRadius: 9999 }}>
+                      <span style={{ background: "var(--accent-green-soft)", color: "var(--accent-green)", fontSize: "0.75rem", fontWeight: 800, padding: "0.2rem 0.5rem", borderRadius: 9999 }}>
                         {discount}% OFF
                       </span>
                     )}
@@ -174,7 +174,7 @@ export default async function WorkshopsCatalogPage() {
                     href={`/workshops/${workshop.slug}`}
                     style={{
                       width: "100%",
-                      background: "#1e6fff",
+                      background: "var(--accent-blue)",
                       color: "#fff",
                       padding: "0.9375rem",
                       borderRadius: 12,
@@ -185,7 +185,7 @@ export default async function WorkshopsCatalogPage() {
                       alignItems: "center",
                       justifyContent: "center",
                       gap: "0.5rem",
-                      boxShadow: "0 4px 16px rgba(30, 111, 255, 0.3)",
+                      boxShadow: "var(--shadow-sm)",
                       transition: "all 0.2s",
                     }}
                   >

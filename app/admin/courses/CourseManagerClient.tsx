@@ -112,7 +112,7 @@ export default function CourseManagerClient({ initialCourses }: CourseManagerCli
           onClick={handleNew}
           style={{
             background: "#1e6fff",
-            color: "#fff",
+            color: "#ffffff",
             border: "none",
             borderRadius: 10,
             padding: "0.75rem 1.25rem",
@@ -140,8 +140,8 @@ export default function CourseManagerClient({ initialCourses }: CourseManagerCli
           <div
             key={course.id}
             style={{
-              background: "rgba(17, 24, 39, 0.9)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-subtle)",
               borderRadius: 18,
               padding: "1.75rem",
               display: "flex",
@@ -154,25 +154,25 @@ export default function CourseManagerClient({ initialCourses }: CourseManagerCli
                 <span style={{ fontSize: "0.75rem", color: "#f5a623", fontWeight: 800, background: "rgba(245, 166, 35, 0.15)", padding: "0.2rem 0.5rem", borderRadius: 6 }}>
                   {course.category}
                 </span>
-                <span style={{ fontSize: "0.75rem", color: course.status === "published" ? "#10b981" : "#64748b", fontWeight: 700 }}>
+                <span style={{ fontSize: "0.75rem", color: course.status === "published" ? "#10b981" : "var(--text-muted)", fontWeight: 700 }}>
                   ● {course.status}
                 </span>
               </div>
 
-              <h3 style={{ fontSize: "1.125rem", fontWeight: 800, margin: "0 0 0.5rem", color: "#f9fafb" }}>
+              <h3 style={{ fontSize: "1.125rem", fontWeight: 800, margin: "0 0 0.5rem", color: "var(--text-primary)" }}>
                 {course.title}
               </h3>
-              <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: "0 0 1rem", lineHeight: 1.5 }}>
+              <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: "0 0 1rem", lineHeight: 1.5 }}>
                 {course.headline || course.description}
               </p>
 
-              <div style={{ display: "flex", gap: "1rem", fontSize: "0.8125rem", color: "#64748b", marginBottom: "1rem" }}>
+              <div style={{ display: "flex", gap: "1rem", fontSize: "0.8125rem", color: "var(--text-muted)", marginBottom: "1rem" }}>
                 <span><Clock size={13} style={{ display: "inline", marginRight: 4 }} />{course.course_duration_hours}h</span>
-                <span>Slug: <strong style={{ color: "#cbd5e1" }}>{course.slug}</strong></span>
+                <span>Slug: <strong style={{ color: "var(--text-secondary)" }}>{course.slug}</strong></span>
               </div>
             </div>
 
-            <div style={{ borderTop: "1px solid rgba(255, 255, 255, 0.06)", paddingTop: "1rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <div style={{ borderTop: "1px solid var(--border-subtle)", paddingTop: "1rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <div style={{ fontSize: "1.25rem", fontWeight: 900, color: "#10b981" }}>
                 ₹{course.price_inr}
               </div>
@@ -183,9 +183,9 @@ export default function CourseManagerClient({ initialCourses }: CourseManagerCli
                   target="_blank"
                   title="View Public Page"
                   style={{
-                    background: "rgba(255, 255, 255, 0.05)",
-                    border: "1px solid rgba(255, 255, 255, 0.1)",
-                    color: "#94a3b8",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
+                    color: "var(--text-secondary)",
                     padding: "0.5rem",
                     borderRadius: 8,
                     display: "flex",
@@ -263,8 +263,8 @@ export default function CourseManagerClient({ initialCourses }: CourseManagerCli
         >
           <div
             style={{
-              background: "#111827",
-              border: "1px solid rgba(255, 255, 255, 0.12)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-default)",
               borderRadius: 20,
               maxWidth: 650,
               width: "100%",
@@ -278,104 +278,104 @@ export default function CourseManagerClient({ initialCourses }: CourseManagerCli
               <h3 style={{ fontSize: "1.25rem", fontWeight: 800, margin: 0 }}>
                 {isNew ? "Create New Masterclass" : `Edit Course: ${editingCourse.title}`}
               </h3>
-              <button onClick={() => setEditingCourse(null)} style={{ background: "none", border: "none", color: "#64748b", cursor: "pointer" }}>
+              <button onClick={() => setEditingCourse(null)} style={{ background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer" }}>
                 <X size={20} />
               </button>
             </div>
 
             <form onSubmit={handleSave} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
               <div>
-                <label style={{ display: "block", color: "#94a3b8", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.25rem" }}>Course Title *</label>
+                <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.25rem" }}>Course Title *</label>
                 <input
                   type="text"
                   required
                   value={editingCourse.title}
                   onChange={(e) => setEditingCourse({ ...editingCourse, title: e.target.value })}
                   className="input-field"
-                  style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "#fff" }}
+                  style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "var(--text-primary)" }}
                 />
               </div>
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
                 <div>
-                  <label style={{ display: "block", color: "#94a3b8", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.25rem" }}>URL Slug *</label>
+                  <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.25rem" }}>URL Slug *</label>
                   <input
                     type="text"
                     required
                     value={editingCourse.slug}
                     onChange={(e) => setEditingCourse({ ...editingCourse, slug: e.target.value })}
                     className="input-field"
-                    style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "#fff" }}
+                    style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "var(--text-primary)" }}
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: "block", color: "#94a3b8", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.25rem" }}>Category</label>
+                  <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.25rem" }}>Category</label>
                   <input
                     type="text"
                     value={editingCourse.category}
                     onChange={(e) => setEditingCourse({ ...editingCourse, category: e.target.value })}
                     className="input-field"
-                    style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "#fff" }}
+                    style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "var(--text-primary)" }}
                   />
                 </div>
               </div>
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
                 <div>
-                  <label style={{ display: "block", color: "#94a3b8", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.25rem" }}>Price (₹ INR) *</label>
+                  <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.25rem" }}>Price (₹ INR) *</label>
                   <input
                     type="number"
                     required
                     value={editingCourse.price_inr}
                     onChange={(e) => setEditingCourse({ ...editingCourse, price_inr: e.target.value })}
                     className="input-field"
-                    style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "#10b981", fontWeight: 700 }}
+                    style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "#10b981", fontWeight: 700 }}
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: "block", color: "#94a3b8", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.25rem" }}>Duration (Hours)</label>
+                  <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.25rem" }}>Duration (Hours)</label>
                   <input
                     type="number"
                     value={editingCourse.course_duration_hours}
                     onChange={(e) => setEditingCourse({ ...editingCourse, course_duration_hours: e.target.value })}
                     className="input-field"
-                    style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "#fff" }}
+                    style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "var(--text-primary)" }}
                   />
                 </div>
               </div>
 
               <div>
-                <label style={{ display: "block", color: "#94a3b8", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.25rem" }}>Headline Summary</label>
+                <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.25rem" }}>Headline Summary</label>
                 <input
                   type="text"
                   value={editingCourse.headline}
                   onChange={(e) => setEditingCourse({ ...editingCourse, headline: e.target.value })}
                   className="input-field"
-                  style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "#fff" }}
+                  style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "var(--text-primary)" }}
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", color: "#94a3b8", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.25rem" }}>Google Drive Video Embed URL</label>
+                <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.25rem" }}>Google Drive Video Embed URL</label>
                 <input
                   type="url"
                   placeholder="https://drive.google.com/file/d/.../preview"
                   value={editingCourse.drive_url || ""}
                   onChange={(e) => setEditingCourse({ ...editingCourse, drive_url: e.target.value })}
                   className="input-field"
-                  style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "#fff" }}
+                  style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "var(--text-primary)" }}
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", color: "#94a3b8", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.25rem" }}>Features (1 per line)</label>
+                <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.25rem" }}>Features (1 per line)</label>
                 <textarea
                   rows={3}
                   value={editingCourse.featuresStr}
                   onChange={(e) => setEditingCourse({ ...editingCourse, featuresStr: e.target.value })}
-                  style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "#fff" }}
+                  style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "var(--text-primary)" }}
                 />
               </div>
 
@@ -383,14 +383,14 @@ export default function CourseManagerClient({ initialCourses }: CourseManagerCli
                 <button
                   type="button"
                   onClick={() => setEditingCourse(null)}
-                  style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#94a3b8", padding: "0.625rem 1.25rem", borderRadius: 8, cursor: "pointer" }}
+                  style={{ background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", color: "var(--text-secondary)", padding: "0.625rem 1.25rem", borderRadius: 8, cursor: "pointer" }}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  style={{ background: "#1e6fff", border: "none", color: "#fff", padding: "0.625rem 1.5rem", borderRadius: 8, fontWeight: 700, cursor: saving ? "not-allowed" : "pointer", display: "flex", alignItems: "center", gap: "0.5rem" }}
+                  style={{ background: "#1e6fff", border: "none", color: "#ffffff", padding: "0.625rem 1.5rem", borderRadius: 8, fontWeight: 700, cursor: saving ? "not-allowed" : "pointer", display: "flex", alignItems: "center", gap: "0.5rem" }}
                 >
                   {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />} Save Course
                 </button>
@@ -417,7 +417,7 @@ export default function CourseManagerClient({ initialCourses }: CourseManagerCli
         >
           <div
             style={{
-              background: "#111827",
+              background: "var(--bg-surface)",
               border: "1px solid rgba(239, 68, 68, 0.3)",
               borderRadius: 20,
               padding: "2rem",
@@ -443,15 +443,15 @@ export default function CourseManagerClient({ initialCourses }: CourseManagerCli
                 <Trash2 size={22} />
               </div>
               <div>
-                <h3 style={{ fontSize: "1.25rem", fontWeight: 800, margin: 0, color: "#f9fafb" }}>
+                <h3 style={{ fontSize: "1.25rem", fontWeight: 800, margin: 0, color: "var(--text-primary)" }}>
                   Delete Course
                 </h3>
-                <span style={{ fontSize: "0.8125rem", color: "#64748b" }}>Permanent action</span>
+                <span style={{ fontSize: "0.8125rem", color: "var(--text-muted)" }}>Permanent action</span>
               </div>
             </div>
 
-            <p style={{ color: "#94a3b8", fontSize: "0.9375rem", lineHeight: 1.6, margin: "0 0 1.5rem" }}>
-              Are you sure you want to permanently delete <strong style={{ color: "#f9fafb" }}>"{deletingCourse.title}"</strong>? This will remove the course and its curriculum from the platform.
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.9375rem", lineHeight: 1.6, margin: "0 0 1.5rem" }}>
+              Are you sure you want to permanently delete <strong style={{ color: "var(--text-primary)" }}>"{deletingCourse.title}"</strong>? This will remove the course and its curriculum from the platform.
             </p>
 
             <div style={{ display: "flex", justifyContent: "flex-end", gap: "0.75rem" }}>
@@ -461,8 +461,8 @@ export default function CourseManagerClient({ initialCourses }: CourseManagerCli
                 disabled={deleting}
                 style={{
                   background: "rgba(255, 255, 255, 0.06)",
-                  border: "1px solid rgba(255, 255, 255, 0.12)",
-                  color: "#cbd5e1",
+                  border: "1px solid var(--border-default)",
+                  color: "var(--text-secondary)",
                   padding: "0.625rem 1.25rem",
                   borderRadius: 10,
                   fontSize: "0.875rem",

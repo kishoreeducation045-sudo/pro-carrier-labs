@@ -35,7 +35,7 @@ export default async function AdminLayout({
   }
 
   return (
-    <div style={{ display: "flex", minHeight: "100vh", background: "#0a0f1e", color: "#f9fafb" }}>
+    <div style={{ display: "flex", minHeight: "100vh", background: "var(--bg-page)", color: "var(--text-primary)" }}>
       <AdminSidebar />
       <div style={{ flex: 1, minWidth: 0, overflowY: "auto" }}>
         {children}

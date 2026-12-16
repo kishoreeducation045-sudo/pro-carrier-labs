@@ -125,14 +125,14 @@ export default function WorkshopManagerClient({ initialWorkshops }: WorkshopMana
     <div>
       {/* Action Bar */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
-        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, margin: 0, color: "#f9fafb" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, margin: 0, color: "var(--text-primary)" }}>
           All Active Workshops & Masterclasses ({workshops.length})
         </h2>
         <button
           onClick={handleNew}
           style={{
             background: "#1e6fff",
-            color: "#fff",
+            color: "#ffffff",
             border: "none",
             borderRadius: 10,
             padding: "0.75rem 1.25rem",
@@ -161,8 +161,8 @@ export default function WorkshopManagerClient({ initialWorkshops }: WorkshopMana
           <div
             key={workshop.id}
             style={{
-              background: "rgba(17, 24, 39, 0.9)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-subtle)",
               borderRadius: 18,
               padding: "1.75rem",
               display: "flex",
@@ -175,25 +175,25 @@ export default function WorkshopManagerClient({ initialWorkshops }: WorkshopMana
                 <span style={{ fontSize: "0.75rem", color: "#f5a623", fontWeight: 800, background: "rgba(245, 166, 35, 0.15)", padding: "0.2rem 0.5rem", borderRadius: 6 }}>
                   {workshop.category}
                 </span>
-                <span style={{ fontSize: "0.75rem", color: workshop.status === "published" ? "#10b981" : "#64748b", fontWeight: 700 }}>
+                <span style={{ fontSize: "0.75rem", color: workshop.status === "published" ? "#10b981" : "var(--text-muted)", fontWeight: 700 }}>
                   ● {workshop.status}
                 </span>
               </div>
 
-              <h3 style={{ fontSize: "1.125rem", fontWeight: 800, margin: "0 0 0.5rem", color: "#f9fafb" }}>
+              <h3 style={{ fontSize: "1.125rem", fontWeight: 800, margin: "0 0 0.5rem", color: "var(--text-primary)" }}>
                 {workshop.title}
               </h3>
-              <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: "0 0 1rem", lineHeight: 1.5 }}>
+              <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: "0 0 1rem", lineHeight: 1.5 }}>
                 {workshop.headline || workshop.description}
               </p>
 
-              <div style={{ display: "flex", gap: "1rem", fontSize: "0.8125rem", color: "#64748b", marginBottom: "1rem" }}>
+              <div style={{ display: "flex", gap: "1rem", fontSize: "0.8125rem", color: "var(--text-muted)", marginBottom: "1rem" }}>
                 <span><Clock size={13} style={{ display: "inline", marginRight: 4 }} />{workshop.course_duration_hours}h</span>
-                <span>Slug: <strong style={{ color: "#cbd5e1" }}>{workshop.slug}</strong></span>
+                <span>Slug: <strong style={{ color: "var(--text-secondary)" }}>{workshop.slug}</strong></span>
               </div>
             </div>
 
-            <div style={{ borderTop: "1px solid rgba(255, 255, 255, 0.06)", paddingTop: "1rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <div style={{ borderTop: "1px solid var(--border-subtle)", paddingTop: "1rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <div style={{ fontSize: "1.25rem", fontWeight: 900, color: "#10b981" }}>
                 ₹{workshop.price_inr}
               </div>
@@ -204,9 +204,9 @@ export default function WorkshopManagerClient({ initialWorkshops }: WorkshopMana
                   target="_blank"
                   title="View Public Workshop Page"
                   style={{
-                    background: "rgba(255, 255, 255, 0.05)",
-                    border: "1px solid rgba(255, 255, 255, 0.1)",
-                    color: "#94a3b8",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
+                    color: "var(--text-secondary)",
                     padding: "0.5rem",
                     borderRadius: 8,
                     display: "flex",
@@ -279,8 +279,8 @@ export default function WorkshopManagerClient({ initialWorkshops }: WorkshopMana
         >
           <div
             style={{
-              background: "#111827",
-              border: "1px solid rgba(255, 255, 255, 0.12)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-default)",
               borderRadius: 20,
               maxWidth: 650,
               width: "100%",
@@ -292,12 +292,12 @@ export default function WorkshopManagerClient({ initialWorkshops }: WorkshopMana
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
-              <h3 style={{ fontSize: "1.25rem", fontWeight: 800, margin: 0, color: "#f9fafb" }}>
+              <h3 style={{ fontSize: "1.25rem", fontWeight: 800, margin: 0, color: "var(--text-primary)" }}>
                 {isNew ? "Create New Workshop" : `Edit Workshop: ${editingWorkshop.title}`}
               </h3>
               <button
                 onClick={() => setEditingWorkshop(null)}
-                style={{ background: "none", border: "none", color: "#94a3b8", cursor: "pointer" }}
+                style={{ background: "none", border: "none", color: "var(--text-secondary)", cursor: "pointer" }}
               >
                 <X size={20} />
               </button>
@@ -306,7 +306,7 @@ export default function WorkshopManagerClient({ initialWorkshops }: WorkshopMana
             <form onSubmit={handleSave} style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
                 <div>
-                  <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "#94a3b8", marginBottom: "0.375rem" }}>
+                  <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "0.375rem" }}>
                     Workshop Title *
                   </label>
                   <input
@@ -314,11 +314,11 @@ export default function WorkshopManagerClient({ initialWorkshops }: WorkshopMana
                     required
                     value={editingWorkshop.title}
                     onChange={(e) => setEditingWorkshop({ ...editingWorkshop, title: e.target.value })}
-                    style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "#fff" }}
+                    style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "var(--text-primary)" }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "#94a3b8", marginBottom: "0.375rem" }}>
+                  <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "0.375rem" }}>
                     Slug (URL identifier) *
                   </label>
                   <input
@@ -326,13 +326,13 @@ export default function WorkshopManagerClient({ initialWorkshops }: WorkshopMana
                     required
                     value={editingWorkshop.slug}
                     onChange={(e) => setEditingWorkshop({ ...editingWorkshop, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-") })}
-                    style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "#fff" }}
+                    style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "var(--text-primary)" }}
                   />
                 </div>
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "#94a3b8", marginBottom: "0.375rem" }}>
+                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "0.375rem" }}>
                   Headline Summary
                 </label>
                 <input
@@ -340,12 +340,12 @@ export default function WorkshopManagerClient({ initialWorkshops }: WorkshopMana
                   value={editingWorkshop.headline || ""}
                   onChange={(e) => setEditingWorkshop({ ...editingWorkshop, headline: e.target.value })}
                   placeholder="e.g. Learn to use AI tools practically with zero coding required."
-                  style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "#fff" }}
+                  style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "var(--text-primary)" }}
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "#94a3b8", marginBottom: "0.375rem" }}>
+                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "0.375rem" }}>
                   Detailed Description *
                 </label>
                 <textarea
@@ -353,13 +353,13 @@ export default function WorkshopManagerClient({ initialWorkshops }: WorkshopMana
                   required
                   value={editingWorkshop.description}
                   onChange={(e) => setEditingWorkshop({ ...editingWorkshop, description: e.target.value })}
-                  style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "#fff" }}
+                  style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "var(--text-primary)" }}
                 />
               </div>
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "1rem" }}>
                 <div>
-                  <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "#94a3b8", marginBottom: "0.375rem" }}>
+                  <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "0.375rem" }}>
                     Price (INR ₹) *
                   </label>
                   <input
@@ -368,11 +368,11 @@ export default function WorkshopManagerClient({ initialWorkshops }: WorkshopMana
                     min={0}
                     value={editingWorkshop.price_inr}
                     onChange={(e) => setEditingWorkshop({ ...editingWorkshop, price_inr: Number(e.target.value) })}
-                    style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "#fff" }}
+                    style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "var(--text-primary)" }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "#94a3b8", marginBottom: "0.375rem" }}>
+                  <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "0.375rem" }}>
                     Original Price (₹)
                   </label>
                   <input
@@ -380,11 +380,11 @@ export default function WorkshopManagerClient({ initialWorkshops }: WorkshopMana
                     min={0}
                     value={editingWorkshop.original_price_inr || 2999}
                     onChange={(e) => setEditingWorkshop({ ...editingWorkshop, original_price_inr: Number(e.target.value) })}
-                    style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "#fff" }}
+                    style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "var(--text-primary)" }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "#94a3b8", marginBottom: "0.375rem" }}>
+                  <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "0.375rem" }}>
                     Duration (Hours) *
                   </label>
                   <input
@@ -393,20 +393,20 @@ export default function WorkshopManagerClient({ initialWorkshops }: WorkshopMana
                     min={1}
                     value={editingWorkshop.course_duration_hours}
                     onChange={(e) => setEditingWorkshop({ ...editingWorkshop, course_duration_hours: Number(e.target.value) })}
-                    style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "#fff" }}
+                    style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "var(--text-primary)" }}
                   />
                 </div>
               </div>
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
                 <div>
-                  <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "#94a3b8", marginBottom: "0.375rem" }}>
+                  <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "0.375rem" }}>
                     Difficulty Level
                   </label>
                   <select
                     value={editingWorkshop.difficulty_level}
                     onChange={(e) => setEditingWorkshop({ ...editingWorkshop, difficulty_level: e.target.value })}
-                    style={{ width: "100%", background: "#1f2937", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "#fff" }}
+                    style={{ width: "100%", background: "#1f2937", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "var(--text-primary)" }}
                   >
                     <option value="Beginner">Beginner</option>
                     <option value="Intermediate">Intermediate</option>
@@ -415,13 +415,13 @@ export default function WorkshopManagerClient({ initialWorkshops }: WorkshopMana
                   </select>
                 </div>
                 <div>
-                  <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "#94a3b8", marginBottom: "0.375rem" }}>
+                  <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "0.375rem" }}>
                     Publish Status
                   </label>
                   <select
                     value={editingWorkshop.status}
                     onChange={(e) => setEditingWorkshop({ ...editingWorkshop, status: e.target.value })}
-                    style={{ width: "100%", background: "#1f2937", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "#fff" }}
+                    style={{ width: "100%", background: "#1f2937", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "var(--text-primary)" }}
                   >
                     <option value="published">Published (Visible on site)</option>
                     <option value="draft">Draft (Hidden)</option>
@@ -430,14 +430,14 @@ export default function WorkshopManagerClient({ initialWorkshops }: WorkshopMana
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "#94a3b8", marginBottom: "0.375rem" }}>
+                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "0.375rem" }}>
                   Key Features / Deliverables (One per line)
                 </label>
                 <textarea
                   rows={4}
                   value={editingWorkshop.featuresStr}
                   onChange={(e) => setEditingWorkshop({ ...editingWorkshop, featuresStr: e.target.value })}
-                  style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "#fff" }}
+                  style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "var(--text-primary)" }}
                 />
               </div>
 
@@ -445,14 +445,14 @@ export default function WorkshopManagerClient({ initialWorkshops }: WorkshopMana
                 <button
                   type="button"
                   onClick={() => setEditingWorkshop(null)}
-                  style={{ background: "rgba(255,255,255,0.08)", border: "none", color: "#cbd5e1", borderRadius: 8, padding: "0.75rem 1.25rem", cursor: "pointer", fontWeight: 600 }}
+                  style={{ background: "rgba(255,255,255,0.08)", border: "none", color: "var(--text-secondary)", borderRadius: 8, padding: "0.75rem 1.25rem", cursor: "pointer", fontWeight: 600 }}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  style={{ background: "#1e6fff", border: "none", color: "#fff", borderRadius: 8, padding: "0.75rem 1.5rem", cursor: "pointer", fontWeight: 700, display: "flex", alignItems: "center", gap: "0.5rem" }}
+                  style={{ background: "#1e6fff", border: "none", color: "#ffffff", borderRadius: 8, padding: "0.75rem 1.5rem", cursor: "pointer", fontWeight: 700, display: "flex", alignItems: "center", gap: "0.5rem" }}
                 >
                   {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
                   {saving ? "Saving..." : "Save Workshop"}
@@ -481,7 +481,7 @@ export default function WorkshopManagerClient({ initialWorkshops }: WorkshopMana
         >
           <div
             style={{
-              background: "#111827",
+              background: "var(--bg-surface)",
               border: "1px solid rgba(239, 68, 68, 0.3)",
               borderRadius: 20,
               maxWidth: 480,
@@ -506,13 +506,13 @@ export default function WorkshopManagerClient({ initialWorkshops }: WorkshopMana
               >
                 <AlertTriangle size={24} />
               </div>
-              <h3 style={{ fontSize: "1.25rem", fontWeight: 800, margin: 0, color: "#f9fafb" }}>
+              <h3 style={{ fontSize: "1.25rem", fontWeight: 800, margin: 0, color: "var(--text-primary)" }}>
                 Delete Workshop?
               </h3>
             </div>
 
-            <p style={{ color: "#94a3b8", fontSize: "0.9375rem", lineHeight: 1.6, margin: "0 0 1.5rem" }}>
-              Are you sure you want to delete <strong style={{ color: "#f9fafb" }}>&quot;{deletingWorkshop.title}&quot;</strong>? This action cannot be undone and will remove it from the catalog.
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.9375rem", lineHeight: 1.6, margin: "0 0 1.5rem" }}>
+              Are you sure you want to delete <strong style={{ color: "var(--text-primary)" }}>&quot;{deletingWorkshop.title}&quot;</strong>? This action cannot be undone and will remove it from the catalog.
             </p>
 
             <div style={{ display: "flex", justifyContent: "flex-end", gap: "0.75rem" }}>
@@ -522,7 +522,7 @@ export default function WorkshopManagerClient({ initialWorkshops }: WorkshopMana
                 style={{
                   background: "rgba(255,255,255,0.08)",
                   border: "none",
-                  color: "#cbd5e1",
+                  color: "var(--text-secondary)",
                   borderRadius: 10,
                   padding: "0.75rem 1.25rem",
                   cursor: "pointer",
@@ -539,7 +539,7 @@ export default function WorkshopManagerClient({ initialWorkshops }: WorkshopMana
                 style={{
                   background: "#ef4444",
                   border: "none",
-                  color: "#fff",
+                  color: "var(--text-primary)",
                   borderRadius: 10,
                   padding: "0.75rem 1.5rem",
                   cursor: deleting ? "not-allowed" : "pointer",

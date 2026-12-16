@@ -21,7 +21,7 @@ export default async function AdminRefundsPage() {
         <h1 style={{ fontSize: "2rem", fontWeight: 900, margin: "0 0 0.5rem", letterSpacing: "-0.02em" }}>
           Refunds & Acquirer UTR Management
         </h1>
-        <p style={{ color: "#94a3b8", fontSize: "0.95rem", margin: 0 }}>
+        <p style={{ color: "var(--text-secondary)", fontSize: "0.95rem", margin: 0 }}>
           Manage payments, reverse charges via Razorpay, and audit bank UTR transaction references.
         </p>
       </div>

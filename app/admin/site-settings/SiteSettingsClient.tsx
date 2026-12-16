@@ -75,11 +75,11 @@ export default function SiteSettingsClient({ initialSettings }: SiteSettingsClie
       )}
 
       {/* Ticker Items */}
-      <div style={{ background: "rgba(17, 24, 39, 0.85)", border: "1px solid rgba(255, 255, 255, 0.08)", borderRadius: 20, padding: "2rem" }}>
+      <div style={{ background: "var(--bg-surface)", border: "1px solid var(--border-subtle)", borderRadius: 20, padding: "2rem" }}>
         <h2 style={{ fontSize: "1.125rem", fontWeight: 800, margin: "0 0 0.5rem" }}>
           1. Homepage Marquee Ticker Items
         </h2>
-        <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: "0 0 1.25rem" }}>
+        <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: "0 0 1.25rem" }}>
           Enter one ticker notification per line. These scroll across the top bar on the homepage.
         </p>
 
@@ -87,62 +87,62 @@ export default function SiteSettingsClient({ initialSettings }: SiteSettingsClie
           rows={6}
           value={tickerText}
           onChange={(e) => setTickerText(e.target.value)}
-          style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 10, padding: "0.875rem 1rem", color: "#fff", lineHeight: 1.6 }}
+          style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 10, padding: "0.875rem 1rem", color: "var(--text-primary)", lineHeight: 1.6 }}
         />
       </div>
 
       {/* Social Proof Stats */}
-      <div style={{ background: "rgba(17, 24, 39, 0.85)", border: "1px solid rgba(255, 255, 255, 0.08)", borderRadius: 20, padding: "2rem" }}>
+      <div style={{ background: "var(--bg-surface)", border: "1px solid var(--border-subtle)", borderRadius: 20, padding: "2rem" }}>
         <h2 style={{ fontSize: "1.125rem", fontWeight: 800, margin: "0 0 1.5rem" }}>
           2. Social Proof & Authority Numbers
         </h2>
 
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.5rem" }}>
           <div>
-            <label style={{ display: "block", color: "#94a3b8", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
+            <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
               Students Trained (e.g. 12,000+)
             </label>
             <input
               type="text"
               value={students}
               onChange={(e) => setStudents(e.target.value)}
-              style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 10, padding: "0.75rem 1rem", color: "#fff" }}
+              style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 10, padding: "0.75rem 1rem", color: "var(--text-primary)" }}
             />
           </div>
 
           <div>
-            <label style={{ display: "block", color: "#94a3b8", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
+            <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
               Workshops Conducted (e.g. 150+)
             </label>
             <input
               type="text"
               value={workshops}
               onChange={(e) => setWorkshops(e.target.value)}
-              style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 10, padding: "0.75rem 1rem", color: "#fff" }}
+              style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 10, padding: "0.75rem 1rem", color: "var(--text-primary)" }}
             />
           </div>
 
           <div>
-            <label style={{ display: "block", color: "#94a3b8", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
+            <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
               Average Rating (e.g. 4.9/5)
             </label>
             <input
               type="text"
               value={rating}
               onChange={(e) => setRating(e.target.value)}
-              style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 10, padding: "0.75rem 1rem", color: "#f5a623", fontWeight: 700 }}
+              style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 10, padding: "0.75rem 1rem", color: "#f5a623", fontWeight: 700 }}
             />
           </div>
 
           <div>
-            <label style={{ display: "block", color: "#94a3b8", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
+            <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
               Client Revenue Unlocked (e.g. ₹2.4 Cr+)
             </label>
             <input
               type="text"
               value={revenue}
               onChange={(e) => setRevenue(e.target.value)}
-              style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 10, padding: "0.75rem 1rem", color: "#10b981", fontWeight: 700 }}
+              style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 10, padding: "0.75rem 1rem", color: "#10b981", fontWeight: 700 }}
             />
           </div>
         </div>

@@ -32,7 +32,7 @@ export default async function ContactPage() {
   const embedUrl = settingsMap.contact_form_embed_url || GOOGLE_FORM_EMBED_URL;
 
   return (
-    <div style={{ minHeight: "100vh", background: "#0a0f1e", color: "#f9fafb" }}>
+    <div style={{ minHeight: "100vh", background: "var(--bg-page)", color: "var(--text-primary)" }}>
       <Navbar tickerItems={tickerItems} />
 
       <main
@@ -51,7 +51,7 @@ export default async function ContactPage() {
               display: "inline-flex",
               alignItems: "center",
               gap: "0.5rem",
-              color: "#94a3b8",
+              color: "var(--text-secondary)",
               textDecoration: "none",
               fontSize: "0.875rem",
               fontWeight: 500,
@@ -66,9 +66,9 @@ export default async function ContactPage() {
         <div style={{ textAlign: "center", maxWidth: 750, margin: "0 auto 3.5rem" }}>
           <span
             style={{
-              background: "rgba(30, 111, 255, 0.12)",
-              border: "1px solid rgba(30, 111, 255, 0.3)",
-              color: "#60a5fa",
+              background: "var(--accent-blue-soft)",
+              border: "1px solid var(--accent-blue-border)",
+              color: "var(--accent-blue-text)",
               fontSize: "0.8125rem",
               fontWeight: 800,
               padding: "0.375rem 1rem",
@@ -89,11 +89,11 @@ export default async function ContactPage() {
               letterSpacing: "-0.02em",
             }}
           >
-            Get in Touch with <span style={{ color: "#1e6fff" }}>ProCareerLabs</span>
+            Get in Touch with <span style={{ color: "var(--accent-blue)" }}>ProCareerLabs</span>
           </h1>
           <p
             style={{
-              color: "#94a3b8",
+              color: "var(--text-secondary)",
               fontSize: "clamp(1rem, 2.5vw, 1.125rem)",
               lineHeight: 1.6,
               margin: 0,
@@ -115,8 +115,9 @@ export default async function ContactPage() {
         >
           <div
             style={{
-              background: "rgba(17, 24, 39, 0.7)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-subtle)",
+              boxShadow: "var(--shadow-sm)",
               borderRadius: 16,
               padding: "1.5rem",
               display: "flex",
@@ -141,10 +142,10 @@ export default async function ContactPage() {
               <Mail size={20} />
             </div>
             <div>
-              <h3 style={{ margin: "0 0 0.25rem", fontSize: "0.9375rem", fontWeight: 700, color: "#f9fafb" }}>
+              <h3 style={{ margin: "0 0 0.25rem", fontSize: "0.9375rem", fontWeight: 700, color: "var(--text-primary)" }}>
                 Direct Email
               </h3>
-              <p style={{ margin: "0 0 0.5rem", fontSize: "0.8125rem", color: "#64748b" }}>
+              <p style={{ margin: "0 0 0.5rem", fontSize: "0.8125rem", color: "var(--text-muted)" }}>
                 For enterprise, partnerships & urgent queries
               </p>
               <a
@@ -158,8 +159,9 @@ export default async function ContactPage() {
 
           <div
             style={{
-              background: "rgba(17, 24, 39, 0.7)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-subtle)",
+              boxShadow: "var(--shadow-sm)",
               borderRadius: 16,
               padding: "1.5rem",
               display: "flex",
@@ -184,10 +186,10 @@ export default async function ContactPage() {
               <Clock size={20} />
             </div>
             <div>
-              <h3 style={{ margin: "0 0 0.25rem", fontSize: "0.9375rem", fontWeight: 700, color: "#f9fafb" }}>
+              <h3 style={{ margin: "0 0 0.25rem", fontSize: "0.9375rem", fontWeight: 700, color: "var(--text-primary)" }}>
                 Response Time
               </h3>
-              <p style={{ margin: "0 0 0.25rem", fontSize: "0.8125rem", color: "#64748b" }}>
+              <p style={{ margin: "0 0 0.25rem", fontSize: "0.8125rem", color: "var(--text-muted)" }}>
                 Active support hours: 9:00 AM – 8:00 PM IST
               </p>
               <p style={{ margin: 0, fontSize: "0.875rem", fontWeight: 600, color: "#f5a623" }}>
@@ -198,8 +200,9 @@ export default async function ContactPage() {
 
           <div
             style={{
-              background: "rgba(17, 24, 39, 0.7)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-subtle)",
+              boxShadow: "var(--shadow-sm)",
               borderRadius: 16,
               padding: "1.5rem",
               display: "flex",
@@ -224,10 +227,10 @@ export default async function ContactPage() {
               <ShieldCheck size={20} />
             </div>
             <div>
-              <h3 style={{ margin: "0 0 0.25rem", fontSize: "0.9375rem", fontWeight: 700, color: "#f9fafb" }}>
+              <h3 style={{ margin: "0 0 0.25rem", fontSize: "0.9375rem", fontWeight: 700, color: "var(--text-primary)" }}>
                 Enrollment Help
               </h3>
-              <p style={{ margin: "0 0 0.25rem", fontSize: "0.8125rem", color: "#64748b" }}>
+              <p style={{ margin: "0 0 0.25rem", fontSize: "0.8125rem", color: "var(--text-muted)" }}>
                 Instant confirmation on workshop booking
               </p>
               <p style={{ margin: 0, fontSize: "0.875rem", fontWeight: 600, color: "#10b981" }}>
@@ -241,7 +244,7 @@ export default async function ContactPage() {
         <div
           className="contact-form-card"
           style={{
-            background: "rgba(17, 24, 39, 0.9)",
+            background: "var(--bg-surface)",
             border: "1px solid rgba(30, 111, 255, 0.2)",
             borderRadius: 24,
             padding: "2rem",
@@ -259,14 +262,14 @@ export default async function ContactPage() {
               gap: "1rem",
               marginBottom: "1.5rem",
               paddingBottom: "1.25rem",
-              borderBottom: "1px solid rgba(255, 255, 255, 0.06)",
+              borderBottom: "1px solid var(--border-subtle)",
             }}
           >
             <div>
-              <h2 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0 0 0.25rem", color: "#f9fafb" }}>
+              <h2 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0 0 0.25rem", color: "var(--text-primary)" }}>
                 Official Contact Form
               </h2>
-              <p style={{ margin: 0, fontSize: "0.875rem", color: "#94a3b8" }}>
+              <p style={{ margin: 0, fontSize: "0.875rem", color: "var(--text-secondary)" }}>
                 Fill out the fields below or open directly in Google Forms
               </p>
             </div>

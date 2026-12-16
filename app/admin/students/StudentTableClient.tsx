@@ -47,7 +47,7 @@ export default function StudentTableClient({
         }}
       >
         <div style={{ position: "relative", minWidth: 320, flex: 1, maxWidth: 480 }}>
-          <Search size={16} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "#64748b" }} />
+          <Search size={16} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }} />
           <input
             type="text"
             placeholder="Search by Student ID, Name, Email, Phone, or UTR number..."
@@ -55,17 +55,17 @@ export default function StudentTableClient({
             onChange={(e) => setSearchTerm(e.target.value)}
             style={{
               width: "100%",
-              background: "rgba(17, 24, 39, 0.9)",
-              border: "1px solid rgba(255, 255, 255, 0.12)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-default)",
               borderRadius: 10,
               padding: "0.75rem 1rem 0.75rem 2.5rem",
-              color: "#fff",
+              color: "var(--text-primary)",
               fontSize: "0.875rem",
             }}
           />
         </div>
 
-        <div style={{ color: "#94a3b8", fontSize: "0.875rem" }}>
+        <div style={{ color: "var(--text-secondary)", fontSize: "0.875rem" }}>
           Showing <strong>{filteredTransactions.length}</strong> records
         </div>
       </div>
@@ -73,15 +73,15 @@ export default function StudentTableClient({
       {/* Table */}
       <div
         style={{
-          background: "rgba(17, 24, 39, 0.9)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          background: "var(--bg-surface)",
+          border: "1px solid var(--border-subtle)",
           borderRadius: 18,
           overflowX: "auto",
         }}
       >
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.875rem", textAlign: "left" }}>
           <thead>
-            <tr style={{ background: "rgba(255, 255, 255, 0.03)", borderBottom: "1px solid rgba(255, 255, 255, 0.06)", color: "#64748b" }}>
+            <tr style={{ background: "var(--bg-surface-subtle)", borderBottom: "1px solid var(--border-subtle)", color: "var(--text-muted)" }}>
               <th style={{ padding: "1rem 1.25rem" }}>Student ID</th>
               <th style={{ padding: "1rem 1.25rem" }}>Name & Email</th>
               <th style={{ padding: "1rem 1.25rem" }}>Phone & Address</th>
@@ -94,7 +94,7 @@ export default function StudentTableClient({
           <tbody>
             {filteredTransactions.length === 0 ? (
               <tr>
-                <td colSpan={7} style={{ padding: "3rem", textAlign: "center", color: "#64748b" }}>
+                <td colSpan={7} style={{ padding: "3rem", textAlign: "center", color: "var(--text-muted)" }}>
                   No students or transactions match your search query.
                 </td>
               </tr>
@@ -121,10 +121,10 @@ export default function StudentTableClient({
 
                   {/* Name & Email */}
                   <td style={{ padding: "1rem 1.25rem" }}>
-                    <div style={{ fontWeight: 700, color: "#f9fafb" }}>
+                    <div style={{ fontWeight: 700, color: "var(--text-primary)" }}>
                       {tx.student_name || "Learner"}
                     </div>
-                    <div style={{ fontSize: "0.75rem", color: "#94a3b8", display: "flex", alignItems: "center", gap: "0.25rem" }}>
+                    <div style={{ fontSize: "0.75rem", color: "var(--text-secondary)", display: "flex", alignItems: "center", gap: "0.25rem" }}>
                       <Mail size={12} /> {tx.student_email}
                     </div>
                   </td>
@@ -135,14 +135,14 @@ export default function StudentTableClient({
                       <Phone size={12} /> {tx.student_phone || "Not provided"}
                     </div>
                     {tx.student_address && (
-                      <div style={{ fontSize: "0.75rem", color: "#64748b", maxWidth: 200, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", display: "flex", alignItems: "center", gap: "0.25rem", marginTop: 2 }}>
+                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", maxWidth: 200, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", display: "flex", alignItems: "center", gap: "0.25rem", marginTop: 2 }}>
                         <MapPin size={12} /> {tx.student_address}
                       </div>
                     )}
                   </td>
 
                   {/* Course */}
-                  <td style={{ padding: "1rem 1.25rem", color: "#cbd5e1", fontSize: "0.8125rem" }}>
+                  <td style={{ padding: "1rem 1.25rem", color: "var(--text-secondary)", fontSize: "0.8125rem" }}>
                     {tx.courses?.title || "AI Masterclass"}
                   </td>
 
@@ -167,7 +167,7 @@ export default function StudentTableClient({
                         style={{
                           background: "none",
                           border: "none",
-                          color: copiedUtr === (tx.razorpay_utr_id || tx.razorpay_payment_id) ? "#10b981" : "#64748b",
+                          color: copiedUtr === (tx.razorpay_utr_id || tx.razorpay_payment_id) ? "#10b981" : "var(--text-muted)",
                           cursor: "pointer",
                           padding: 2,
                         }}
@@ -186,7 +186,7 @@ export default function StudentTableClient({
                   </td>
 
                   {/* Date */}
-                  <td style={{ padding: "1rem 1.25rem", color: "#64748b", fontSize: "0.75rem", whiteSpace: "nowrap" }}>
+                  <td style={{ padding: "1rem 1.25rem", color: "var(--text-muted)", fontSize: "0.75rem", whiteSpace: "nowrap" }}>
                     {new Date(tx.created_at).toLocaleDateString("en-IN", {
                       day: "2-digit",
                       month: "short",

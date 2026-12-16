@@ -63,7 +63,7 @@ export default async function DashboardPage() {
   const certsCount = certificates?.length || 0;
 
   return (
-    <div style={{ minHeight: "100vh", background: "#0a0f1e", color: "#f9fafb" }}>
+    <div style={{ minHeight: "100vh", background: "var(--bg-page)", color: "var(--text-primary)" }}>
       <StudentNavbar studentName={studentName} studentId={studentId} role={profile?.role || "student"} />
 
       <main style={{ maxWidth: 1280, margin: "0 auto", padding: "2.5rem 1.5rem" }}>
@@ -71,7 +71,7 @@ export default async function DashboardPage() {
         <div
           style={{
             background: "linear-gradient(135deg, rgba(30, 111, 255, 0.15), rgba(245, 166, 35, 0.08))",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            border: "1px solid var(--border-subtle)",
             borderRadius: 24,
             padding: "2rem 2.5rem",
             marginBottom: "2.5rem",
@@ -98,15 +98,15 @@ export default async function DashboardPage() {
               >
                 STUDENT PORTAL
               </span>
-              <span style={{ color: "#64748b", fontSize: "0.875rem" }}>•</span>
-              <span style={{ color: "#94a3b8", fontSize: "0.875rem", fontFamily: "monospace" }}>
-                ID: <strong style={{ color: "#f9fafb" }}>{studentId}</strong>
+              <span style={{ color: "var(--text-muted)", fontSize: "0.875rem" }}>•</span>
+              <span style={{ color: "var(--text-secondary)", fontSize: "0.875rem", fontFamily: "monospace" }}>
+                ID: <strong style={{ color: "var(--text-primary)" }}>{studentId}</strong>
               </span>
             </div>
             <h1 style={{ fontSize: "clamp(1.75rem, 3vw, 2.25rem)", fontWeight: 900, margin: 0, letterSpacing: "-0.02em" }}>
               Welcome back, <span style={{ color: "#1e6fff" }}>{studentName}</span> 👋
             </h1>
-            <p style={{ color: "#94a3b8", margin: "0.5rem 0 0", fontSize: "0.95rem" }}>
+            <p style={{ color: "var(--text-secondary)", margin: "0.5rem 0 0", fontSize: "0.95rem" }}>
               Access your enrolled masterclasses, live Zoom sessions, and credentials.
             </p>
           </div>
@@ -144,61 +144,61 @@ export default async function DashboardPage() {
         >
           <div
             style={{
-              background: "rgba(17, 24, 39, 0.7)",
-              border: "1px solid rgba(255, 255, 255, 0.06)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-subtle)",
               borderRadius: 16,
               padding: "1.5rem",
             }}
           >
-            <div style={{ display: "flex", justifyContent: "space-between", color: "#64748b", marginBottom: "0.75rem" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", color: "var(--text-muted)", marginBottom: "0.75rem" }}>
               <span style={{ fontSize: "0.875rem", fontWeight: 600 }}>Enrolled Courses</span>
               <BookOpen size={20} color="#1e6fff" />
             </div>
-            <div style={{ fontSize: "2rem", fontWeight: 800, color: "#f9fafb" }}>{enrolledCount}</div>
-            <p style={{ fontSize: "0.75rem", color: "#94a3b8", margin: "0.25rem 0 0" }}>Active memberships</p>
+            <div style={{ fontSize: "2rem", fontWeight: 800, color: "var(--text-primary)" }}>{enrolledCount}</div>
+            <p style={{ fontSize: "0.75rem", color: "var(--text-secondary)", margin: "0.25rem 0 0" }}>Active memberships</p>
           </div>
 
           <div
             style={{
-              background: "rgba(17, 24, 39, 0.7)",
-              border: "1px solid rgba(255, 255, 255, 0.06)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-subtle)",
               borderRadius: 16,
               padding: "1.5rem",
             }}
           >
-            <div style={{ display: "flex", justifyContent: "space-between", color: "#64748b", marginBottom: "0.75rem" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", color: "var(--text-muted)", marginBottom: "0.75rem" }}>
               <span style={{ fontSize: "0.875rem", fontWeight: 600 }}>Certificates Earned</span>
               <Award size={20} color="#f5a623" />
             </div>
-            <div style={{ fontSize: "2rem", fontWeight: 800, color: "#f9fafb" }}>{certsCount}</div>
-            <p style={{ fontSize: "0.75rem", color: "#94a3b8", margin: "0.25rem 0 0" }}>Verifiable credentials</p>
+            <div style={{ fontSize: "2rem", fontWeight: 800, color: "var(--text-primary)" }}>{certsCount}</div>
+            <p style={{ fontSize: "0.75rem", color: "var(--text-secondary)", margin: "0.25rem 0 0" }}>Verifiable credentials</p>
           </div>
 
           <div
             style={{
-              background: "rgba(17, 24, 39, 0.7)",
-              border: "1px solid rgba(255, 255, 255, 0.06)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-subtle)",
               borderRadius: 16,
               padding: "1.5rem",
             }}
           >
-            <div style={{ display: "flex", justifyContent: "space-between", color: "#64748b", marginBottom: "0.75rem" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", color: "var(--text-muted)", marginBottom: "0.75rem" }}>
               <span style={{ fontSize: "0.875rem", fontWeight: 600 }}>Live Masterclasses</span>
               <Video size={20} color="#10b981" />
             </div>
             <div style={{ fontSize: "2rem", fontWeight: 800, color: "#10b981" }}>Active</div>
-            <p style={{ fontSize: "0.75rem", color: "#94a3b8", margin: "0.25rem 0 0" }}>Next workshop ready</p>
+            <p style={{ fontSize: "0.75rem", color: "var(--text-secondary)", margin: "0.25rem 0 0" }}>Next workshop ready</p>
           </div>
 
           <div
             style={{
-              background: "rgba(17, 24, 39, 0.7)",
-              border: "1px solid rgba(255, 255, 255, 0.06)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-subtle)",
               borderRadius: 16,
               padding: "1.5rem",
             }}
           >
-            <div style={{ display: "flex", justifyContent: "space-between", color: "#64748b", marginBottom: "0.75rem" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", color: "var(--text-muted)", marginBottom: "0.75rem" }}>
               <span style={{ fontSize: "0.875rem", fontWeight: 600 }}>Verified Status</span>
               <ShieldCheck size={20} color="#60a5fa" />
             </div>
@@ -233,7 +233,7 @@ export default async function DashboardPage() {
               <h2 style={{ fontSize: "1.375rem", fontWeight: 800, margin: "0 0 0.5rem" }}>
                 {activeCohort.title}
               </h2>
-              <div style={{ display: "flex", gap: "1.25rem", color: "#94a3b8", fontSize: "0.875rem", flexWrap: "wrap" }}>
+              <div style={{ display: "flex", gap: "1.25rem", color: "var(--text-secondary)", fontSize: "0.875rem", flexWrap: "wrap" }}>
                 <span style={{ display: "flex", alignItems: "center", gap: "0.375rem" }}>
                   <Clock size={15} color="#f5a623" />
                   {new Date(activeCohort.cohort_date).toLocaleDateString("en-IN", {
@@ -296,14 +296,14 @@ export default async function DashboardPage() {
             >
               <div style={{ fontSize: "3rem", marginBottom: "1rem" }}>🚀</div>
               <h3 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0 0 0.5rem" }}>You haven't enrolled in any courses yet</h3>
-              <p style={{ color: "#94a3b8", maxWidth: 450, margin: "0 auto 1.5rem", fontSize: "0.9375rem" }}>
+              <p style={{ color: "var(--text-secondary)", maxWidth: 450, margin: "0 auto 1.5rem", fontSize: "0.9375rem" }}>
                 Explore our industry-leading live AI masterclasses and start your learning journey.
               </p>
               <Link
                 href="/courses"
                 style={{
                   background: "#1e6fff",
-                  color: "#fff",
+                  color: "#ffffff",
                   padding: "0.875rem 1.75rem",
                   borderRadius: 10,
                   fontWeight: 700,
@@ -323,8 +323,8 @@ export default async function DashboardPage() {
                   <div
                     key={item.id}
                     style={{
-                      background: "rgba(17, 24, 39, 0.8)",
-                      border: "1px solid rgba(255, 255, 255, 0.08)",
+                      background: "var(--bg-surface)",
+                      border: "1px solid var(--border-subtle)",
                       borderRadius: 18,
                       padding: "1.5rem",
                       display: "flex",
@@ -337,14 +337,14 @@ export default async function DashboardPage() {
                         <span style={{ fontSize: "0.75rem", color: "#10b981", fontWeight: 700, background: "rgba(16, 185, 129, 0.15)", padding: "0.2rem 0.5rem", borderRadius: 6 }}>
                           Active Enrollment
                         </span>
-                        <span style={{ fontSize: "0.75rem", color: "#64748b" }}>
+                        <span style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>
                           {course?.course_duration_hours || 3} Hours
                         </span>
                       </div>
-                      <h3 style={{ fontSize: "1.125rem", fontWeight: 800, margin: "0 0 0.5rem", color: "#f9fafb" }}>
+                      <h3 style={{ fontSize: "1.125rem", fontWeight: 800, margin: "0 0 0.5rem", color: "var(--text-primary)" }}>
                         {course?.title || "AI Masterclass"}
                       </h3>
-                      <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: "0 0 1.25rem", lineHeight: 1.5 }}>
+                      <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: "0 0 1.25rem", lineHeight: 1.5 }}>
                         {course?.headline || course?.description?.slice(0, 90) + "..."}
                       </p>
                     </div>
@@ -352,7 +352,7 @@ export default async function DashboardPage() {
                     <div>
                       {/* Progress Bar */}
                       <div style={{ marginBottom: "1rem" }}>
-                        <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", color: "#94a3b8", marginBottom: "0.375rem" }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", color: "var(--text-secondary)", marginBottom: "0.375rem" }}>
                           <span>Course Progress</span>
                           <span style={{ color: "#f5a623", fontWeight: 700 }}>{progress}%</span>
                         </div>
@@ -397,15 +397,15 @@ export default async function DashboardPage() {
             </h2>
             <div
               style={{
-                background: "rgba(17, 24, 39, 0.6)",
-                border: "1px solid rgba(255, 255, 255, 0.08)",
+                background: "var(--bg-surface)",
+                border: "1px solid var(--border-subtle)",
                 borderRadius: 16,
                 overflow: "hidden",
               }}
             >
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.875rem", textAlign: "left" }}>
                 <thead>
-                  <tr style={{ background: "rgba(255, 255, 255, 0.03)", borderBottom: "1px solid rgba(255, 255, 255, 0.06)", color: "#64748b" }}>
+                  <tr style={{ background: "var(--bg-surface-subtle)", borderBottom: "1px solid var(--border-subtle)", color: "var(--text-muted)" }}>
                     <th style={{ padding: "0.875rem 1.25rem" }}>Date</th>
                     <th style={{ padding: "0.875rem 1.25rem" }}>Student ID</th>
                     <th style={{ padding: "0.875rem 1.25rem" }}>Amount</th>
@@ -417,7 +417,7 @@ export default async function DashboardPage() {
                 <tbody>
                   {transactions.map((tx: any) => (
                     <tr key={tx.id} style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.04)" }}>
-                      <td style={{ padding: "0.875rem 1.25rem", color: "#94a3b8" }}>
+                      <td style={{ padding: "0.875rem 1.25rem", color: "var(--text-secondary)" }}>
                         {new Date(tx.created_at).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}
                       </td>
                       <td style={{ padding: "0.875rem 1.25rem", color: "#f5a623", fontFamily: "monospace" }}>
@@ -426,10 +426,10 @@ export default async function DashboardPage() {
                       <td style={{ padding: "0.875rem 1.25rem", fontWeight: 700, color: "#10b981" }}>
                         ₹{tx.amount_inr}
                       </td>
-                      <td style={{ padding: "0.875rem 1.25rem", fontFamily: "monospace", color: "#f9fafb" }}>
+                      <td style={{ padding: "0.875rem 1.25rem", fontFamily: "monospace", color: "var(--text-primary)" }}>
                         {tx.razorpay_utr_id || "UTR-VERIFIED"}
                       </td>
-                      <td style={{ padding: "0.875rem 1.25rem", fontFamily: "monospace", color: "#64748b", fontSize: "0.75rem" }}>
+                      <td style={{ padding: "0.875rem 1.25rem", fontFamily: "monospace", color: "var(--text-muted)", fontSize: "0.75rem" }}>
                         {tx.razorpay_order_id}
                       </td>
                       <td style={{ padding: "0.875rem 1.25rem" }}>

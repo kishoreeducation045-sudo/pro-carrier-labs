@@ -114,8 +114,8 @@ export default function SiteTickerTab({ initialSettings }: SiteTickerTabProps) {
       {/* 1. Ticker Items */}
       <div
         style={{
-          background: "rgba(17, 24, 39, 0.85)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          background: "var(--bg-surface)",
+          border: "1px solid var(--border-subtle)",
           borderRadius: 20,
           padding: "2rem",
         }}
@@ -136,10 +136,10 @@ export default function SiteTickerTab({ initialSettings }: SiteTickerTabProps) {
             Announcement Bar
           </span>
         </div>
-        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0 0 0.5rem", color: "#f9fafb" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0 0 0.5rem", color: "var(--text-primary)" }}>
           1. Homepage Marquee Ticker Items
         </h2>
-        <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: "0 0 1.25rem", lineHeight: 1.6 }}>
+        <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: "0 0 1.25rem", lineHeight: 1.6 }}>
           Enter one ticker notification per line. These announcements scroll across the high-visibility marquee ticker on the homepage.
         </p>
 
@@ -150,18 +150,18 @@ export default function SiteTickerTab({ initialSettings }: SiteTickerTabProps) {
           placeholder="🎁 5 Free Bonuses worth ₹23,500+ included&#10;👥 12,000+ Working Professionals Trained"
           style={{
             width: "100%",
-            background: "rgba(255,255,255,0.04)",
-            border: "1px solid rgba(255,255,255,0.12)",
+            background: "var(--bg-surface-muted)",
+            border: "1px solid var(--border-default)",
             borderRadius: 12,
             padding: "1rem",
-            color: "#fff",
+            color: "var(--text-primary)",
             fontSize: "0.9375rem",
             lineHeight: 1.7,
             fontFamily: "inherit",
             resize: "vertical",
           }}
         />
-        <div style={{ marginTop: "0.5rem", color: "#64748b", fontSize: "0.8125rem" }}>
+        <div style={{ marginTop: "0.5rem", color: "var(--text-muted)", fontSize: "0.8125rem" }}>
           💡 Tip: You can include emojis (e.g. 🎁, 🔥, ⭐, 👥) to make ticker announcements stand out.
         </div>
       </div>
@@ -169,8 +169,8 @@ export default function SiteTickerTab({ initialSettings }: SiteTickerTabProps) {
       {/* 2. Social Proof Stats */}
       <div
         style={{
-          background: "rgba(17, 24, 39, 0.85)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          background: "var(--bg-surface)",
+          border: "1px solid var(--border-subtle)",
           borderRadius: 20,
           padding: "2rem",
         }}
@@ -191,10 +191,10 @@ export default function SiteTickerTab({ initialSettings }: SiteTickerTabProps) {
             Social Proof
           </span>
         </div>
-        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0 0 0.5rem", color: "#f9fafb" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0 0 0.5rem", color: "var(--text-primary)" }}>
           2. Social Proof & Authority Numbers
         </h2>
-        <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: "0 0 1.5rem", lineHeight: 1.6 }}>
+        <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: "0 0 1.5rem", lineHeight: 1.6 }}>
           Update the trust metrics displayed across the homepage, stats section, and credibility banners.
         </p>
 
@@ -203,7 +203,7 @@ export default function SiteTickerTab({ initialSettings }: SiteTickerTabProps) {
             <label
               style={{
                 display: "block",
-                color: "#94a3b8",
+                color: "var(--text-secondary)",
                 fontSize: "0.8125rem",
                 fontWeight: 600,
                 marginBottom: "0.5rem",
@@ -217,11 +217,11 @@ export default function SiteTickerTab({ initialSettings }: SiteTickerTabProps) {
               onChange={(e) => setStudents(e.target.value)}
               style={{
                 width: "100%",
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.12)",
+                background: "var(--bg-surface-muted)",
+                border: "1px solid var(--border-default)",
                 borderRadius: 10,
                 padding: "0.75rem 1rem",
-                color: "#fff",
+                color: "var(--text-primary)",
                 fontSize: "0.9375rem",
                 fontWeight: 600,
               }}
@@ -232,7 +232,7 @@ export default function SiteTickerTab({ initialSettings }: SiteTickerTabProps) {
             <label
               style={{
                 display: "block",
-                color: "#94a3b8",
+                color: "var(--text-secondary)",
                 fontSize: "0.8125rem",
                 fontWeight: 600,
                 marginBottom: "0.5rem",
@@ -246,11 +246,11 @@ export default function SiteTickerTab({ initialSettings }: SiteTickerTabProps) {
               onChange={(e) => setWorkshops(e.target.value)}
               style={{
                 width: "100%",
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.12)",
+                background: "var(--bg-surface-muted)",
+                border: "1px solid var(--border-default)",
                 borderRadius: 10,
                 padding: "0.75rem 1rem",
-                color: "#fff",
+                color: "var(--text-primary)",
                 fontSize: "0.9375rem",
                 fontWeight: 600,
               }}
@@ -261,7 +261,7 @@ export default function SiteTickerTab({ initialSettings }: SiteTickerTabProps) {
             <label
               style={{
                 display: "block",
-                color: "#94a3b8",
+                color: "var(--text-secondary)",
                 fontSize: "0.8125rem",
                 fontWeight: 600,
                 marginBottom: "0.5rem",
@@ -275,8 +275,8 @@ export default function SiteTickerTab({ initialSettings }: SiteTickerTabProps) {
               onChange={(e) => setRating(e.target.value)}
               style={{
                 width: "100%",
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.12)",
+                background: "var(--bg-surface-muted)",
+                border: "1px solid var(--border-default)",
                 borderRadius: 10,
                 padding: "0.75rem 1rem",
                 color: "#f5a623",
@@ -290,7 +290,7 @@ export default function SiteTickerTab({ initialSettings }: SiteTickerTabProps) {
             <label
               style={{
                 display: "block",
-                color: "#94a3b8",
+                color: "var(--text-secondary)",
                 fontSize: "0.8125rem",
                 fontWeight: 600,
                 marginBottom: "0.5rem",
@@ -304,8 +304,8 @@ export default function SiteTickerTab({ initialSettings }: SiteTickerTabProps) {
               onChange={(e) => setRevenue(e.target.value)}
               style={{
                 width: "100%",
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.12)",
+                background: "var(--bg-surface-muted)",
+                border: "1px solid var(--border-default)",
                 borderRadius: 10,
                 padding: "0.75rem 1rem",
                 color: "#10b981",

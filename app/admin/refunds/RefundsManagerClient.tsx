@@ -60,15 +60,15 @@ export default function RefundsManagerClient({ initialTransactions }: RefundsMan
 
       <div
         style={{
-          background: "rgba(17, 24, 39, 0.9)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          background: "var(--bg-surface)",
+          border: "1px solid var(--border-subtle)",
           borderRadius: 18,
           overflowX: "auto",
         }}
       >
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.875rem", textAlign: "left" }}>
           <thead>
-            <tr style={{ background: "rgba(255, 255, 255, 0.03)", borderBottom: "1px solid rgba(255, 255, 255, 0.06)", color: "#64748b" }}>
+            <tr style={{ background: "var(--bg-surface-subtle)", borderBottom: "1px solid var(--border-subtle)", color: "var(--text-muted)" }}>
               <th style={{ padding: "1rem 1.25rem" }}>Student</th>
               <th style={{ padding: "1rem 1.25rem" }}>Student ID</th>
               <th style={{ padding: "1rem 1.25rem" }}>Course</th>
@@ -82,19 +82,19 @@ export default function RefundsManagerClient({ initialTransactions }: RefundsMan
             {transactions.map((tx) => (
               <tr key={tx.id} style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.04)" }}>
                 <td style={{ padding: "1rem 1.25rem" }}>
-                  <div style={{ fontWeight: 700, color: "#f9fafb" }}>{tx.student_name || "Learner"}</div>
-                  <div style={{ fontSize: "0.75rem", color: "#94a3b8" }}>{tx.student_email}</div>
+                  <div style={{ fontWeight: 700, color: "var(--text-primary)" }}>{tx.student_name || "Learner"}</div>
+                  <div style={{ fontSize: "0.75rem", color: "var(--text-secondary)" }}>{tx.student_email}</div>
                 </td>
                 <td style={{ padding: "1rem 1.25rem", color: "#f5a623", fontFamily: "monospace", fontWeight: 700 }}>
                   {tx.student_id_code || "PCL-MEMBER"}
                 </td>
-                <td style={{ padding: "1rem 1.25rem", color: "#cbd5e1" }}>
+                <td style={{ padding: "1rem 1.25rem", color: "var(--text-secondary)" }}>
                   {tx.courses?.title || "Masterclass"}
                 </td>
                 <td style={{ padding: "1rem 1.25rem", fontWeight: 800, color: tx.status === "refunded" ? "#ef4444" : "#10b981" }}>
                   ₹{tx.amount_inr}
                 </td>
-                <td style={{ padding: "1rem 1.25rem", fontFamily: "monospace", color: "#94a3b8" }}>
+                <td style={{ padding: "1rem 1.25rem", fontFamily: "monospace", color: "var(--text-secondary)" }}>
                   {tx.razorpay_utr_id || "UTR-VERIFIED"}
                 </td>
                 <td style={{ padding: "1rem 1.25rem" }}>
@@ -132,7 +132,7 @@ export default function RefundsManagerClient({ initialTransactions }: RefundsMan
                       <RotateCcw size={12} /> Issue Refund
                     </button>
                   ) : (
-                    <span style={{ color: "#64748b", fontSize: "0.75rem" }}>—</span>
+                    <span style={{ color: "var(--text-muted)", fontSize: "0.75rem" }}>—</span>
                   )}
                 </td>
               </tr>
@@ -158,7 +158,7 @@ export default function RefundsManagerClient({ initialTransactions }: RefundsMan
         >
           <div
             style={{
-              background: "#111827",
+              background: "var(--bg-surface)",
               border: "1px solid rgba(239, 68, 68, 0.3)",
               borderRadius: 20,
               maxWidth: 480,
@@ -170,18 +170,18 @@ export default function RefundsManagerClient({ initialTransactions }: RefundsMan
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#ef4444", fontWeight: 800 }}>
                 <AlertTriangle size={20} /> Confirm Refund
               </div>
-              <button onClick={() => setSelectedTx(null)} style={{ background: "none", border: "none", color: "#64748b", cursor: "pointer" }}>
+              <button onClick={() => setSelectedTx(null)} style={{ background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer" }}>
                 <X size={18} />
               </button>
             </div>
 
-            <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: "0 0 1.25rem", lineHeight: 1.5 }}>
-              Are you sure you want to refund <strong style={{ color: "#f9fafb" }}>₹{selectedTx.amount_inr}</strong> to <strong style={{ color: "#f9fafb" }}>{selectedTx.student_name}</strong> ({selectedTx.student_email})? This will call Razorpay and revoke course access.
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: "0 0 1.25rem", lineHeight: 1.5 }}>
+              Are you sure you want to refund <strong style={{ color: "var(--text-primary)" }}>₹{selectedTx.amount_inr}</strong> to <strong style={{ color: "var(--text-primary)" }}>{selectedTx.student_name}</strong> ({selectedTx.student_email})? This will call Razorpay and revoke course access.
             </p>
 
             <form onSubmit={handleProcessRefund} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
               <div>
-                <label style={{ display: "block", color: "#94a3b8", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.25rem" }}>
+                <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.25rem" }}>
                   Refund Reason / Notes
                 </label>
                 <input
@@ -190,7 +190,7 @@ export default function RefundsManagerClient({ initialTransactions }: RefundsMan
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
                   className="input-field"
-                  style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "0.625rem", color: "#fff" }}
+                  style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem", color: "var(--text-primary)" }}
                 />
               </div>
 
@@ -198,14 +198,14 @@ export default function RefundsManagerClient({ initialTransactions }: RefundsMan
                 <button
                   type="button"
                   onClick={() => setSelectedTx(null)}
-                  style={{ flex: 1, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#94a3b8", padding: "0.75rem", borderRadius: 8, cursor: "pointer" }}
+                  style={{ flex: 1, background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", color: "var(--text-secondary)", padding: "0.75rem", borderRadius: 8, cursor: "pointer" }}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={processing}
-                  style={{ flex: 2, background: "#ef4444", border: "none", color: "#fff", padding: "0.75rem", borderRadius: 8, fontWeight: 700, cursor: processing ? "not-allowed" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}
+                  style={{ flex: 2, background: "#ef4444", border: "none", color: "var(--text-primary)", padding: "0.75rem", borderRadius: 8, fontWeight: 700, cursor: processing ? "not-allowed" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}
                 >
                   {processing ? <Loader2 size={16} className="animate-spin" /> : "Confirm & Process Refund"}
                 </button>

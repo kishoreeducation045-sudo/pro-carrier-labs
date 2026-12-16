@@ -54,8 +54,8 @@ export default function Footer({ workshops: initialWorkshops }: FooterProps = {}
   return (
     <footer
       style={{
-        background: "#050c1a",
-        borderTop: "1px solid rgba(255,255,255,0.04)",
+        background: "var(--bg-footer)",
+        borderTop: "1px solid var(--border-subtle)",
         padding: "4rem 1.5rem 2rem",
       }}
     >
@@ -95,11 +95,11 @@ export default function Footer({ workshops: initialWorkshops }: FooterProps = {}
                   flexShrink: 0,
                 }}
               />
-              <span style={{ fontWeight: 800, fontSize: "1.125rem", color: "#f9fafb", letterSpacing: "-0.02em" }}>
-                Pro<span style={{ color: "#1e6fff" }}>Career</span>Labs
+              <span style={{ fontWeight: 800, fontSize: "1.125rem", color: "var(--text-primary)", letterSpacing: "-0.02em" }}>
+                Pro<span style={{ color: "var(--accent-blue)" }}>Career</span>Labs
               </span>
             </Link>
-            <p style={{ color: "#64748b", fontSize: "0.9rem", lineHeight: 1.7, marginBottom: "1.5rem", maxWidth: 280 }}>
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.9rem", lineHeight: 1.7, marginBottom: "1.5rem", maxWidth: 280 }}>
               AI-powered education platform helping Indian professionals earn more, grow faster, and build careers that matter.
             </p>
 
@@ -107,17 +107,17 @@ export default function Footer({ workshops: initialWorkshops }: FooterProps = {}
             <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem", marginBottom: "1.5rem" }}>
               <a
                 href="mailto:procareerlab@gmail.com"
-                style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#94a3b8", fontSize: "0.875rem", textDecoration: "none", transition: "color 0.2s" }}
-                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "#1e6fff")}
-                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "#94a3b8")}
+                style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--text-secondary)", fontSize: "0.875rem", textDecoration: "none", transition: "color 0.2s" }}
+                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--accent-blue)")}
+                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--text-secondary)")}
               >
-                <Mail size={14} color="#1e6fff" /> procareerlab@gmail.com
+                <Mail size={14} color="var(--accent-blue)" /> procareerlab@gmail.com
               </a>
               <Link
                 href="/contact"
-                style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#60a5fa", fontSize: "0.875rem", textDecoration: "none", fontWeight: 600, transition: "color 0.2s" }}
-                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "#93c5fd")}
-                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "#60a5fa")}
+                style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--accent-blue-text)", fontSize: "0.875rem", textDecoration: "none", fontWeight: 600, transition: "color 0.2s" }}
+                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--accent-blue)")}
+                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--accent-blue-text)")}
               >
                 💬 Open Support Form →
               </Link>
@@ -157,26 +157,26 @@ export default function Footer({ workshops: initialWorkshops }: FooterProps = {}
                   style={{
                     width: 36,
                     height: 36,
-                    background: "rgba(255,255,255,0.04)",
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    background: "var(--bg-surface)",
+                    border: "1px solid var(--border-subtle)",
                     borderRadius: 9,
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    color: "#64748b",
+                    color: "var(--text-secondary)",
                     textDecoration: "none",
                     cursor: "pointer",
                     transition: "all 0.2s",
                   }}
                   onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.borderColor = "rgba(30,111,255,0.4)";
-                    (e.currentTarget as HTMLElement).style.color = "#1e6fff";
-                    (e.currentTarget as HTMLElement).style.background = "rgba(30,111,255,0.1)";
+                    (e.currentTarget as HTMLElement).style.borderColor = "var(--accent-blue-border)";
+                    (e.currentTarget as HTMLElement).style.color = "var(--accent-blue)";
+                    (e.currentTarget as HTMLElement).style.background = "var(--accent-blue-soft)";
                   }}
                   onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.08)";
-                    (e.currentTarget as HTMLElement).style.color = "#64748b";
-                    (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.04)";
+                    (e.currentTarget as HTMLElement).style.borderColor = "var(--border-subtle)";
+                    (e.currentTarget as HTMLElement).style.color = "var(--text-secondary)";
+                    (e.currentTarget as HTMLElement).style.background = "var(--bg-surface)";
                   }}
                 >
                   {social.icon}
@@ -190,7 +190,7 @@ export default function Footer({ workshops: initialWorkshops }: FooterProps = {}
             <div key={title}>
               <h4
                 style={{
-                  color: "#f9fafb",
+                  color: "var(--text-primary)",
                   fontWeight: 700,
                   fontSize: "0.875rem",
                   marginBottom: "1rem",
@@ -205,13 +205,13 @@ export default function Footer({ workshops: initialWorkshops }: FooterProps = {}
                     key={item.label}
                     href={item.href}
                     style={{
-                      color: "#64748b",
+                      color: "var(--text-secondary)",
                       fontSize: "0.875rem",
                       textDecoration: "none",
                       transition: "color 0.2s",
                     }}
-                    onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "#94a3b8")}
-                    onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "#64748b")}
+                    onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "var(--text-primary)")}
+                    onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "var(--text-secondary)")}
                   >
                     {item.label}
                   </Link>
@@ -222,7 +222,7 @@ export default function Footer({ workshops: initialWorkshops }: FooterProps = {}
         </div>
 
         {/* Divider */}
-        <div style={{ height: 1, background: "rgba(255,255,255,0.04)", marginBottom: "1.5rem" }} />
+        <div style={{ height: 1, background: "var(--border-subtle)", marginBottom: "1.5rem" }} />
 
         {/* Bottom row */}
         <div
@@ -233,7 +233,7 @@ export default function Footer({ workshops: initialWorkshops }: FooterProps = {}
             textAlign: "center",
           }}
         >
-          <p style={{ color: "#475569", fontSize: "0.8125rem", margin: 0 }}>
+          <p style={{ color: "var(--text-muted)", fontSize: "0.8125rem", margin: 0 }}>
             © {year} ProCareerLabs. All rights reserved.
           </p>
         </div>

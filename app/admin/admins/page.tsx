@@ -20,22 +20,22 @@ export default async function AdminRolesPage() {
         <h1 style={{ fontSize: "2rem", fontWeight: 900, margin: "0 0 0.5rem", letterSpacing: "-0.02em" }}>
           Admin & Staff Role Management
         </h1>
-        <p style={{ color: "#94a3b8", fontSize: "0.95rem", margin: 0 }}>
+        <p style={{ color: "var(--text-secondary)", fontSize: "0.95rem", margin: 0 }}>
           Manage administrator permissions, view authorized staff members, and configure access policies.
         </p>
       </div>
 
       <div
         style={{
-          background: "rgba(17, 24, 39, 0.9)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          background: "var(--bg-surface)",
+          border: "1px solid var(--border-subtle)",
           borderRadius: 18,
           overflow: "hidden",
         }}
       >
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.875rem", textAlign: "left" }}>
           <thead>
-            <tr style={{ background: "rgba(255, 255, 255, 0.03)", borderBottom: "1px solid rgba(255, 255, 255, 0.06)", color: "#64748b" }}>
+            <tr style={{ background: "var(--bg-surface-subtle)", borderBottom: "1px solid var(--border-subtle)", color: "var(--text-muted)" }}>
               <th style={{ padding: "1rem 1.25rem" }}>Staff Member</th>
               <th style={{ padding: "1rem 1.25rem" }}>Email</th>
               <th style={{ padding: "1rem 1.25rem" }}>Role</th>
@@ -45,17 +45,17 @@ export default async function AdminRolesPage() {
           <tbody>
             {(!admins || admins.length === 0) ? (
               <tr>
-                <td colSpan={4} style={{ padding: "2.5rem", textAlign: "center", color: "#64748b" }}>
+                <td colSpan={4} style={{ padding: "2.5rem", textAlign: "center", color: "var(--text-muted)" }}>
                   No extra admin roles found in database. System defaults are active.
                 </td>
               </tr>
             ) : (
               admins.map((adm) => (
                 <tr key={adm.id} style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.04)" }}>
-                  <td style={{ padding: "1rem 1.25rem", fontWeight: 700, color: "#f9fafb" }}>
+                  <td style={{ padding: "1rem 1.25rem", fontWeight: 700, color: "var(--text-primary)" }}>
                     {adm.full_name || "Admin User"}
                   </td>
-                  <td style={{ padding: "1rem 1.25rem", color: "#94a3b8" }}>
+                  <td style={{ padding: "1rem 1.25rem", color: "var(--text-secondary)" }}>
                     {adm.email}
                   </td>
                   <td style={{ padding: "1rem 1.25rem" }}>

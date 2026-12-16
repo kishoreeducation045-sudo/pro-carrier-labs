@@ -33,9 +33,9 @@ export default function HowItWorks() {
           <span
             style={{
               display: "inline-block",
-              background: "rgba(245,166,35,0.1)",
-              border: "1px solid rgba(245,166,35,0.25)",
-              color: "#f5a623",
+              background: "var(--accent-gold-soft)",
+              border: "1px solid var(--accent-gold-border)",
+              color: "var(--accent-gold)",
               fontSize: "0.8125rem",
               fontWeight: 700,
               padding: "0.375rem 1rem",
@@ -51,7 +51,7 @@ export default function HowItWorks() {
             style={{
               fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)",
               fontWeight: 800,
-              color: "#f9fafb",
+              color: "var(--text-primary)",
               margin: "0",
               letterSpacing: "-0.02em",
             }}
@@ -87,24 +87,25 @@ export default function HowItWorks() {
             <div
               key={i}
               style={{
-                background: "rgba(17,24,39,0.8)",
-                border: "1px solid rgba(255,255,255,0.06)",
+                background: "var(--bg-surface)",
+                border: "1px solid var(--border-subtle)",
                 borderRadius: 20,
                 padding: "2.5rem 2rem",
                 textAlign: "center",
                 position: "relative",
                 zIndex: 1,
+                boxShadow: "var(--shadow-sm)",
                 transition: "all 0.2s",
               }}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = "rgba(30,111,255,0.3)";
+                (e.currentTarget as HTMLElement).style.borderColor = "var(--accent-blue-border)";
                 (e.currentTarget as HTMLElement).style.transform = "translateY(-4px)";
-                (e.currentTarget as HTMLElement).style.boxShadow = "0 16px 48px rgba(30,111,255,0.15)";
+                (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-md)";
               }}
               onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.06)";
+                (e.currentTarget as HTMLElement).style.borderColor = "var(--border-subtle)";
                 (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
-                (e.currentTarget as HTMLElement).style.boxShadow = "none";
+                (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-sm)";
               }}
             >
               {/* Step number */}
@@ -112,7 +113,7 @@ export default function HowItWorks() {
                 style={{
                   fontSize: "0.75rem",
                   fontWeight: 800,
-                  color: "#f5a623",
+                  color: "var(--accent-gold)",
                   letterSpacing: "0.1em",
                   marginBottom: "1rem",
                 }}
@@ -125,14 +126,14 @@ export default function HowItWorks() {
                 style={{
                   width: 64,
                   height: 64,
-                  background: "linear-gradient(135deg, rgba(30,111,255,0.15), rgba(245,166,35,0.1))",
-                  border: "1px solid rgba(30,111,255,0.2)",
+                  background: "var(--accent-blue-soft)",
+                  border: "1px solid var(--accent-blue-border)",
                   borderRadius: 16,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   margin: "0 auto 1.5rem",
-                  color: "#1e6fff",
+                  color: "var(--accent-blue)",
                 }}
               >
                 {step.icon}
@@ -142,7 +143,7 @@ export default function HowItWorks() {
                 style={{
                   fontSize: "1.125rem",
                   fontWeight: 700,
-                  color: "#f9fafb",
+                  color: "var(--text-primary)",
                   margin: "0 0 0.75rem",
                 }}
               >

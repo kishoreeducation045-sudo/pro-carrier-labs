@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { isAdminEmail } from "@/lib/utils";
 import MarqueeTicker from "./MarqueeTicker";
+import ThemeToggle from "../ThemeToggle";
 
 interface NavbarProps {
   tickerItems?: string[];
@@ -100,14 +101,12 @@ export default function Navbar({ tickerItems }: NavbarProps = {}) {
       {/* 2. Navigation Bar right below ticker */}
       <nav
         style={{
-          transition: "background 0.3s ease, border-color 0.3s ease",
-          background: isScrolled
-            ? "rgba(10, 15, 30, 0.95)"
-            : "rgba(10, 15, 30, 0.8)",
-          backdropFilter: "blur(16px)",
-          borderBottom: isScrolled
-            ? "1px solid rgba(255,255,255,0.08)"
-            : "1px solid rgba(255,255,255,0.03)",
+          transition: "background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease",
+          background: isScrolled ? "var(--bg-nav-scrolled)" : "var(--bg-nav)",
+          backdropFilter: "blur(14px)",
+          WebkitBackdropFilter: "blur(14px)",
+          borderBottom: "1px solid var(--border-subtle)",
+          boxShadow: isScrolled ? "var(--shadow-nav)" : "none",
         }}
       >
         <div
@@ -151,12 +150,12 @@ export default function Navbar({ tickerItems }: NavbarProps = {}) {
               style={{
                 fontWeight: 800,
                 fontSize: "1.0625rem",
-                color: "#f9fafb",
+                color: "var(--text-primary)",
                 letterSpacing: "-0.02em",
                 whiteSpace: "nowrap",
               }}
             >
-              Pro<span style={{ color: "#1e6fff" }}>Career</span>Labs
+              Pro<span style={{ color: "var(--accent-blue)" }}>Career</span>Labs
             </span>
           </Link>
 
@@ -174,17 +173,17 @@ export default function Navbar({ tickerItems }: NavbarProps = {}) {
                 key={link.label}
                 href={link.href}
                 style={{
-                  color: "#94a3b8",
+                  color: "var(--text-secondary)",
                   textDecoration: "none",
                   fontWeight: 500,
                   fontSize: "0.9375rem",
                   transition: "color 0.2s",
                 }}
                 onMouseEnter={(e) =>
-                  ((e.target as HTMLElement).style.color = "#f9fafb")
+                  ((e.target as HTMLElement).style.color = "var(--text-primary)")
                 }
                 onMouseLeave={(e) =>
-                  ((e.target as HTMLElement).style.color = "#94a3b8")
+                  ((e.target as HTMLElement).style.color = "var(--text-secondary)")
                 }
               >
                 {link.label}
@@ -193,15 +192,16 @@ export default function Navbar({ tickerItems }: NavbarProps = {}) {
           </div>
 
           {/* Right Action Area */}
-          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.55rem" }}>
+            <ThemeToggle compact />
             {user ? (
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                 {isAdmin ? (
                   <Link
                     href="/admin"
                     style={{
-                      background: "linear-gradient(135deg, #1e6fff, #f5a623)",
-                      color: "#fff",
+                      background: "var(--accent-gold-bg)",
+                      color: "#0f172a",
                       fontWeight: 700,
                       fontSize: "0.8125rem",
                       padding: "0.45rem 1rem",
@@ -217,7 +217,7 @@ export default function Navbar({ tickerItems }: NavbarProps = {}) {
                   <Link
                     href="/workshops"
                     style={{
-                      background: "#1e6fff",
+                      background: "var(--accent-blue)",
                       color: "#fff",
                       fontWeight: 700,
                       fontSize: "0.8125rem",
@@ -235,9 +235,9 @@ export default function Navbar({ tickerItems }: NavbarProps = {}) {
                   type="button"
                   onClick={handleSignOut}
                   style={{
-                    background: "rgba(255,255,255,0.06)",
-                    border: "1px solid rgba(255,255,255,0.12)",
-                    color: "#94a3b8",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
+                    color: "var(--text-secondary)",
                     fontSize: "0.75rem",
                     fontWeight: 600,
                     padding: "0.45rem 0.75rem",
@@ -255,9 +255,9 @@ export default function Navbar({ tickerItems }: NavbarProps = {}) {
                 <Link
                   href="/login?next=/"
                   style={{
-                    background: "rgba(255,255,255,0.06)",
-                    border: "1px solid rgba(255,255,255,0.15)",
-                    color: "#f9fafb",
+                    background: "var(--bg-surface)",
+                    border: "1px solid var(--border-default)",
+                    color: "var(--text-primary)",
                     fontWeight: 600,
                     fontSize: "0.8125rem",
                     padding: "0.45rem 0.875rem",
@@ -274,7 +274,7 @@ export default function Navbar({ tickerItems }: NavbarProps = {}) {
                   href="/workshops"
                   className="navbar-enroll-btn"
                   style={{
-                    background: "#1e6fff",
+                    background: "var(--accent-blue)",
                     color: "#fff",
                     fontWeight: 700,
                     fontSize: "0.8125rem",
@@ -282,7 +282,7 @@ export default function Navbar({ tickerItems }: NavbarProps = {}) {
                     borderRadius: 9999,
                     textDecoration: "none",
                     whiteSpace: "nowrap",
-                    boxShadow: "0 0 16px rgba(30,111,255,0.3)",
+                    boxShadow: "var(--shadow-sm)",
                     transition: "all 0.2s",
                   }}
                 >
@@ -296,9 +296,9 @@ export default function Navbar({ tickerItems }: NavbarProps = {}) {
               type="button"
               onClick={() => setIsMobileOpen(!isMobileOpen)}
               style={{
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.1)",
-                color: "#f9fafb",
+                background: "var(--bg-surface-muted)",
+                border: "1px solid var(--border-default)",
+                color: "var(--text-primary)",
                 cursor: "pointer",
                 padding: "0.45rem",
                 borderRadius: 8,
@@ -318,14 +318,13 @@ export default function Navbar({ tickerItems }: NavbarProps = {}) {
         {isMobileOpen && (
           <div
             style={{
-              background: "rgba(13, 21, 38, 0.98)",
-              backdropFilter: "blur(20px)",
-              borderTop: "1px solid rgba(255,255,255,0.08)",
+              background: "var(--bg-surface)",
+              borderTop: "1px solid var(--border-subtle)",
               padding: "1.25rem 1.5rem",
               display: "flex",
               flexDirection: "column",
               gap: "0.875rem",
-              boxShadow: "0 20px 40px rgba(0,0,0,0.6)",
+              boxShadow: "var(--shadow-lg)",
               maxHeight: "calc(100vh - 120px)",
               overflowY: "auto",
             }}
@@ -335,12 +334,12 @@ export default function Navbar({ tickerItems }: NavbarProps = {}) {
                 key={link.label}
                 href={link.href}
                 style={{
-                  color: "#e2e8f0",
+                  color: "var(--text-primary)",
                   textDecoration: "none",
                   fontWeight: 600,
                   fontSize: "1rem",
                   padding: "0.5rem 0",
-                  borderBottom: "1px solid rgba(255,255,255,0.05)",
+                  borderBottom: "1px solid var(--border-subtle)",
                 }}
                 onClick={() => setIsMobileOpen(false)}
               >
@@ -355,8 +354,8 @@ export default function Navbar({ tickerItems }: NavbarProps = {}) {
                     <Link
                       href="/admin"
                       style={{
-                        background: "linear-gradient(135deg, #1e6fff, #f5a623)",
-                        color: "#fff",
+                        background: "var(--accent-gold-bg)",
+                        color: "#0f172a",
                         fontWeight: 700,
                         textAlign: "center",
                         padding: "0.75rem",
@@ -376,9 +375,9 @@ export default function Navbar({ tickerItems }: NavbarProps = {}) {
                       handleSignOut();
                     }}
                     style={{
-                      background: "rgba(255,255,255,0.06)",
-                      border: "1px solid rgba(255,255,255,0.12)",
-                      color: "#94a3b8",
+                      background: "var(--bg-surface-muted)",
+                      border: "1px solid var(--border-default)",
+                      color: "var(--text-secondary)",
                       fontWeight: 600,
                       padding: "0.65rem",
                       borderRadius: 12,
@@ -393,9 +392,9 @@ export default function Navbar({ tickerItems }: NavbarProps = {}) {
                 <Link
                   href="/login?next=/"
                   style={{
-                    background: "rgba(255,255,255,0.08)",
-                    border: "1px solid rgba(255,255,255,0.15)",
-                    color: "#f9fafb",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
+                    color: "var(--text-primary)",
                     fontWeight: 600,
                     textAlign: "center",
                     padding: "0.75rem",
@@ -412,7 +411,7 @@ export default function Navbar({ tickerItems }: NavbarProps = {}) {
               <Link
                 href="/workshops"
                 style={{
-                  background: "#1e6fff",
+                  background: "var(--accent-blue)",
                   color: "#fff",
                   fontWeight: 700,
                   textAlign: "center",
@@ -420,7 +419,7 @@ export default function Navbar({ tickerItems }: NavbarProps = {}) {
                   borderRadius: 12,
                   textDecoration: "none",
                   fontSize: "0.9375rem",
-                  boxShadow: "0 4px 14px rgba(30,111,255,0.35)",
+                  boxShadow: "var(--shadow-sm)",
                 }}
                 onClick={() => setIsMobileOpen(false)}
               >

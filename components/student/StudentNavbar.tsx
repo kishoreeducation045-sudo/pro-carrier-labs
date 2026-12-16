@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Zap, BookOpen, LayoutDashboard, Award, LogOut, ShieldCheck, User } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import ThemeToggle from "../ThemeToggle";
 
 interface StudentNavbarProps {
   studentName?: string;
@@ -45,9 +46,10 @@ export default function StudentNavbar({
         position: "sticky",
         top: 0,
         zIndex: 50,
-        background: "rgba(10, 15, 30, 0.92)",
+        background: "var(--bg-nav-scrolled)",
         backdropFilter: "blur(12px)",
-        borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
+        WebkitBackdropFilter: "blur(12px)",
+        borderBottom: "1px solid var(--border-subtle)",
         padding: "0.75rem 1.5rem",
       }}
     >
@@ -72,21 +74,15 @@ export default function StudentNavbar({
               textDecoration: "none",
             }}
           >
-            <div
-              style={{
-                width: 34,
-                height: 34,
-                background: "linear-gradient(135deg, #1e6fff, #f5a623)",
-                borderRadius: 8,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <Zap size={18} color="#fff" fill="#fff" />
-            </div>
-            <span style={{ fontWeight: 800, fontSize: "1.125rem", color: "#f9fafb", letterSpacing: "-0.02em" }}>
-              Pro<span style={{ color: "#1e6fff" }}>Career</span>Labs
+            <img
+              src="/logo.jpeg"
+              alt="ProCareerLabs Logo"
+              width={34}
+              height={34}
+              style={{ width: 34, height: 34, borderRadius: 8, objectFit: "contain" }}
+            />
+            <span style={{ fontWeight: 800, fontSize: "1.125rem", color: "var(--text-primary)", letterSpacing: "-0.02em" }}>
+              Pro<span style={{ color: "var(--accent-blue)" }}>Career</span>Labs
             </span>
           </Link>
 
@@ -107,9 +103,9 @@ export default function StudentNavbar({
                     fontSize: "0.875rem",
                     fontWeight: 600,
                     textDecoration: "none",
-                    color: active ? "#f9fafb" : "#94a3b8",
-                    background: active ? "rgba(30, 111, 255, 0.15)" : "transparent",
-                    border: active ? "1px solid rgba(30, 111, 255, 0.3)" : "1px solid transparent",
+                    color: active ? "var(--accent-blue-text)" : "var(--text-secondary)",
+                    background: active ? "var(--accent-blue-soft)" : "transparent",
+                    border: active ? "1px solid var(--accent-blue-border)" : "1px solid transparent",
                     transition: "all 0.2s",
                   }}
                 >
@@ -122,7 +118,8 @@ export default function StudentNavbar({
         </div>
 
         {/* User Badge & Actions */}
-        <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+          <ThemeToggle compact />
           {isAdmin && (
             <Link
               href="/admin"
@@ -130,9 +127,9 @@ export default function StudentNavbar({
                 display: "flex",
                 alignItems: "center",
                 gap: "0.375rem",
-                background: "rgba(245, 166, 35, 0.15)",
-                border: "1px solid rgba(245, 166, 35, 0.4)",
-                color: "#f5a623",
+                background: "var(--accent-gold-soft)",
+                border: "1px solid var(--accent-gold-border)",
+                color: "var(--accent-gold)",
                 fontSize: "0.8125rem",
                 fontWeight: 700,
                 padding: "0.375rem 0.75rem",
@@ -150,8 +147,8 @@ export default function StudentNavbar({
               display: "flex",
               alignItems: "center",
               gap: "0.625rem",
-              background: "rgba(255, 255, 255, 0.04)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              background: "var(--bg-surface-muted)",
+              border: "1px solid var(--border-subtle)",
               padding: "0.375rem 0.75rem",
               borderRadius: 10,
             }}
@@ -161,11 +158,11 @@ export default function StudentNavbar({
                 width: 28,
                 height: 28,
                 borderRadius: "50%",
-                background: "linear-gradient(135deg, #1e6fff, #0a0f1e)",
+                background: "var(--accent-blue)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                color: "#f9fafb",
+                color: "#ffffff",
                 fontSize: "0.8125rem",
                 fontWeight: 700,
               }}
@@ -173,10 +170,10 @@ export default function StudentNavbar({
               {studentName ? studentName.charAt(0).toUpperCase() : <User size={14} />}
             </div>
             <div style={{ lineHeight: 1.2 }}>
-              <div style={{ fontSize: "0.8125rem", fontWeight: 700, color: "#f9fafb" }}>
+              <div style={{ fontSize: "0.8125rem", fontWeight: 700, color: "var(--text-primary)" }}>
                 {studentName}
               </div>
-              <div style={{ fontSize: "0.6875rem", color: "#f5a623", fontFamily: "monospace" }}>
+              <div style={{ fontSize: "0.6875rem", color: "var(--accent-gold)", fontFamily: "monospace" }}>
                 {studentId}
               </div>
             </div>
@@ -187,10 +184,10 @@ export default function StudentNavbar({
             title="Sign out"
             style={{
               background: "none",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              border: "1px solid var(--border-subtle)",
               borderRadius: 8,
               padding: "0.45rem",
-              color: "#94a3b8",
+              color: "var(--text-secondary)",
               cursor: "pointer",
               display: "flex",
               alignItems: "center",

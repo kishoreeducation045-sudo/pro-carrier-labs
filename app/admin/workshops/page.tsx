@@ -21,7 +21,7 @@ export default async function AdminWorkshopsPage() {
         <h1 style={{ fontSize: "2rem", fontWeight: 900, margin: "0 0 0.5rem", letterSpacing: "-0.02em" }}>
           Workshop Management
         </h1>
-        <p style={{ color: "#94a3b8", fontSize: "0.95rem", margin: 0 }}>
+        <p style={{ color: "var(--text-secondary)", fontSize: "0.95rem", margin: 0 }}>
           Create, edit, and publish live interactive workshops. Manage workshop duration, pricing, curriculum, and public visibility.
         </p>
       </div>

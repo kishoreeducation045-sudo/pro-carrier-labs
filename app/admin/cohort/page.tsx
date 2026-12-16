@@ -65,7 +65,7 @@ export default async function AdminCohortPage() {
         <h1 style={{ fontSize: "2rem", fontWeight: 900, margin: "0 0 0.5rem", letterSpacing: "-0.02em" }}>
           Homepage & Workshop Controller
         </h1>
-        <p style={{ color: "#94a3b8", fontSize: "0.95rem", margin: 0 }}>
+        <p style={{ color: "var(--text-secondary)", fontSize: "0.95rem", margin: 0 }}>
           Manage hero copy, hero image, stats counters, live workshop schedule, pricing and seat availability — every change instantly updates the public homepage.
         </p>
       </div>

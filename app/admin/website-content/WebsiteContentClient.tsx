@@ -438,15 +438,15 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
               CMS Controls
             </span>
           </div>
-          <h1 style={{ fontSize: "1.875rem", fontWeight: 800, color: "#f9fafb", margin: "0 0 0.5rem" }}>
+          <h1 style={{ fontSize: "1.875rem", fontWeight: 800, color: "var(--text-primary)", margin: "0 0 0.5rem" }}>
             Changes in Website
           </h1>
-          <p style={{ color: "#94a3b8", fontSize: "0.9375rem", margin: 0, maxWidth: 680 }}>
+          <p style={{ color: "var(--text-secondary)", fontSize: "0.9375rem", margin: 0, maxWidth: 680 }}>
             Manage and edit the live marketing content for{" "}
-            <strong style={{ color: "#f9fafb" }}>&quot;Does This Sound Like You?&quot;</strong>,{" "}
-            <strong style={{ color: "#f9fafb" }}>&quot;Free Bonuses&quot;</strong>,{" "}
-            <strong style={{ color: "#f9fafb" }}>&quot;Your Instructor&quot;</strong>, and{" "}
-            <strong style={{ color: "#f9fafb" }}>&quot;FAQ&quot;</strong> sections.
+            <strong style={{ color: "var(--text-primary)" }}>&quot;Does This Sound Like You?&quot;</strong>,{" "}
+            <strong style={{ color: "var(--text-primary)" }}>&quot;Free Bonuses&quot;</strong>,{" "}
+            <strong style={{ color: "var(--text-primary)" }}>&quot;Your Instructor&quot;</strong>, and{" "}
+            <strong style={{ color: "var(--text-primary)" }}>&quot;FAQ&quot;</strong> sections.
           </p>
         </div>
 
@@ -483,7 +483,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
               gap: "0.5rem",
               background: "#1e6fff",
               border: "1px solid #1e6fff",
-              color: "#fff",
+              color: "#ffffff",
               fontWeight: 700,
               fontSize: "0.875rem",
               padding: "0.625rem 1.375rem",
@@ -548,10 +548,10 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
         style={{
           display: "flex",
           gap: "0.625rem",
-          background: "rgba(17, 24, 39, 0.6)",
+          background: "var(--bg-surface)",
           padding: "0.375rem",
           borderRadius: 14,
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          border: "1px solid var(--border-subtle)",
           marginBottom: "2rem",
           flexWrap: "wrap",
         }}
@@ -569,19 +569,19 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
             borderRadius: 10,
             border: activeTab === "pain_points" ? "1px solid rgba(30,111,255,0.4)" : "1px solid transparent",
             background: activeTab === "pain_points" ? "rgba(30,111,255,0.18)" : "transparent",
-            color: activeTab === "pain_points" ? "#60a5fa" : "#94a3b8",
+            color: activeTab === "pain_points" ? "#60a5fa" : "var(--text-secondary)",
             fontWeight: activeTab === "pain_points" ? 700 : 500,
             fontSize: "0.875rem",
             cursor: "pointer",
             transition: "all 0.15s ease",
           }}
         >
-          <HelpCircle size={17} color={activeTab === "pain_points" ? "#60a5fa" : "#94a3b8"} />
+          <HelpCircle size={17} color={activeTab === "pain_points" ? "#60a5fa" : "var(--text-secondary)"} />
           <span>Does This Sound Like You?</span>
           <span
             style={{
               background: activeTab === "pain_points" ? "#1e6fff" : "rgba(255,255,255,0.1)",
-              color: "#fff",
+              color: "#ffffff",
               padding: "0.15rem 0.5rem",
               borderRadius: 9999,
               fontSize: "0.75rem",
@@ -605,14 +605,14 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
             borderRadius: 10,
             border: activeTab === "bonuses" ? "1px solid rgba(245,166,35,0.4)" : "1px solid transparent",
             background: activeTab === "bonuses" ? "rgba(245,166,35,0.14)" : "transparent",
-            color: activeTab === "bonuses" ? "#f5a623" : "#94a3b8",
+            color: activeTab === "bonuses" ? "#f5a623" : "var(--text-secondary)",
             fontWeight: activeTab === "bonuses" ? 700 : 500,
             fontSize: "0.875rem",
             cursor: "pointer",
             transition: "all 0.15s ease",
           }}
         >
-          <Gift size={17} color={activeTab === "bonuses" ? "#f5a623" : "#94a3b8"} />
+          <Gift size={17} color={activeTab === "bonuses" ? "#f5a623" : "var(--text-secondary)"} />
           <span>Free Bonuses</span>
           <span
             style={{
@@ -641,14 +641,14 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
             borderRadius: 10,
             border: activeTab === "instructor" ? "1px solid rgba(245,166,35,0.4)" : "1px solid transparent",
             background: activeTab === "instructor" ? "rgba(245,166,35,0.16)" : "transparent",
-            color: activeTab === "instructor" ? "#f5a623" : "#94a3b8",
+            color: activeTab === "instructor" ? "#f5a623" : "var(--text-secondary)",
             fontWeight: activeTab === "instructor" ? 700 : 500,
             fontSize: "0.875rem",
             cursor: "pointer",
             transition: "all 0.15s ease",
           }}
         >
-          <UserCheck size={17} color={activeTab === "instructor" ? "#f5a623" : "#94a3b8"} />
+          <UserCheck size={17} color={activeTab === "instructor" ? "#f5a623" : "var(--text-secondary)"} />
           <span>Your Instructor</span>
         </button>
 
@@ -665,19 +665,19 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
             borderRadius: 10,
             border: activeTab === "faq" ? "1px solid rgba(16,185,129,0.4)" : "1px solid transparent",
             background: activeTab === "faq" ? "rgba(16,185,129,0.16)" : "transparent",
-            color: activeTab === "faq" ? "#10b981" : "#94a3b8",
+            color: activeTab === "faq" ? "#10b981" : "var(--text-secondary)",
             fontWeight: activeTab === "faq" ? 700 : 500,
             fontSize: "0.875rem",
             cursor: "pointer",
             transition: "all 0.15s ease",
           }}
         >
-          <MessageSquare size={17} color={activeTab === "faq" ? "#10b981" : "#94a3b8"} />
+          <MessageSquare size={17} color={activeTab === "faq" ? "#10b981" : "var(--text-secondary)"} />
           <span>FAQ</span>
           <span
             style={{
               background: activeTab === "faq" ? "#10b981" : "rgba(255,255,255,0.1)",
-              color: activeTab === "faq" ? "#0a0f1e" : "#fff",
+              color: activeTab === "faq" ? "var(--bg-page)" : "#fff",
               padding: "0.15rem 0.5rem",
               borderRadius: 9999,
               fontSize: "0.75rem",
@@ -701,14 +701,14 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
             borderRadius: 10,
             border: activeTab === "site_settings" ? "1px solid rgba(59,130,246,0.4)" : "1px solid transparent",
             background: activeTab === "site_settings" ? "rgba(59,130,246,0.18)" : "transparent",
-            color: activeTab === "site_settings" ? "#60a5fa" : "#94a3b8",
+            color: activeTab === "site_settings" ? "#60a5fa" : "var(--text-secondary)",
             fontWeight: activeTab === "site_settings" ? 700 : 500,
             fontSize: "0.875rem",
             cursor: "pointer",
             transition: "all 0.15s ease",
           }}
         >
-          <Sliders size={17} color={activeTab === "site_settings" ? "#60a5fa" : "#94a3b8"} />
+          <Sliders size={17} color={activeTab === "site_settings" ? "#60a5fa" : "var(--text-secondary)"} />
           <span>Site & Ticker Settings</span>
         </button>
       </div>
@@ -721,18 +721,18 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
           {/* Header Controls */}
           <div
             style={{
-              background: "rgba(17, 24, 39, 0.85)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-subtle)",
               borderRadius: 20,
               padding: "1.75rem",
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.25rem" }}>
               <div>
-                <h2 style={{ fontSize: "1.125rem", fontWeight: 800, color: "#f9fafb", margin: "0 0 0.25rem" }}>
+                <h2 style={{ fontSize: "1.125rem", fontWeight: 800, color: "var(--text-primary)", margin: "0 0 0.25rem" }}>
                   Section Header Settings
                 </h2>
-                <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: 0 }}>
+                <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: 0 }}>
                   Controls the badge pill, main title, and subtitle text of the section.
                 </p>
               </div>
@@ -744,8 +744,8 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                   alignItems: "center",
                   gap: "0.375rem",
                   background: "transparent",
-                  border: "1px solid rgba(255,255,255,0.1)",
-                  color: "#94a3b8",
+                  border: "1px solid var(--border-default)",
+                  color: "var(--text-secondary)",
                   fontSize: "0.8125rem",
                   padding: "0.4rem 0.75rem",
                   borderRadius: 8,
@@ -758,7 +758,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
 
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.25rem", marginBottom: "1.25rem" }}>
               <div>
-                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "#cbd5e1", marginBottom: "0.5rem" }}>
+                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "0.5rem" }}>
                   Badge Tag Text
                 </label>
                 <input
@@ -768,18 +768,18 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                   placeholder="Does This Sound Like You?"
                   style={{
                     width: "100%",
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid rgba(255,255,255,0.12)",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
                     borderRadius: 10,
                     padding: "0.75rem 1rem",
-                    color: "#fff",
+                    color: "var(--text-primary)",
                     fontSize: "0.9375rem",
                   }}
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "#cbd5e1", marginBottom: "0.5rem" }}>
+                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "0.5rem" }}>
                   Main Section Title
                 </label>
                 <input
@@ -789,11 +789,11 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                   placeholder="Click everything that applies to you"
                   style={{
                     width: "100%",
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid rgba(255,255,255,0.12)",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
                     borderRadius: 10,
                     padding: "0.75rem 1rem",
-                    color: "#fff",
+                    color: "var(--text-primary)",
                     fontSize: "0.9375rem",
                   }}
                 />
@@ -801,7 +801,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
             </div>
 
             <div>
-              <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "#cbd5e1", marginBottom: "0.5rem" }}>
+              <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "0.5rem" }}>
                 Subtitle / Instructions
               </label>
               <input
@@ -811,11 +811,11 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                 placeholder="Tap the cards below to see how many you relate to."
                 style={{
                   width: "100%",
-                  background: "rgba(255,255,255,0.05)",
-                  border: "1px solid rgba(255,255,255,0.12)",
+                  background: "var(--bg-surface-muted)",
+                  border: "1px solid var(--border-default)",
                   borderRadius: 10,
                   padding: "0.75rem 1rem",
-                  color: "#fff",
+                  color: "var(--text-primary)",
                   fontSize: "0.9375rem",
                 }}
               />
@@ -825,16 +825,16 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
           {/* Add New Statement */}
           <div
             style={{
-              background: "rgba(17, 24, 39, 0.85)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-subtle)",
               borderRadius: 20,
               padding: "1.75rem",
             }}
           >
-            <h2 style={{ fontSize: "1.125rem", fontWeight: 800, color: "#f9fafb", margin: "0 0 0.25rem" }}>
+            <h2 style={{ fontSize: "1.125rem", fontWeight: 800, color: "var(--text-primary)", margin: "0 0 0.25rem" }}>
               Add a New Pain Point Statement
             </h2>
-            <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: "0 0 1rem" }}>
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: "0 0 1rem" }}>
               Add relatable struggles that target your audience (e.g., &quot;I spend hours on tasks AI could do in minutes&quot;).
             </p>
 
@@ -846,11 +846,11 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                 placeholder="Type a new statement here..."
                 style={{
                   flex: 1,
-                  background: "rgba(255,255,255,0.05)",
-                  border: "1px solid rgba(255,255,255,0.12)",
+                  background: "var(--bg-surface-muted)",
+                  border: "1px solid var(--border-default)",
                   borderRadius: 10,
                   padding: "0.75rem 1rem",
-                  color: "#fff",
+                  color: "var(--text-primary)",
                   fontSize: "0.9375rem",
                 }}
               />
@@ -863,7 +863,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                   gap: "0.5rem",
                   background: newPainItem.trim() ? "#1e6fff" : "rgba(255,255,255,0.1)",
                   border: "none",
-                  color: newPainItem.trim() ? "#fff" : "#94a3b8",
+                  color: newPainItem.trim() ? "#fff" : "var(--text-secondary)",
                   fontWeight: 600,
                   fontSize: "0.875rem",
                   padding: "0 1.25rem",
@@ -880,18 +880,18 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
           {/* Existing Pain Points List */}
           <div
             style={{
-              background: "rgba(17, 24, 39, 0.85)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-subtle)",
               borderRadius: 20,
               padding: "1.75rem",
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.25rem" }}>
               <div>
-                <h2 style={{ fontSize: "1.125rem", fontWeight: 800, color: "#f9fafb", margin: "0 0 0.25rem" }}>
+                <h2 style={{ fontSize: "1.125rem", fontWeight: 800, color: "var(--text-primary)", margin: "0 0 0.25rem" }}>
                   Current Pain Points ({painItems.length})
                 </h2>
-                <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: 0 }}>
+                <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: 0 }}>
                   Reorder, edit inline, or remove statements.
                 </p>
               </div>
@@ -902,7 +902,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                 style={{
                   textAlign: "center",
                   padding: "3rem 1rem",
-                  color: "#94a3b8",
+                  color: "var(--text-secondary)",
                   background: "rgba(255,255,255,0.02)",
                   borderRadius: 14,
                   border: "1px dashed rgba(255,255,255,0.1)",
@@ -921,8 +921,8 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                         display: "flex",
                         alignItems: "center",
                         gap: "0.875rem",
-                        background: "rgba(255,255,255,0.03)",
-                        border: "1px solid rgba(255,255,255,0.06)",
+                        background: "var(--bg-surface-subtle)",
+                        border: "1px solid var(--border-subtle)",
                         borderRadius: 12,
                         padding: "0.75rem 1rem",
                         transition: "all 0.15s ease",
@@ -964,7 +964,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                               border: "1px solid #1e6fff",
                               borderRadius: 8,
                               padding: "0.5rem 0.75rem",
-                              color: "#fff",
+                              color: "#ffffff",
                               fontSize: "0.9375rem",
                             }}
                           />
@@ -974,7 +974,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                             style={{
                               background: "#10b981",
                               border: "none",
-                              color: "#fff",
+                              color: "#ffffff",
                               borderRadius: 8,
                               padding: "0 0.625rem",
                               cursor: "pointer",
@@ -989,7 +989,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                             style={{
                               background: "rgba(255,255,255,0.1)",
                               border: "none",
-                              color: "#cbd5e1",
+                              color: "var(--text-secondary)",
                               borderRadius: 8,
                               padding: "0 0.625rem",
                               cursor: "pointer",
@@ -1013,9 +1013,9 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                             onClick={() => handleMovePain(index, "up")}
                             disabled={index === 0}
                             style={{
-                              background: "rgba(255,255,255,0.05)",
-                              border: "1px solid rgba(255,255,255,0.08)",
-                              color: index === 0 ? "#475569" : "#cbd5e1",
+                              background: "var(--bg-surface-muted)",
+                              border: "1px solid var(--border-subtle)",
+                              color: index === 0 ? "#475569" : "var(--text-secondary)",
                               borderRadius: 6,
                               padding: "0.375rem",
                               cursor: index === 0 ? "not-allowed" : "pointer",
@@ -1029,9 +1029,9 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                             onClick={() => handleMovePain(index, "down")}
                             disabled={index === painItems.length - 1}
                             style={{
-                              background: "rgba(255,255,255,0.05)",
-                              border: "1px solid rgba(255,255,255,0.08)",
-                              color: index === painItems.length - 1 ? "#475569" : "#cbd5e1",
+                              background: "var(--bg-surface-muted)",
+                              border: "1px solid var(--border-subtle)",
+                              color: index === painItems.length - 1 ? "#475569" : "var(--text-secondary)",
                               borderRadius: 6,
                               padding: "0.375rem",
                               cursor: index === painItems.length - 1 ? "not-allowed" : "pointer",
@@ -1044,8 +1044,8 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                             type="button"
                             onClick={() => handleStartEditPain(index)}
                             style={{
-                              background: "rgba(255,255,255,0.05)",
-                              border: "1px solid rgba(255,255,255,0.08)",
+                              background: "var(--bg-surface-muted)",
+                              border: "1px solid var(--border-subtle)",
                               color: "#60a5fa",
                               borderRadius: 6,
                               padding: "0.375rem",
@@ -1089,18 +1089,18 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
           {/* Header Controls */}
           <div
             style={{
-              background: "rgba(17, 24, 39, 0.85)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-subtle)",
               borderRadius: 20,
               padding: "1.75rem",
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.25rem" }}>
               <div>
-                <h2 style={{ fontSize: "1.125rem", fontWeight: 800, color: "#f9fafb", margin: "0 0 0.25rem" }}>
+                <h2 style={{ fontSize: "1.125rem", fontWeight: 800, color: "var(--text-primary)", margin: "0 0 0.25rem" }}>
                   Bonus Section Header Settings
                 </h2>
-                <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: 0 }}>
+                <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: 0 }}>
                   Customize the badge, headline, and subtitle for the Free Bonuses section.
                 </p>
               </div>
@@ -1133,8 +1133,8 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                     alignItems: "center",
                     gap: "0.375rem",
                     background: "transparent",
-                    border: "1px solid rgba(255,255,255,0.1)",
-                    color: "#94a3b8",
+                    border: "1px solid var(--border-default)",
+                    color: "var(--text-secondary)",
                     fontSize: "0.8125rem",
                     padding: "0.4rem 0.75rem",
                     borderRadius: 8,
@@ -1148,7 +1148,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
 
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.25rem", marginBottom: "1.25rem" }}>
               <div>
-                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "#cbd5e1", marginBottom: "0.5rem" }}>
+                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "0.5rem" }}>
                   Badge Tag Text
                 </label>
                 <input
@@ -1158,18 +1158,18 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                   placeholder="Free Bonuses"
                   style={{
                     width: "100%",
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid rgba(255,255,255,0.12)",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
                     borderRadius: 10,
                     padding: "0.75rem 1rem",
-                    color: "#fff",
+                    color: "var(--text-primary)",
                     fontSize: "0.9375rem",
                   }}
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "#cbd5e1", marginBottom: "0.5rem" }}>
+                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "0.5rem" }}>
                   Main Section Title
                 </label>
                 <input
@@ -1179,11 +1179,11 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                   placeholder="Unlock 5 Free Bonuses Worth ₹23,500+"
                   style={{
                     width: "100%",
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid rgba(255,255,255,0.12)",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
                     borderRadius: 10,
                     padding: "0.75rem 1rem",
-                    color: "#fff",
+                    color: "var(--text-primary)",
                     fontSize: "0.9375rem",
                   }}
                 />
@@ -1191,7 +1191,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
             </div>
 
             <div>
-              <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "#cbd5e1", marginBottom: "0.5rem" }}>
+              <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "0.5rem" }}>
                 Subtitle Text
               </label>
               <input
@@ -1201,11 +1201,11 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                 placeholder="Reserve your seat and these are yours — instantly."
                 style={{
                   width: "100%",
-                  background: "rgba(255,255,255,0.05)",
-                  border: "1px solid rgba(255,255,255,0.12)",
+                  background: "var(--bg-surface-muted)",
+                  border: "1px solid var(--border-default)",
                   borderRadius: 10,
                   padding: "0.75rem 1rem",
-                  color: "#fff",
+                  color: "var(--text-primary)",
                   fontSize: "0.9375rem",
                 }}
               />
@@ -1226,13 +1226,13 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
             }}
           >
             <div>
-              <p style={{ color: "#94a3b8", fontSize: "0.8125rem", margin: "0 0 0.25rem" }}>Total Bonuses</p>
-              <h3 style={{ color: "#f9fafb", fontSize: "1.5rem", fontWeight: 800, margin: 0 }}>
+              <p style={{ color: "var(--text-secondary)", fontSize: "0.8125rem", margin: "0 0 0.25rem" }}>Total Bonuses</p>
+              <h3 style={{ color: "var(--text-primary)", fontSize: "1.5rem", fontWeight: 800, margin: 0 }}>
                 {bonusItems.length} Items Included
               </h3>
             </div>
             <div>
-              <p style={{ color: "#94a3b8", fontSize: "0.8125rem", margin: "0 0 0.25rem" }}>Combined Claim Value</p>
+              <p style={{ color: "var(--text-secondary)", fontSize: "0.8125rem", margin: "0 0 0.25rem" }}>Combined Claim Value</p>
               <h3 style={{ color: "#f5a623", fontSize: "1.5rem", fontWeight: 900, margin: 0 }}>
                 ₹{totalBonusValue.toLocaleString("en-IN")}+
               </h3>
@@ -1247,7 +1247,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                   gap: "0.5rem",
                   background: "#f5a623",
                   border: "none",
-                  color: "#0a0f1e",
+                  color: "var(--bg-page)",
                   fontWeight: 800,
                   fontSize: "0.875rem",
                   padding: "0.75rem 1.25rem",
@@ -1264,18 +1264,18 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
           {/* Bonus Items List */}
           <div
             style={{
-              background: "rgba(17, 24, 39, 0.85)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-subtle)",
               borderRadius: 20,
               padding: "1.75rem",
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.25rem" }}>
               <div>
-                <h2 style={{ fontSize: "1.125rem", fontWeight: 800, color: "#f9fafb", margin: "0 0 0.25rem" }}>
+                <h2 style={{ fontSize: "1.125rem", fontWeight: 800, color: "var(--text-primary)", margin: "0 0 0.25rem" }}>
                   Bonus Cards List
                 </h2>
-                <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: 0 }}>
+                <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: 0 }}>
                   Each bonus features the blue gift box icon with a dark background.
                 </p>
               </div>
@@ -1286,7 +1286,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                 style={{
                   textAlign: "center",
                   padding: "3rem 1rem",
-                  color: "#94a3b8",
+                  color: "var(--text-secondary)",
                   background: "rgba(255,255,255,0.02)",
                   borderRadius: 14,
                   border: "1px dashed rgba(255,255,255,0.1)",
@@ -1303,7 +1303,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                       display: "flex",
                       alignItems: "center",
                       gap: "1.25rem",
-                      background: "rgba(255,255,255,0.03)",
+                      background: "var(--bg-surface-subtle)",
                       border: "1px solid rgba(255,255,255,0.07)",
                       borderRadius: 14,
                       padding: "1rem 1.25rem",
@@ -1313,7 +1313,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                     <span
                       style={{
                         width: 24,
-                        color: "#64748b",
+                        color: "var(--text-muted)",
                         fontSize: "0.8125rem",
                         fontWeight: 700,
                         textAlign: "center",
@@ -1330,7 +1330,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                         height: 44,
                         flexShrink: 0,
                         background: "rgba(10, 15, 30, 0.95)",
-                        border: "1px solid rgba(255, 255, 255, 0.08)",
+                        border: "1px solid var(--border-subtle)",
                         borderRadius: 10,
                         display: "flex",
                         alignItems: "center",
@@ -1348,13 +1348,13 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                     {/* Details */}
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.25rem" }}>
-                        <h4 style={{ color: "#f9fafb", fontWeight: 700, fontSize: "0.9375rem", margin: 0 }}>
+                        <h4 style={{ color: "var(--text-primary)", fontWeight: 700, fontSize: "0.9375rem", margin: 0 }}>
                           {bonus.title}
                         </h4>
                       </div>
                       <p
                         style={{
-                          color: "#94a3b8",
+                          color: "var(--text-secondary)",
                           fontSize: "0.8125rem",
                           margin: 0,
                           overflow: "hidden",
@@ -1370,7 +1370,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                     <div style={{ textAlign: "right", flexShrink: 0, minWidth: 90 }}>
                       <span
                         style={{
-                          color: "#64748b",
+                          color: "var(--text-muted)",
                           fontSize: "0.75rem",
                           textDecoration: "line-through",
                           display: "block",
@@ -1401,9 +1401,9 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                         onClick={() => handleMoveBonus(index, "up")}
                         disabled={index === 0}
                         style={{
-                          background: "rgba(255,255,255,0.05)",
-                          border: "1px solid rgba(255,255,255,0.08)",
-                          color: index === 0 ? "#475569" : "#cbd5e1",
+                          background: "var(--bg-surface-muted)",
+                          border: "1px solid var(--border-subtle)",
+                          color: index === 0 ? "#475569" : "var(--text-secondary)",
                           borderRadius: 6,
                           padding: "0.375rem",
                           cursor: index === 0 ? "not-allowed" : "pointer",
@@ -1417,9 +1417,9 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                         onClick={() => handleMoveBonus(index, "down")}
                         disabled={index === bonusItems.length - 1}
                         style={{
-                          background: "rgba(255,255,255,0.05)",
-                          border: "1px solid rgba(255,255,255,0.08)",
-                          color: index === bonusItems.length - 1 ? "#475569" : "#cbd5e1",
+                          background: "var(--bg-surface-muted)",
+                          border: "1px solid var(--border-subtle)",
+                          color: index === bonusItems.length - 1 ? "#475569" : "var(--text-secondary)",
                           borderRadius: 6,
                           padding: "0.375rem",
                           cursor: index === bonusItems.length - 1 ? "not-allowed" : "pointer",
@@ -1432,8 +1432,8 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                         type="button"
                         onClick={() => handleOpenEditBonus(index)}
                         style={{
-                          background: "rgba(255,255,255,0.05)",
-                          border: "1px solid rgba(255,255,255,0.08)",
+                          background: "var(--bg-surface-muted)",
+                          border: "1px solid var(--border-subtle)",
                           color: "#f5a623",
                           borderRadius: 6,
                           padding: "0.375rem",
@@ -1489,8 +1489,8 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
             style={{
               width: "100%",
               maxWidth: 550,
-              background: "#111827",
-              border: "1px solid rgba(255,255,255,0.12)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-default)",
               borderRadius: 20,
               padding: "2rem",
               boxShadow: "0 25px 50px -12px rgba(0,0,0,0.5)",
@@ -1512,7 +1512,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                 >
                   <Gift size={20} color="#f5a623" />
                 </div>
-                <h3 style={{ fontSize: "1.25rem", fontWeight: 800, color: "#f9fafb", margin: 0 }}>
+                <h3 style={{ fontSize: "1.25rem", fontWeight: 800, color: "var(--text-primary)", margin: 0 }}>
                   {editingBonusIndex !== null ? "Edit Bonus" : "Add New Bonus"}
                 </h3>
               </div>
@@ -1522,7 +1522,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                 style={{
                   background: "transparent",
                   border: "none",
-                  color: "#94a3b8",
+                  color: "var(--text-secondary)",
                   cursor: "pointer",
                 }}
               >
@@ -1532,7 +1532,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
 
             <form onSubmit={handleSaveBonusModal} style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
               <div>
-                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "#cbd5e1", marginBottom: "0.5rem" }}>
+                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "0.5rem" }}>
                   Bonus Title *
                 </label>
                 <input
@@ -1543,18 +1543,18 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                   placeholder="e.g. AI Niche Goldmine Guide"
                   style={{
                     width: "100%",
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid rgba(255,255,255,0.12)",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
                     borderRadius: 10,
                     padding: "0.75rem 1rem",
-                    color: "#fff",
+                    color: "var(--text-primary)",
                     fontSize: "0.9375rem",
                   }}
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "#cbd5e1", marginBottom: "0.5rem" }}>
+                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "0.5rem" }}>
                   Description *
                 </label>
                 <textarea
@@ -1565,11 +1565,11 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                   placeholder="e.g. 100+ AI-powered business niches you can start today with zero investment."
                   style={{
                     width: "100%",
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid rgba(255,255,255,0.12)",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
                     borderRadius: 10,
                     padding: "0.75rem 1rem",
-                    color: "#fff",
+                    color: "var(--text-primary)",
                     fontSize: "0.9375rem",
                     lineHeight: 1.5,
                   }}
@@ -1577,7 +1577,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "#cbd5e1", marginBottom: "0.5rem" }}>
+                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "0.5rem" }}>
                   Perceived Value (in ₹ INR) *
                 </label>
                 <input
@@ -1590,11 +1590,11 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                   placeholder="5000"
                   style={{
                     width: "100%",
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid rgba(255,255,255,0.12)",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
                     borderRadius: 10,
                     padding: "0.75rem 1rem",
-                    color: "#fff",
+                    color: "var(--text-primary)",
                     fontSize: "0.9375rem",
                   }}
                 />
@@ -1608,8 +1608,8 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                   gap: "0.75rem",
                   padding: "0.75rem 1rem",
                   borderRadius: 10,
-                  background: "rgba(255,255,255,0.03)",
-                  border: "1px solid rgba(255,255,255,0.06)",
+                  background: "var(--bg-surface-subtle)",
+                  border: "1px solid var(--border-subtle)",
                 }}
               >
                 <div
@@ -1625,7 +1625,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                 >
                   <img src="/bluegiftbox.png" alt="Icon" style={{ width: 24, height: 24, objectFit: "contain" }} />
                 </div>
-                <span style={{ fontSize: "0.8125rem", color: "#94a3b8" }}>
+                <span style={{ fontSize: "0.8125rem", color: "var(--text-secondary)" }}>
                   Icon automatically assigned: <strong>Blue Gift Box</strong> on dark background.
                 </span>
               </div>
@@ -1651,7 +1651,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                   style={{
                     background: "#f5a623",
                     border: "none",
-                    color: "#0a0f1e",
+                    color: "var(--bg-page)",
                     fontWeight: 800,
                     padding: "0.75rem 1.5rem",
                     borderRadius: 10,
@@ -1697,7 +1697,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
             >
               Interactive Live Preview
             </span>
-            <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: 0 }}>
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: 0 }}>
               Viewing how the active tab ({activeTab === "pain_points" ? "Does This Sound Like You?" : "Free Bonuses"}) looks to visitors:
             </p>
           </div>
@@ -1726,13 +1726,13 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                   style={{
                     fontSize: "2rem",
                     fontWeight: 800,
-                    color: "#f9fafb",
+                    color: "var(--text-primary)",
                     margin: "0 0 0.75rem",
                   }}
                 >
                   {painTitle || "Click everything that applies to you"}
                 </h2>
-                <p style={{ color: "#94a3b8", margin: 0 }}>
+                <p style={{ color: "var(--text-secondary)", margin: 0 }}>
                   {painSubtitle || "Tap the cards below to see how many you relate to."}
                 </p>
               </div>
@@ -1754,9 +1754,9 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                       gap: "0.5rem",
                       padding: "0.75rem 1.25rem",
                       borderRadius: 9999,
-                      border: "1px solid rgba(255,255,255,0.1)",
-                      background: "rgba(17,24,39,0.6)",
-                      color: "#94a3b8",
+                      border: "1px solid var(--border-default)",
+                      background: "var(--bg-surface)",
+                      color: "var(--text-secondary)",
                       fontSize: "0.9375rem",
                     }}
                   >
@@ -1789,13 +1789,13 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                   style={{
                     fontSize: "2rem",
                     fontWeight: 800,
-                    color: "#f9fafb",
+                    color: "var(--text-primary)",
                     margin: "0 0 0.75rem",
                   }}
                 >
                   {bonusTitle || `Unlock ${bonusItems.length} Free Bonuses Worth ₹${totalBonusValue.toLocaleString("en-IN")}+`}
                 </h2>
-                <p style={{ color: "#94a3b8", margin: 0 }}>
+                <p style={{ color: "var(--text-secondary)", margin: 0 }}>
                   {bonusSubtitle || "Reserve your seat and these are yours — instantly."}
                 </p>
               </div>
@@ -1808,8 +1808,8 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                       display: "flex",
                       alignItems: "center",
                       gap: "1.25rem",
-                      background: "rgba(17,24,39,0.8)",
-                      border: "1px solid rgba(255,255,255,0.06)",
+                      background: "var(--bg-surface)",
+                      border: "1px solid var(--border-subtle)",
                       borderRadius: 14,
                       padding: "1.25rem 1.5rem",
                     }}
@@ -1820,7 +1820,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                         height: 48,
                         flexShrink: 0,
                         background: "rgba(10, 15, 30, 0.95)",
-                        border: "1px solid rgba(255, 255, 255, 0.08)",
+                        border: "1px solid var(--border-subtle)",
                         borderRadius: 12,
                         display: "flex",
                         alignItems: "center",
@@ -1834,15 +1834,15 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                       />
                     </div>
                     <div style={{ flex: 1 }}>
-                      <p style={{ color: "#f9fafb", fontWeight: 700, margin: "0 0 0.25rem", fontSize: "1rem" }}>
+                      <p style={{ color: "var(--text-primary)", fontWeight: 700, margin: "0 0 0.25rem", fontSize: "1rem" }}>
                         {bonus.title}
                       </p>
-                      <p style={{ color: "#64748b", fontSize: "0.875rem", margin: 0, lineHeight: 1.6 }}>
+                      <p style={{ color: "var(--text-muted)", fontSize: "0.875rem", margin: 0, lineHeight: 1.6 }}>
                         {bonus.description}
                       </p>
                     </div>
                     <div style={{ flexShrink: 0, textAlign: "right" }}>
-                      <p style={{ color: "#64748b", fontSize: "0.75rem", textDecoration: "line-through", margin: "0 0 2px" }}>
+                      <p style={{ color: "var(--text-muted)", fontSize: "0.75rem", textDecoration: "line-through", margin: "0 0 2px" }}>
                         ₹{Number(bonus.value).toLocaleString("en-IN")}
                       </p>
                       <p
@@ -1924,7 +1924,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
             marginTop: "3rem",
             background: "rgba(17, 24, 39, 0.95)",
             backdropFilter: "blur(12px)",
-            border: "1px solid rgba(255, 255, 255, 0.12)",
+            border: "1px solid var(--border-default)",
             borderRadius: 16,
             padding: "1rem 1.5rem",
             display: "flex",
@@ -1936,7 +1936,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
         >
           <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
             <Sparkles size={18} color="#60a5fa" />
-            <span style={{ color: "#cbd5e1", fontSize: "0.875rem", fontWeight: 500 }}>
+            <span style={{ color: "var(--text-secondary)", fontSize: "0.875rem", fontWeight: 500 }}>
               Ready to apply changes to marketing pages?
             </span>
           </div>
@@ -1951,7 +1951,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
               gap: "0.5rem",
               background: "#1e6fff",
               border: "none",
-              color: "#fff",
+              color: "#ffffff",
               fontWeight: 700,
               fontSize: "0.875rem",
               padding: "0.625rem 1.5rem",

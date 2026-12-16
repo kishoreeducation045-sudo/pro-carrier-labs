@@ -59,7 +59,7 @@ export default async function WorkshopDetailPage({
   );
 
   return (
-    <div style={{ minHeight: "100vh", background: "#0a0f1e", color: "#f9fafb" }}>
+    <div style={{ minHeight: "100vh", background: "var(--bg-page)", color: "var(--text-primary)" }}>
       <Navbar />
 
       <main className="workshop-main-container" style={{ maxWidth: 1200, margin: "0 auto", padding: "8.5rem 1.5rem 6rem" }}>
@@ -79,9 +79,9 @@ export default async function WorkshopDetailPage({
             <div style={{ display: "flex", gap: "0.75rem", marginBottom: "1rem" }}>
               <span
                 style={{
-                  background: "rgba(30, 111, 255, 0.15)",
-                  border: "1px solid rgba(30, 111, 255, 0.3)",
-                  color: "#60a5fa",
+                  background: "var(--accent-blue-soft)",
+                  border: "1px solid var(--accent-blue-border)",
+                  color: "var(--accent-blue-text)",
                   fontSize: "0.75rem",
                   fontWeight: 800,
                   padding: "0.3rem 0.75rem",
@@ -93,8 +93,8 @@ export default async function WorkshopDetailPage({
               </span>
               <span
                 style={{
-                  background: "rgba(16, 185, 129, 0.15)",
-                  color: "#10b981",
+                  background: "var(--accent-green-soft)",
+                  color: "var(--accent-green)",
                   fontSize: "0.75rem",
                   fontWeight: 700,
                   padding: "0.3rem 0.75rem",
@@ -105,10 +105,10 @@ export default async function WorkshopDetailPage({
               </span>
             </div>
 
-            <h1 style={{ fontSize: "clamp(2rem, 3.5vw, 2.75rem)", fontWeight: 900, margin: "0 0 1rem", letterSpacing: "-0.02em" }}>
+            <h1 style={{ fontSize: "clamp(2rem, 3.5vw, 2.75rem)", fontWeight: 900, margin: "0 0 1rem", letterSpacing: "-0.02em", color: "var(--text-primary)" }}>
               {workshop.title}
             </h1>
-            <p style={{ color: "#94a3b8", fontSize: "1.125rem", lineHeight: 1.6, margin: "0 0 2rem" }}>
+            <p style={{ color: "var(--text-secondary)", fontSize: "1.125rem", lineHeight: 1.6, margin: "0 0 2rem" }}>
               {workshop.headline || workshop.description}
             </p>
 
@@ -118,25 +118,26 @@ export default async function WorkshopDetailPage({
                 display: "flex",
                 gap: "2rem",
                 padding: "1.25rem",
-                background: "rgba(17, 24, 39, 0.6)",
-                border: "1px solid rgba(255, 255, 255, 0.08)",
+                background: "var(--bg-surface)",
+                border: "1px solid var(--border-subtle)",
+                boxShadow: "var(--shadow-sm)",
                 borderRadius: 14,
                 marginBottom: "2.5rem",
                 flexWrap: "wrap",
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                <Clock size={18} color="#1e6fff" />
+                <Clock size={18} color="var(--accent-blue)" />
                 <div>
-                  <div style={{ fontSize: "0.75rem", color: "#64748b" }}>Duration</div>
-                  <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "#f9fafb" }}>
+                  <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>Duration</div>
+                  <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--text-primary)" }}>
                     {workshop.course_duration_hours} Hours Live
                   </div>
                 </div>
               </div>
 
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                <Users size={18} color="#f5a623" />
+                <Users size={18} color="var(--accent-gold)" />
                 <div>
                   <div style={{ fontSize: "0.75rem", color: "#64748b" }}>Audience</div>
                   <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "#f9fafb" }}>
@@ -169,23 +170,24 @@ export default async function WorkshopDetailPage({
                       display: "flex",
                       alignItems: "flex-start",
                       gap: "0.75rem",
-                      background: "rgba(17, 24, 39, 0.4)",
-                      border: "1px solid rgba(255, 255, 255, 0.05)",
+                      background: "var(--bg-surface)",
+                      border: "1px solid var(--border-subtle)",
+                      boxShadow: "var(--shadow-sm)",
                       borderRadius: 12,
                       padding: "1rem",
                     }}
                   >
-                    <CheckCircle2 size={18} color="#10b981" style={{ flexShrink: 0, marginTop: 2 }} />
-                    <span style={{ fontSize: "0.9375rem", color: "#cbd5e1", lineHeight: 1.5 }}>{feat}</span>
+                    <CheckCircle2 size={18} color="var(--accent-green)" style={{ flexShrink: 0, marginTop: 2 }} />
+                    <span style={{ fontSize: "0.9375rem", color: "var(--text-secondary)", lineHeight: 1.5 }}>{feat}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Curriculum breakdown if present */}
+            {/* Curriculum breakdown */}
             {curriculum.length > 0 && (
               <div>
-                <h2 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0 0 1.25rem", color: "#f9fafb" }}>
+                <h2 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0 0 1.25rem", color: "var(--text-primary)" }}>
                   Workshop Agenda & Modules
                 </h2>
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
@@ -193,31 +195,33 @@ export default async function WorkshopDetailPage({
                     <div
                       key={idx}
                       style={{
-                        background: "rgba(17, 24, 39, 0.5)",
-                        border: "1px solid rgba(255, 255, 255, 0.06)",
+                        background: "var(--bg-surface)",
+                        border: "1px solid var(--border-subtle)",
+                        boxShadow: "var(--shadow-sm)",
                         borderRadius: 12,
                         padding: "1rem 1.25rem",
                         display: "flex",
                         justifyContent: "space-between",
                         alignItems: "center",
+                        gap: "1rem",
                       }}
                     >
                       <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-                        <span style={{ background: "rgba(30,111,255,0.15)", color: "#60a5fa", width: 28, height: 28, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.8125rem", fontWeight: 800 }}>
+                        <span style={{ background: "var(--accent-blue-soft)", color: "var(--accent-blue-text)", width: 28, height: 28, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.8125rem", fontWeight: 800, flexShrink: 0 }}>
                           #{idx + 1}
                         </span>
                         <div>
-                          <p style={{ color: "#f9fafb", fontWeight: 700, margin: 0, fontSize: "0.9375rem" }}>
+                          <p style={{ color: "var(--text-primary)", fontWeight: 700, margin: 0, fontSize: "0.9375rem" }}>
                             {mod.title}
                           </p>
                           {mod.description && (
-                            <p style={{ color: "#64748b", margin: 0, fontSize: "0.8125rem" }}>
+                            <p style={{ color: "var(--text-secondary)", margin: 0, fontSize: "0.8125rem" }}>
                               {mod.description}
                             </p>
                           )}
                         </div>
                       </div>
-                      <span style={{ color: "#94a3b8", fontSize: "0.8125rem" }}>
+                      <span style={{ color: "var(--text-muted)", fontSize: "0.8125rem", flexShrink: 0 }}>
                         {mod.duration_minutes ? `${mod.duration_minutes}m` : "Live"}
                       </span>
                     </div>
@@ -231,26 +235,26 @@ export default async function WorkshopDetailPage({
           <div style={{ position: "sticky", top: 100 }}>
             <div
               style={{
-                background: "rgba(17, 24, 39, 0.95)",
-                border: "1px solid rgba(255, 255, 255, 0.12)",
-                borderRadius: 24,
+                background: "var(--bg-surface)",
+                border: "1px solid var(--border-subtle)",
+                borderRadius: 20,
                 padding: "2rem",
-                boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5)",
+                boxShadow: "var(--shadow-md)",
               }}
             >
               {/* Price Row */}
               <div style={{ display: "flex", alignItems: "baseline", gap: "0.75rem", marginBottom: "0.5rem" }}>
-                <span style={{ fontSize: "2.5rem", fontWeight: 900, color: "#f9fafb" }}>
+                <span style={{ fontSize: "2.5rem", fontWeight: 900, color: "var(--text-primary)" }}>
                   ₹{workshop.price_inr}
                 </span>
-                <span style={{ fontSize: "1.25rem", color: "#64748b", textDecoration: "line-through" }}>
+                <span style={{ fontSize: "1.25rem", color: "var(--text-muted)", textDecoration: "line-through" }}>
                   ₹{originalPrice}
                 </span>
                 {discount > 0 && (
                   <span
                     style={{
-                      background: "rgba(16, 185, 129, 0.15)",
-                      color: "#10b981",
+                      background: "var(--accent-green-soft)",
+                      color: "var(--accent-green)",
                       fontSize: "0.875rem",
                       fontWeight: 800,
                       padding: "0.25rem 0.625rem",
@@ -262,7 +266,7 @@ export default async function WorkshopDetailPage({
                 )}
               </div>
 
-              <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: "0 0 1.5rem" }}>
+              <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: "0 0 1.5rem" }}>
                 One-time ticket for live workshop access & all bonus materials.
               </p>
 
@@ -281,11 +285,11 @@ export default async function WorkshopDetailPage({
                   gap: "0.75rem",
                   marginTop: "1.5rem",
                   paddingTop: "1.5rem",
-                  borderTop: "1px solid rgba(255, 255, 255, 0.08)",
+                  borderTop: "1px solid var(--border-subtle)",
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.8125rem", color: "#94a3b8" }}>
-                  <Shield size={16} color="#10b981" />
+                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.8125rem", color: "var(--text-secondary)" }}>
+                  <Shield size={16} color="var(--accent-green)" />
                   <span>100% Satisfaction Guarantee</span>
                 </div>
               </div>

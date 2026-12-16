@@ -30,13 +30,13 @@ function CountdownBox({ value, label }: { value: number; label: string }) {
       <div
         className="countdown-digit-box"
         style={{
-          background: "rgba(30,111,255,0.12)",
-          border: "1px solid rgba(30,111,255,0.25)",
+          background: "var(--accent-blue-soft)",
+          border: "1px solid var(--accent-blue-border)",
           borderRadius: 12,
           padding: "1rem 1.15rem",
           fontWeight: 800,
           fontSize: "2rem",
-          color: "#f9fafb",
+          color: "var(--text-primary)",
           lineHeight: 1,
           fontVariantNumeric: "tabular-nums",
           minWidth: 68,
@@ -45,7 +45,7 @@ function CountdownBox({ value, label }: { value: number; label: string }) {
       >
         {String(value).padStart(2, "0")}
       </div>
-      <span style={{ color: "#64748b", fontSize: "0.6875rem", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+      <span style={{ color: "var(--text-muted)", fontSize: "0.6875rem", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" }}>
         {label}
       </span>
     </div>
@@ -77,7 +77,7 @@ export default function FeaturedCohort({ cohort }: FeaturedCohortProps) {
     <section
       style={{
         padding: "5rem 1.5rem",
-        background: "linear-gradient(180deg, #0a0f1e 0%, #0d1526 50%, #0a0f1e 100%)",
+        background: "var(--bg-page-alt)",
       }}
       className="featured-cohort-section"
     >
@@ -107,32 +107,32 @@ export default function FeaturedCohort({ cohort }: FeaturedCohortProps) {
             style={{
               fontSize: "clamp(1.75rem, 4vw, 3rem)",
               fontWeight: 800,
-              color: "#f9fafb",
+              color: "var(--text-primary)",
               margin: "1rem 0 0.5rem",
               letterSpacing: "-0.02em",
             }}
           >
             {cohort?.title ?? "AI Masterclass with Neeraj Kumar"}
           </h2>
-          <p style={{ color: "#94a3b8", fontSize: "1rem", margin: 0 }}>
+          <p style={{ color: "var(--text-secondary)", fontSize: "1rem", margin: 0 }}>
             Reserve your seat before it sells out
           </p>
         </div>
 
-        {/* Main cohort card */}
+        {/* Main workshop card */}
         <div
           className="featured-cohort-card"
           style={{
-            background: "rgba(17,24,39,0.9)",
-            border: "1px solid rgba(30,111,255,0.2)",
-            borderRadius: 24,
+            background: "var(--bg-surface)",
+            border: "1px solid var(--border-subtle)",
+            borderRadius: 20,
             padding: "2.5rem",
-            boxShadow: "0 0 60px rgba(30,111,255,0.1), 0 32px 64px rgba(0,0,0,0.4)",
+            boxShadow: "var(--shadow-md)",
           }}
         >
           {/* Countdown */}
           <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
-            <p style={{ color: "#64748b", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "1rem", letterSpacing: "0.05em", textTransform: "uppercase" }}>
+            <p style={{ color: "var(--text-muted)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "1rem", letterSpacing: "0.05em", textTransform: "uppercase" }}>
               {countdown.expired ? "Workshop has started" : "Workshop starts in"}
             </p>
             <div className="countdown-wrap" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "0.85rem", flexWrap: "wrap" }}>
@@ -147,7 +147,7 @@ export default function FeaturedCohort({ cohort }: FeaturedCohortProps) {
           </div>
 
           {/* Divider */}
-          <div style={{ height: 1, background: "rgba(255,255,255,0.06)", marginBottom: "2rem" }} />
+          <div style={{ height: 1, background: "var(--border-subtle)", marginBottom: "2rem" }} />
 
           {/* Pricing & Seats */}
           <div
@@ -161,11 +161,11 @@ export default function FeaturedCohort({ cohort }: FeaturedCohortProps) {
           >
             {/* Price */}
             <div>
-              <p style={{ color: "#64748b", fontSize: "0.8125rem", fontWeight: 600, margin: "0 0 0.5rem", textTransform: "uppercase", letterSpacing: "0.05em" }}>Investment</p>
+              <p style={{ color: "var(--text-muted)", fontSize: "0.8125rem", fontWeight: 600, margin: "0 0 0.5rem", textTransform: "uppercase", letterSpacing: "0.05em" }}>Investment</p>
               <div style={{ display: "flex", alignItems: "baseline", gap: "0.75rem", flexWrap: "wrap" }}>
-                <span style={{ fontSize: "clamp(2rem, 4vw, 2.5rem)", fontWeight: 900, color: "#f9fafb" }}>₹{price}</span>
-                <span style={{ fontSize: "1rem", color: "#64748b", textDecoration: "line-through" }}>₹{originalPrice}</span>
-                <span style={{ background: "rgba(16,185,129,0.15)", border: "1px solid rgba(16,185,129,0.3)", color: "#10b981", fontSize: "0.75rem", fontWeight: 700, padding: "0.2rem 0.5rem", borderRadius: 9999 }}>
+                <span style={{ fontSize: "clamp(2rem, 4vw, 2.5rem)", fontWeight: 900, color: "var(--text-primary)" }}>₹{price}</span>
+                <span style={{ fontSize: "1rem", color: "var(--text-muted)", textDecoration: "line-through" }}>₹{originalPrice}</span>
+                <span style={{ background: "var(--accent-green-soft)", border: "1px solid var(--accent-green-border)", color: "var(--accent-green)", fontSize: "0.75rem", fontWeight: 700, padding: "0.2rem 0.5rem", borderRadius: 9999 }}>
                   {discount}% OFF
                 </span>
               </div>
@@ -173,21 +173,21 @@ export default function FeaturedCohort({ cohort }: FeaturedCohortProps) {
 
             {/* Seats */}
             <div>
-              <p style={{ color: "#64748b", fontSize: "0.8125rem", fontWeight: 600, margin: "0 0 0.5rem", textTransform: "uppercase", letterSpacing: "0.05em" }}>
-                Seats Left: <span style={{ color: seatsLeft < 20 ? "#ef4444" : "#f5a623" }}>{seatsLeft}</span>
+              <p style={{ color: "var(--text-muted)", fontSize: "0.8125rem", fontWeight: 600, margin: "0 0 0.5rem", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                Seats Left: <span style={{ color: seatsLeft < 20 ? "var(--accent-red)" : "var(--accent-gold)" }}>{seatsLeft}</span>
               </p>
-              <div style={{ width: "100%", height: 8, background: "rgba(255,255,255,0.06)", borderRadius: 9999, overflow: "hidden", marginTop: "0.5rem" }}>
+              <div style={{ width: "100%", height: 8, background: "var(--bg-surface-muted)", borderRadius: 9999, overflow: "hidden", marginTop: "0.5rem" }}>
                 <div
                   style={{
                     height: "100%",
                     width: `${seatsPercent}%`,
-                    background: "linear-gradient(90deg, #1e6fff, #f5a623)",
+                    background: "linear-gradient(90deg, var(--accent-blue), var(--accent-gold-bg))",
                     borderRadius: 9999,
                     transition: "width 0.6s ease",
                   }}
                 />
               </div>
-              <p style={{ color: "#64748b", fontSize: "0.75rem", marginTop: "0.375rem" }}>
+              <p style={{ color: "var(--text-muted)", fontSize: "0.75rem", marginTop: "0.375rem" }}>
                 {Math.round(seatsPercent)}% seats taken
               </p>
             </div>
@@ -201,14 +201,14 @@ export default function FeaturedCohort({ cohort }: FeaturedCohortProps) {
               alignItems: "center",
               justifyContent: "center",
               gap: "0.75rem",
-              background: "linear-gradient(135deg, #1e6fff, #1658d4)",
+              background: "var(--accent-blue)",
               color: "#fff",
               fontWeight: 800,
               fontSize: "1.125rem",
               padding: "1.125rem",
-              borderRadius: 14,
+              borderRadius: 12,
               textDecoration: "none",
-              boxShadow: "0 0 30px rgba(30,111,255,0.4)",
+              boxShadow: "var(--shadow-sm)",
               transition: "all 0.2s",
               marginBottom: "1rem",
               textAlign: "center",
@@ -218,7 +218,7 @@ export default function FeaturedCohort({ cohort }: FeaturedCohortProps) {
             <ArrowRight size={20} />
           </Link>
 
-          <p style={{ textAlign: "center", color: "#64748b", fontSize: "0.8125rem", margin: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.375rem" }}>
+          <p style={{ textAlign: "center", color: "var(--text-muted)", fontSize: "0.8125rem", margin: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.375rem" }}>
             <Shield size={14} />
             Secure checkout · UPI, Cards, Netbanking accepted
           </p>

@@ -12,15 +12,15 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
       style={{
         fontSize: "1.25rem",
         fontWeight: 700,
-        color: "#f9fafb",
+        color: "var(--text-primary)",
         marginBottom: "1rem",
         paddingBottom: "0.5rem",
-        borderBottom: "1px solid rgba(255,255,255,0.06)",
+        borderBottom: "1px solid var(--border-subtle)",
       }}
     >
       {title}
     </h2>
-    <div style={{ color: "#94a3b8", fontSize: "0.95rem", lineHeight: 1.8 }}>{children}</div>
+    <div style={{ color: "var(--text-secondary)", fontSize: "0.95rem", lineHeight: 1.8 }}>{children}</div>
   </div>
 );
 
@@ -30,9 +30,9 @@ export default function PrivacyPage() {
       <Navbar />
       <main
         style={{
-          background: "#0a0f1e",
+          background: "var(--bg-page)",
           minHeight: "100vh",
-          padding: "7rem 1.5rem 5rem",
+          padding: "7.5rem 1.5rem 5rem",
         }}
       >
         <div style={{ maxWidth: 800, margin: "0 auto" }}>
@@ -41,9 +41,9 @@ export default function PrivacyPage() {
             <span
               style={{
                 display: "inline-block",
-                background: "rgba(30,111,255,0.12)",
-                border: "1px solid rgba(30,111,255,0.3)",
-                color: "#60a5fa",
+                background: "var(--accent-blue-soft)",
+                border: "1px solid var(--accent-blue-border)",
+                color: "var(--accent-blue-text)",
                 fontSize: "0.75rem",
                 fontWeight: 600,
                 letterSpacing: "0.08em",
@@ -59,14 +59,14 @@ export default function PrivacyPage() {
               style={{
                 fontSize: "clamp(1.75rem, 4vw, 2.5rem)",
                 fontWeight: 800,
-                color: "#f9fafb",
+                color: "var(--text-primary)",
                 marginBottom: "0.75rem",
                 letterSpacing: "-0.02em",
               }}
             >
               Privacy Policy
             </h1>
-            <p style={{ color: "#64748b", fontSize: "0.9rem" }}>
+            <p style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>
               Last updated: November 2026 &nbsp;·&nbsp; Effective immediately
             </p>
           </div>
@@ -74,8 +74,9 @@ export default function PrivacyPage() {
           {/* Card */}
           <div
             style={{
-              background: "rgba(255,255,255,0.03)",
-              border: "1px solid rgba(255,255,255,0.07)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-subtle)",
+              boxShadow: "var(--shadow-sm)",
               borderRadius: 16,
               padding: "clamp(1.5rem, 4vw, 3rem)",
             }}
@@ -101,23 +102,23 @@ export default function PrivacyPage() {
               <p>We collect the following types of information:</p>
               <ul style={{ paddingLeft: "1.25rem", marginTop: "0.75rem", display: "flex", flexDirection: "column", gap: "0.5rem" }}>
                 <li>
-                  <strong style={{ color: "#f9fafb" }}>Account Information:</strong> Your name,
+                  <strong style={{ color: "var(--text-primary)" }}>Account Information:</strong> Your name,
                   email address, and password when you register.
                 </li>
                 <li>
-                  <strong style={{ color: "#f9fafb" }}>Payment Information:</strong> Transaction
+                  <strong style={{ color: "var(--text-primary)" }}>Payment Information:</strong> Transaction
                   details processed by Razorpay. We do not store your card or bank credentials.
                 </li>
                 <li>
-                  <strong style={{ color: "#f9fafb" }}>Usage Data:</strong> Pages visited, time
+                  <strong style={{ color: "var(--text-primary)" }}>Usage Data:</strong> Pages visited, time
                   spent, clicks, and device/browser information collected via analytics tools.
                 </li>
                 <li>
-                  <strong style={{ color: "#f9fafb" }}>Communications:</strong> Messages sent
+                  <strong style={{ color: "var(--text-primary)" }}>Communications:</strong> Messages sent
                   through our contact form or email correspondence.
                 </li>
                 <li>
-                  <strong style={{ color: "#f9fafb" }}>Cookies:</strong> Session cookies and
+                  <strong style={{ color: "var(--text-primary)" }}>Cookies:</strong> Session cookies and
                   preference tokens to keep you logged in and improve your experience.
                 </li>
               </ul>
@@ -138,19 +139,19 @@ export default function PrivacyPage() {
               <p>We share data with trusted third-party providers only as necessary:</p>
               <ul style={{ paddingLeft: "1.25rem", marginTop: "0.75rem", display: "flex", flexDirection: "column", gap: "0.5rem" }}>
                 <li>
-                  <strong style={{ color: "#f9fafb" }}>Razorpay</strong> — Payment processing
+                  <strong style={{ color: "var(--text-primary)" }}>Razorpay</strong> — Payment processing
                   (subject to Razorpay&apos;s Privacy Policy).
                 </li>
                 <li>
-                  <strong style={{ color: "#f9fafb" }}>Supabase</strong> — Secure database and
+                  <strong style={{ color: "var(--text-primary)" }}>Supabase</strong> — Secure database and
                   authentication infrastructure.
                 </li>
                 <li>
-                  <strong style={{ color: "#f9fafb" }}>Google Analytics</strong> — Anonymous
+                  <strong style={{ color: "var(--text-primary)" }}>Google Analytics</strong> — Anonymous
                   usage analytics to improve our platform.
                 </li>
                 <li>
-                  <strong style={{ color: "#f9fafb" }}>Vercel</strong> — Hosting and content
+                  <strong style={{ color: "var(--text-primary)" }}>Vercel</strong> — Hosting and content
                   delivery.
                 </li>
               </ul>

@@ -151,19 +151,19 @@ export default function FaqTab({
       {/* 1. FAQ Header Settings */}
       <div
         style={{
-          background: "rgba(17, 24, 39, 0.85)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          background: "var(--bg-surface)",
+          border: "1px solid var(--border-subtle)",
           borderRadius: 20,
           padding: "1.75rem",
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
           <div>
-            <h2 style={{ fontSize: "1.125rem", fontWeight: 800, color: "#f9fafb", margin: "0 0 0.25rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <h2 style={{ fontSize: "1.125rem", fontWeight: 800, color: "var(--text-primary)", margin: "0 0 0.25rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
               <HelpCircle size={18} color="#60a5fa" />
               FAQ Header Settings
             </h2>
-            <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: 0 }}>
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: 0 }}>
               Customize the section badge pill and main heading title.
             </p>
           </div>
@@ -174,9 +174,9 @@ export default function FaqTab({
               display: "inline-flex",
               alignItems: "center",
               gap: "0.375rem",
-              background: "rgba(255,255,255,0.05)",
-              border: "1px solid rgba(255,255,255,0.12)",
-              color: "#cbd5e1",
+              background: "var(--bg-surface-muted)",
+              border: "1px solid var(--border-default)",
+              color: "var(--text-secondary)",
               fontSize: "0.8125rem",
               padding: "0.4rem 0.75rem",
               borderRadius: 8,
@@ -189,7 +189,7 @@ export default function FaqTab({
 
         <div style={{ display: "grid", gridTemplateColumns: "1fr 2fr", gap: "1.25rem" }}>
           <div>
-            <label style={{ display: "block", color: "#cbd5e1", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
+            <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
               Badge Pill Text
             </label>
             <input
@@ -199,18 +199,18 @@ export default function FaqTab({
               placeholder="e.g. FAQ"
               style={{
                 width: "100%",
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.12)",
+                background: "var(--bg-surface-muted)",
+                border: "1px solid var(--border-default)",
                 borderRadius: 10,
                 padding: "0.75rem 1rem",
-                color: "#fff",
+                color: "var(--text-primary)",
                 fontSize: "0.9375rem",
               }}
             />
           </div>
 
           <div>
-            <label style={{ display: "block", color: "#cbd5e1", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
+            <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
               Section Heading Title
             </label>
             <input
@@ -220,11 +220,11 @@ export default function FaqTab({
               placeholder="e.g. Questions, answered"
               style={{
                 width: "100%",
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.12)",
+                background: "var(--bg-surface-muted)",
+                border: "1px solid var(--border-default)",
                 borderRadius: 10,
                 padding: "0.75rem 1rem",
-                color: "#fff",
+                color: "var(--text-primary)",
                 fontSize: "0.9375rem",
               }}
             />
@@ -235,18 +235,18 @@ export default function FaqTab({
       {/* 2. FAQ Items Management */}
       <div
         style={{
-          background: "rgba(17, 24, 39, 0.85)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          background: "var(--bg-surface)",
+          border: "1px solid var(--border-subtle)",
           borderRadius: 20,
           padding: "1.75rem",
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
           <div>
-            <h2 style={{ fontSize: "1.125rem", fontWeight: 800, color: "#f9fafb", margin: "0 0 0.25rem" }}>
+            <h2 style={{ fontSize: "1.125rem", fontWeight: 800, color: "var(--text-primary)", margin: "0 0 0.25rem" }}>
               Frequently Asked Questions ({items.length})
             </h2>
-            <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: 0 }}>
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: 0 }}>
               Add, edit, delete, or reorder the expandable FAQ questions and answers.
             </p>
           </div>
@@ -260,7 +260,7 @@ export default function FaqTab({
               gap: "0.5rem",
               background: "#1e6fff",
               border: "none",
-              color: "#fff",
+              color: "#ffffff",
               fontWeight: 700,
               fontSize: "0.875rem",
               padding: "0.625rem 1.25rem",
@@ -280,7 +280,7 @@ export default function FaqTab({
               key={idx}
               style={{
                 background: "rgba(10, 15, 30, 0.7)",
-                border: "1px solid rgba(255, 255, 255, 0.08)",
+                border: "1px solid var(--border-subtle)",
                 borderRadius: 14,
                 padding: "1.125rem 1.25rem",
                 display: "flex",
@@ -303,11 +303,11 @@ export default function FaqTab({
                   >
                     Q{idx + 1}
                   </span>
-                  <h4 style={{ margin: 0, color: "#f9fafb", fontSize: "1rem", fontWeight: 700 }}>
+                  <h4 style={{ margin: 0, color: "var(--text-primary)", fontSize: "1rem", fontWeight: 700 }}>
                     {faq.q}
                   </h4>
                 </div>
-                <p style={{ margin: 0, color: "#94a3b8", fontSize: "0.875rem", lineHeight: 1.6, paddingLeft: "2rem" }}>
+                <p style={{ margin: 0, color: "var(--text-secondary)", fontSize: "0.875rem", lineHeight: 1.6, paddingLeft: "2rem" }}>
                   {faq.a}
                 </p>
               </div>
@@ -320,7 +320,7 @@ export default function FaqTab({
                   style={{
                     background: "transparent",
                     border: "none",
-                    color: idx === 0 ? "#475569" : "#94a3b8",
+                    color: idx === 0 ? "#475569" : "var(--text-secondary)",
                     cursor: idx === 0 ? "not-allowed" : "pointer",
                     padding: "0.25rem",
                   }}
@@ -335,7 +335,7 @@ export default function FaqTab({
                   style={{
                     background: "transparent",
                     border: "none",
-                    color: idx === items.length - 1 ? "#475569" : "#94a3b8",
+                    color: idx === items.length - 1 ? "#475569" : "var(--text-secondary)",
                     cursor: idx === items.length - 1 ? "not-allowed" : "pointer",
                     padding: "0.25rem",
                   }}
@@ -423,7 +423,7 @@ export default function FaqTab({
             >
               {badge}
             </span>
-            <h2 style={{ fontSize: "2rem", fontWeight: 800, color: "#f9fafb", margin: 0 }}>
+            <h2 style={{ fontSize: "2rem", fontWeight: 800, color: "var(--text-primary)", margin: 0 }}>
               {title}
             </h2>
           </div>
@@ -432,8 +432,8 @@ export default function FaqTab({
             style={{
               maxWidth: 760,
               margin: "0 auto",
-              background: "rgba(17,24,39,0.8)",
-              border: "1px solid rgba(255,255,255,0.06)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-subtle)",
               borderRadius: 16,
               overflow: "hidden",
             }}
@@ -454,7 +454,7 @@ export default function FaqTab({
                     padding: "1.125rem 1.5rem",
                     background: "none",
                     border: "none",
-                    color: previewOpen === i ? "#f9fafb" : "#d1d5db",
+                    color: previewOpen === i ? "var(--text-primary)" : "#d1d5db",
                     fontWeight: 600,
                     fontSize: "0.9375rem",
                     cursor: "pointer",
@@ -468,7 +468,7 @@ export default function FaqTab({
                   <div
                     style={{
                       flexShrink: 0,
-                      color: previewOpen === i ? "#1e6fff" : "#64748b",
+                      color: previewOpen === i ? "#1e6fff" : "var(--text-muted)",
                       transition: "transform 0.3s ease",
                       transform: previewOpen === i ? "rotate(180deg)" : "rotate(0deg)",
                     }}
@@ -479,7 +479,7 @@ export default function FaqTab({
 
                 {previewOpen === i && (
                   <div style={{ padding: "0 1.5rem 1.125rem" }}>
-                    <p style={{ margin: 0, color: "#94a3b8", fontSize: "0.875rem", lineHeight: 1.6 }}>
+                    <p style={{ margin: 0, color: "var(--text-secondary)", fontSize: "0.875rem", lineHeight: 1.6 }}>
                       {faq.a}
                     </p>
                   </div>
@@ -508,7 +508,7 @@ export default function FaqTab({
           <div
             style={{
               background: "rgba(17, 24, 39, 0.98)",
-              border: "1px solid rgba(255, 255, 255, 0.12)",
+              border: "1px solid var(--border-default)",
               borderRadius: 20,
               padding: "2rem",
               maxWidth: 580,
@@ -517,7 +517,7 @@ export default function FaqTab({
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
-              <h3 style={{ fontSize: "1.25rem", fontWeight: 800, color: "#f9fafb", margin: 0 }}>
+              <h3 style={{ fontSize: "1.25rem", fontWeight: 800, color: "var(--text-primary)", margin: 0 }}>
                 {editingIndex !== null ? `Edit FAQ #${editingIndex + 1}` : "Add New Question & Answer"}
               </h3>
               <button
@@ -526,7 +526,7 @@ export default function FaqTab({
                 style={{
                   background: "transparent",
                   border: "none",
-                  color: "#94a3b8",
+                  color: "var(--text-secondary)",
                   cursor: "pointer",
                 }}
               >
@@ -536,7 +536,7 @@ export default function FaqTab({
 
             <form onSubmit={handleSaveModal} style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
               <div>
-                <label style={{ display: "block", color: "#cbd5e1", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
+                <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
                   Question *
                 </label>
                 <input
@@ -547,18 +547,18 @@ export default function FaqTab({
                   placeholder="e.g. Will I get recordings after the live session?"
                   style={{
                     width: "100%",
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid rgba(255,255,255,0.12)",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
                     borderRadius: 10,
                     padding: "0.75rem 1rem",
-                    color: "#fff",
+                    color: "var(--text-primary)",
                     fontSize: "0.9375rem",
                   }}
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", color: "#cbd5e1", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
+                <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
                   Answer *
                 </label>
                 <textarea
@@ -569,11 +569,11 @@ export default function FaqTab({
                   placeholder="e.g. Yes! Lifetime access to all recordings and study resources is included with your registration."
                   style={{
                     width: "100%",
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid rgba(255,255,255,0.12)",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
                     borderRadius: 10,
                     padding: "0.75rem 1rem",
-                    color: "#fff",
+                    color: "var(--text-primary)",
                     fontSize: "0.9375rem",
                     lineHeight: 1.6,
                     resize: "vertical",
@@ -588,7 +588,7 @@ export default function FaqTab({
                   style={{
                     background: "rgba(255,255,255,0.08)",
                     border: "none",
-                    color: "#cbd5e1",
+                    color: "var(--text-secondary)",
                     padding: "0.625rem 1.25rem",
                     borderRadius: 10,
                     cursor: "pointer",
@@ -603,7 +603,7 @@ export default function FaqTab({
                   style={{
                     background: "#1e6fff",
                     border: "none",
-                    color: "#fff",
+                    color: "#ffffff",
                     padding: "0.625rem 1.5rem",
                     borderRadius: 10,
                     cursor: "pointer",

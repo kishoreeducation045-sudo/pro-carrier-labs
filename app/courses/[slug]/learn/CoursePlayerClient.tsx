@@ -73,7 +73,7 @@ export default function CoursePlayerClient({ course, initialProgress }: CoursePl
             borderRadius: 20,
             overflow: "hidden",
             aspectRatio: "16 / 9",
-            border: "1px solid rgba(255, 255, 255, 0.1)",
+            border: "1px solid var(--border-default)",
             position: "relative",
             display: "flex",
             alignItems: "center",
@@ -109,7 +109,7 @@ export default function CoursePlayerClient({ course, initialProgress }: CoursePl
               <h3 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0 0 0.5rem" }}>
                 {activeModule.title}
               </h3>
-              <p style={{ color: "#94a3b8", fontSize: "0.875rem", maxWidth: 450, margin: "0 auto" }}>
+              <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", maxWidth: 450, margin: "0 auto" }}>
                 Interactive session content & video stream. Watch and check off module below to track completion.
               </p>
             </div>
@@ -119,8 +119,8 @@ export default function CoursePlayerClient({ course, initialProgress }: CoursePl
         {/* Module Details & Action */}
         <div
           style={{
-            background: "rgba(17, 24, 39, 0.8)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            background: "var(--bg-surface)",
+            border: "1px solid var(--border-subtle)",
             borderRadius: 16,
             padding: "1.75rem",
             marginTop: "1.5rem",
@@ -197,7 +197,7 @@ export default function CoursePlayerClient({ course, initialProgress }: CoursePl
               <h3 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0.5rem 0 0" }}>
                 Your Verifiable Certificate is Ready!
               </h3>
-              <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: "0.25rem 0 0" }}>
+              <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: "0.25rem 0 0" }}>
                 Download your official ProCareerLabs certificate of completion in PDF format.
               </p>
             </div>
@@ -206,7 +206,7 @@ export default function CoursePlayerClient({ course, initialProgress }: CoursePl
               href="/certificates"
               style={{
                 background: "#f5a623",
-                color: "#0a0f1e",
+                color: "var(--bg-page)",
                 fontWeight: 800,
                 padding: "0.875rem 1.5rem",
                 borderRadius: 10,
@@ -226,8 +226,8 @@ export default function CoursePlayerClient({ course, initialProgress }: CoursePl
       {/* Right: Modules Playlist Sidebar */}
       <div
         style={{
-          background: "rgba(17, 24, 39, 0.9)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          background: "var(--bg-surface)",
+          border: "1px solid var(--border-subtle)",
           borderRadius: 20,
           padding: "1.5rem",
         }}
@@ -235,7 +235,7 @@ export default function CoursePlayerClient({ course, initialProgress }: CoursePl
         {/* Progress Header */}
         <div style={{ marginBottom: "1.5rem" }}>
           <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.875rem", marginBottom: "0.5rem" }}>
-            <span style={{ fontWeight: 700, color: "#f9fafb" }}>Course Progress</span>
+            <span style={{ fontWeight: 700, color: "var(--text-primary)" }}>Course Progress</span>
             <span style={{ color: "#f5a623", fontWeight: 800 }}>{progress}%</span>
           </div>
           <div style={{ width: "100%", height: 8, background: "rgba(255, 255, 255, 0.08)", borderRadius: 9999, overflow: "hidden" }}>
@@ -243,7 +243,7 @@ export default function CoursePlayerClient({ course, initialProgress }: CoursePl
           </div>
         </div>
 
-        <h3 style={{ fontSize: "0.875rem", fontWeight: 700, color: "#64748b", textTransform: "uppercase", letterSpacing: "0.05em", margin: "0 0 1rem" }}>
+        <h3 style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.05em", margin: "0 0 1rem" }}>
           Modules ({completedModules.length}/{curriculum.length})
         </h3>
 
@@ -257,8 +257,8 @@ export default function CoursePlayerClient({ course, initialProgress }: CoursePl
                 key={idx}
                 onClick={() => setActiveModuleIndex(idx)}
                 style={{
-                  background: isActive ? "rgba(30, 111, 255, 0.15)" : "rgba(255, 255, 255, 0.03)",
-                  border: isActive ? "1px solid rgba(30, 111, 255, 0.4)" : "1px solid rgba(255, 255, 255, 0.06)",
+                  background: isActive ? "rgba(30, 111, 255, 0.15)" : "var(--bg-surface-subtle)",
+                  border: isActive ? "1px solid rgba(30, 111, 255, 0.4)" : "1px solid var(--border-subtle)",
                   borderRadius: 12,
                   padding: "1rem",
                   cursor: "pointer",
@@ -276,7 +276,7 @@ export default function CoursePlayerClient({ course, initialProgress }: CoursePl
                   style={{
                     background: "none",
                     border: "none",
-                    color: isCompleted ? "#10b981" : "#64748b",
+                    color: isCompleted ? "#10b981" : "var(--text-muted)",
                     cursor: "pointer",
                     padding: 0,
                     marginTop: 2,
@@ -286,10 +286,10 @@ export default function CoursePlayerClient({ course, initialProgress }: CoursePl
                 </button>
 
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: "0.6875rem", color: isCompleted ? "#10b981" : "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
+                  <div style={{ fontSize: "0.6875rem", color: isCompleted ? "#10b981" : "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>
                     {mod.module || `Module ${idx + 1}`} • {mod.duration}
                   </div>
-                  <div style={{ fontSize: "0.875rem", fontWeight: 700, color: isActive ? "#60a5fa" : "#f9fafb", marginTop: 2 }}>
+                  <div style={{ fontSize: "0.875rem", fontWeight: 700, color: isActive ? "#60a5fa" : "var(--text-primary)", marginTop: 2 }}>
                     {mod.title}
                   </div>
                 </div>

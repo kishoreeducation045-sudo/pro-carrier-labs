@@ -66,7 +66,7 @@ export default async function CourseLearnPage({
   }
 
   return (
-    <div style={{ minHeight: "100vh", background: "#0a0f1e", color: "#f9fafb" }}>
+    <div style={{ minHeight: "100vh", background: "var(--bg-page)", color: "var(--text-primary)" }}>
       <StudentNavbar studentName={studentName} studentId={studentId} role={profile?.role || "student"} />
 
       <main style={{ maxWidth: 1400, margin: "0 auto", padding: "1.5rem" }}>
@@ -77,7 +77,7 @@ export default async function CourseLearnPage({
               display: "inline-flex",
               alignItems: "center",
               gap: "0.375rem",
-              color: "#94a3b8",
+              color: "var(--text-secondary)",
               fontSize: "0.875rem",
               textDecoration: "none",
               marginBottom: "0.5rem",

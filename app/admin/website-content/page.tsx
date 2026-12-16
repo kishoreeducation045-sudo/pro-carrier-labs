@@ -22,7 +22,7 @@ export default async function WebsiteContentPage() {
   );
 
   return (
-    <Suspense fallback={<div style={{ padding: "2rem", color: "#94a3b8" }}>Loading Website Content...</div>}>
+    <Suspense fallback={<div style={{ padding: "2rem", color: "var(--text-secondary)" }}>Loading Website Content...</div>}>
       <WebsiteContentClient initialSettings={settingsMap} />
     </Suspense>
   );

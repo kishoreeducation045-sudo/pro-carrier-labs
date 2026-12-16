@@ -194,7 +194,7 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
               gap: "0.375rem",
               background: "rgba(148, 163, 184, 0.12)",
               border: "1px solid rgba(148, 163, 184, 0.25)",
-              color: "#cbd5e1",
+              color: "var(--text-secondary)",
               fontSize: "0.75rem",
               fontWeight: 600,
               padding: "0.25rem 0.625rem",
@@ -214,8 +214,8 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
         {/* Card 1: Total Users */}
         <div
           style={{
-            background: "rgba(17, 24, 39, 0.8)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            background: "var(--bg-surface)",
+            border: "1px solid var(--border-subtle)",
             borderRadius: 16,
             padding: "1.25rem 1.5rem",
             display: "flex",
@@ -239,10 +239,10 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
             <Users size={24} />
           </div>
           <div>
-            <span style={{ color: "#94a3b8", fontSize: "0.8125rem", fontWeight: 600, textTransform: "uppercase" }}>
+            <span style={{ color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, textTransform: "uppercase" }}>
               Total Logged-In Users
             </span>
-            <div style={{ fontSize: "1.75rem", fontWeight: 900, color: "#f9fafb", lineHeight: 1.2 }}>
+            <div style={{ fontSize: "1.75rem", fontWeight: 900, color: "var(--text-primary)", lineHeight: 1.2 }}>
               {totalCount}
             </div>
           </div>
@@ -251,8 +251,8 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
         {/* Card 2: Students */}
         <div
           style={{
-            background: "rgba(17, 24, 39, 0.8)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            background: "var(--bg-surface)",
+            border: "1px solid var(--border-subtle)",
             borderRadius: 16,
             padding: "1.25rem 1.5rem",
             display: "flex",
@@ -276,10 +276,10 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
             <GraduationCap size={24} />
           </div>
           <div>
-            <span style={{ color: "#94a3b8", fontSize: "0.8125rem", fontWeight: 600, textTransform: "uppercase" }}>
+            <span style={{ color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, textTransform: "uppercase" }}>
               Students / Learners
             </span>
-            <div style={{ fontSize: "1.75rem", fontWeight: 900, color: "#f9fafb", lineHeight: 1.2 }}>
+            <div style={{ fontSize: "1.75rem", fontWeight: 900, color: "var(--text-primary)", lineHeight: 1.2 }}>
               {studentCount}
             </div>
           </div>
@@ -288,8 +288,8 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
         {/* Card 3: Admins */}
         <div
           style={{
-            background: "rgba(17, 24, 39, 0.8)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            background: "var(--bg-surface)",
+            border: "1px solid var(--border-subtle)",
             borderRadius: 16,
             padding: "1.25rem 1.5rem",
             display: "flex",
@@ -313,10 +313,10 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
             <Shield size={24} />
           </div>
           <div>
-            <span style={{ color: "#94a3b8", fontSize: "0.8125rem", fontWeight: 600, textTransform: "uppercase" }}>
+            <span style={{ color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, textTransform: "uppercase" }}>
               Admins & Staff
             </span>
-            <div style={{ fontSize: "1.75rem", fontWeight: 900, color: "#f9fafb", lineHeight: 1.2 }}>
+            <div style={{ fontSize: "1.75rem", fontWeight: 900, color: "var(--text-primary)", lineHeight: 1.2 }}>
               {adminCount}
             </div>
           </div>
@@ -326,8 +326,8 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
       {/* Control Bar: Search, Filters, and Export */}
       <div
         style={{
-          background: "rgba(17, 24, 39, 0.85)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          background: "var(--bg-surface)",
+          border: "1px solid var(--border-subtle)",
           borderRadius: 16,
           padding: "1.25rem",
           display: "flex",
@@ -346,7 +346,7 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
               left: "1rem",
               top: "50%",
               transform: "translateY(-50%)",
-              color: "#64748b",
+              color: "var(--text-muted)",
             }}
           />
           <input
@@ -356,11 +356,11 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
             onChange={(e) => setSearch(e.target.value)}
             style={{
               width: "100%",
-              background: "rgba(255, 255, 255, 0.04)",
-              border: "1px solid rgba(255, 255, 255, 0.12)",
+              background: "var(--bg-surface-muted)",
+              border: "1px solid var(--border-default)",
               borderRadius: 10,
               padding: "0.625rem 1rem 0.625rem 2.75rem",
-              color: "#fff",
+              color: "var(--text-primary)",
               fontSize: "0.875rem",
               outline: "none",
             }}
@@ -373,10 +373,10 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
           <div
             style={{
               display: "flex",
-              background: "rgba(255, 255, 255, 0.05)",
+              background: "var(--bg-surface-muted)",
               padding: "0.25rem",
               borderRadius: 10,
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              border: "1px solid var(--border-subtle)",
             }}
           >
             <button
@@ -384,7 +384,7 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
               onClick={() => setRoleFilter("all")}
               style={{
                 background: roleFilter === "all" ? "#1e6fff" : "transparent",
-                color: roleFilter === "all" ? "#fff" : "#94a3b8",
+                color: roleFilter === "all" ? "#fff" : "var(--text-secondary)",
                 border: "none",
                 borderRadius: 7,
                 padding: "0.375rem 0.875rem",
@@ -401,7 +401,7 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
               onClick={() => setRoleFilter("student")}
               style={{
                 background: roleFilter === "student" ? "#1e6fff" : "transparent",
-                color: roleFilter === "student" ? "#fff" : "#94a3b8",
+                color: roleFilter === "student" ? "#fff" : "var(--text-secondary)",
                 border: "none",
                 borderRadius: 7,
                 padding: "0.375rem 0.875rem",
@@ -418,7 +418,7 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
               onClick={() => setRoleFilter("admin")}
               style={{
                 background: roleFilter === "admin" ? "#1e6fff" : "transparent",
-                color: roleFilter === "admin" ? "#fff" : "#94a3b8",
+                color: roleFilter === "admin" ? "#fff" : "var(--text-secondary)",
                 border: "none",
                 borderRadius: 7,
                 padding: "0.375rem 0.875rem",
@@ -441,7 +441,7 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
               alignItems: "center",
               gap: "0.5rem",
               background: "rgba(255, 255, 255, 0.06)",
-              border: "1px solid rgba(255, 255, 255, 0.12)",
+              border: "1px solid var(--border-default)",
               color: "#e2e8f0",
               fontSize: "0.8125rem",
               fontWeight: 600,
@@ -460,8 +460,8 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
       {/* Users Table */}
       <div
         style={{
-          background: "rgba(17, 24, 39, 0.85)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          background: "var(--bg-surface)",
+          border: "1px solid var(--border-subtle)",
           borderRadius: 20,
           overflow: "hidden",
         }}
@@ -472,8 +472,8 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
               <tr
                 style={{
                   background: "rgba(255, 255, 255, 0.02)",
-                  borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
-                  color: "#94a3b8",
+                  borderBottom: "1px solid var(--border-subtle)",
+                  color: "var(--text-secondary)",
                   fontSize: "0.75rem",
                   fontWeight: 700,
                   letterSpacing: "0.05em",
@@ -490,13 +490,13 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
             <tbody>
               {filteredUsers.length === 0 ? (
                 <tr>
-                  <td colSpan={5} style={{ padding: "4rem 1.5rem", textAlign: "center", color: "#64748b" }}>
+                  <td colSpan={5} style={{ padding: "4rem 1.5rem", textAlign: "center", color: "var(--text-muted)" }}>
                     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem" }}>
                       <Users size={36} color="#475569" />
-                      <p style={{ margin: "0.5rem 0 0", fontSize: "1rem", color: "#94a3b8", fontWeight: 600 }}>
+                      <p style={{ margin: "0.5rem 0 0", fontSize: "1rem", color: "var(--text-secondary)", fontWeight: 600 }}>
                         No users found
                       </p>
-                      <span style={{ fontSize: "0.8125rem", color: "#64748b" }}>
+                      <span style={{ fontSize: "0.8125rem", color: "var(--text-muted)" }}>
                         Try clearing or adjusting your search query.
                       </span>
                     </div>
@@ -509,7 +509,7 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
                     <tr
                       key={user.id}
                       style={{
-                        borderBottom: "1px solid rgba(255, 255, 255, 0.05)",
+                        borderBottom: "1px solid var(--border-subtle)",
                         background: idx % 2 === 0 ? "transparent" : "rgba(255, 255, 255, 0.01)",
                         transition: "background 0.15s ease",
                       }}
@@ -543,7 +543,7 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
                                 height: 38,
                                 borderRadius: 9999,
                                 background: "linear-gradient(135deg, #1e6fff, #7928ca)",
-                                color: "#fff",
+                                color: "#ffffff",
                                 fontWeight: 800,
                                 fontSize: "0.9375rem",
                                 display: "flex",
@@ -556,12 +556,12 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
                             </div>
                           )}
                           <div>
-                            <div style={{ fontWeight: 700, color: "#f9fafb", fontSize: "0.9375rem" }}>
+                            <div style={{ fontWeight: 700, color: "var(--text-primary)", fontSize: "0.9375rem" }}>
                               {user.fullName}
                             </div>
                             {user.studentId && (
-                              <div style={{ color: "#64748b", fontSize: "0.75rem", fontWeight: 500, marginTop: "2px" }}>
-                                ID: <span style={{ color: "#94a3b8", fontFamily: "monospace" }}>{user.studentId}</span>
+                              <div style={{ color: "var(--text-muted)", fontSize: "0.75rem", fontWeight: 500, marginTop: "2px" }}>
+                                ID: <span style={{ color: "var(--text-secondary)", fontFamily: "monospace" }}>{user.studentId}</span>
                               </div>
                             )}
                           </div>
@@ -571,7 +571,7 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
                       {/* Email Address */}
                       <td style={{ padding: "1rem 1.5rem" }}>
                         <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                          <span style={{ color: "#cbd5e1", fontSize: "0.875rem" }}>{user.email}</span>
+                          <span style={{ color: "var(--text-secondary)", fontSize: "0.875rem" }}>{user.email}</span>
                           <button
                             type="button"
                             onClick={() => handleCopyEmail(user.email)}
@@ -579,7 +579,7 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
                             style={{
                               background: copiedEmail === user.email ? "rgba(16, 185, 129, 0.2)" : "transparent",
                               border: "none",
-                              color: copiedEmail === user.email ? "#10b981" : "#64748b",
+                              color: copiedEmail === user.email ? "#10b981" : "var(--text-muted)",
                               padding: "0.25rem",
                               borderRadius: 4,
                               cursor: "pointer",
@@ -622,9 +622,9 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
                       </td>
 
                       {/* Registered Date */}
-                      <td style={{ padding: "1rem 1.5rem", color: "#94a3b8", fontSize: "0.8125rem" }}>
+                      <td style={{ padding: "1rem 1.5rem", color: "var(--text-secondary)", fontSize: "0.8125rem" }}>
                         <div style={{ display: "flex", alignItems: "center", gap: "0.375rem" }}>
-                          <Calendar size={13} color="#64748b" />
+                          <Calendar size={13} color="var(--text-muted)" />
                           <span>{formatDate(user.createdAt)}</span>
                         </div>
                       </td>
@@ -640,12 +640,12 @@ export default function UsersTableClient({ initialUsers }: UsersTableClientProps
         <div
           style={{
             padding: "1rem 1.5rem",
-            borderTop: "1px solid rgba(255, 255, 255, 0.06)",
+            borderTop: "1px solid var(--border-subtle)",
             background: "rgba(255, 255, 255, 0.01)",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            color: "#64748b",
+            color: "var(--text-muted)",
             fontSize: "0.8125rem",
           }}
         >

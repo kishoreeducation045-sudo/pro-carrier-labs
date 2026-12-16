@@ -36,7 +36,7 @@ export default async function MyCoursesPage() {
     .order("enrolled_at", { ascending: false });
 
   return (
-    <div style={{ minHeight: "100vh", background: "#0a0f1e", color: "#f9fafb" }}>
+    <div style={{ minHeight: "100vh", background: "var(--bg-page)", color: "var(--text-primary)" }}>
       <StudentNavbar studentName={studentName} studentId={studentId} role={profile?.role || "student"} />
 
       <main style={{ maxWidth: 1280, margin: "0 auto", padding: "3rem 1.5rem" }}>
@@ -44,7 +44,7 @@ export default async function MyCoursesPage() {
           <h1 style={{ fontSize: "2rem", fontWeight: 900, margin: "0 0 0.5rem", letterSpacing: "-0.02em" }}>
             My Courses & Certifications
           </h1>
-          <p style={{ color: "#94a3b8", fontSize: "1rem", margin: 0 }}>
+          <p style={{ color: "var(--text-secondary)", fontSize: "1rem", margin: 0 }}>
             Continue learning, watch recorded modules, and complete quizzes to earn certificates.
           </p>
         </div>
@@ -52,7 +52,7 @@ export default async function MyCoursesPage() {
         {(!enrollments || enrollments.length === 0) ? (
           <div
             style={{
-              background: "rgba(17, 24, 39, 0.6)",
+              background: "var(--bg-surface)",
               border: "1px dashed rgba(255, 255, 255, 0.12)",
               borderRadius: 20,
               padding: "4rem 2rem",
@@ -61,14 +61,14 @@ export default async function MyCoursesPage() {
           >
             <div style={{ fontSize: "3.5rem", marginBottom: "1rem" }}>📚</div>
             <h2 style={{ fontSize: "1.5rem", fontWeight: 800, margin: "0 0 0.5rem" }}>No active courses found</h2>
-            <p style={{ color: "#94a3b8", maxWidth: 450, margin: "0 auto 1.5rem", fontSize: "0.95rem" }}>
+            <p style={{ color: "var(--text-secondary)", maxWidth: 450, margin: "0 auto 1.5rem", fontSize: "0.95rem" }}>
               Unlock practical AI and career skills today with our verified masterclasses.
             </p>
             <Link
               href="/courses"
               style={{
                 background: "#1e6fff",
-                color: "#fff",
+                color: "#ffffff",
                 padding: "0.875rem 2rem",
                 borderRadius: 12,
                 fontWeight: 700,
@@ -90,8 +90,8 @@ export default async function MyCoursesPage() {
                 <div
                   key={item.id}
                   style={{
-                    background: "rgba(17, 24, 39, 0.9)",
-                    border: "1px solid rgba(255, 255, 255, 0.08)",
+                    background: "var(--bg-surface)",
+                    border: "1px solid var(--border-subtle)",
                     borderRadius: 20,
                     overflow: "hidden",
                     display: "flex",
@@ -102,7 +102,7 @@ export default async function MyCoursesPage() {
                     style={{
                       background: "linear-gradient(135deg, rgba(30, 111, 255, 0.2), rgba(245, 166, 35, 0.1))",
                       padding: "2rem",
-                      borderBottom: "1px solid rgba(255, 255, 255, 0.06)",
+                      borderBottom: "1px solid var(--border-subtle)",
                     }}
                   >
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
@@ -118,15 +118,15 @@ export default async function MyCoursesPage() {
                       >
                         {isCompleted ? "✓ Completed" : "In Progress"}
                       </span>
-                      <span style={{ fontSize: "0.8125rem", color: "#94a3b8", display: "flex", alignItems: "center", gap: "0.375rem" }}>
+                      <span style={{ fontSize: "0.8125rem", color: "var(--text-secondary)", display: "flex", alignItems: "center", gap: "0.375rem" }}>
                         <Clock size={14} /> {course?.course_duration_hours || 3}h
                       </span>
                     </div>
 
-                    <h3 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0 0 0.5rem", color: "#f9fafb" }}>
+                    <h3 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0 0 0.5rem", color: "var(--text-primary)" }}>
                       {course?.title || "AI Masterclass"}
                     </h3>
-                    <p style={{ fontSize: "0.875rem", color: "#94a3b8", margin: 0, lineHeight: 1.5 }}>
+                    <p style={{ fontSize: "0.875rem", color: "var(--text-secondary)", margin: 0, lineHeight: 1.5 }}>
                       {course?.headline || course?.description?.slice(0, 100)}
                     </p>
                   </div>
@@ -134,7 +134,7 @@ export default async function MyCoursesPage() {
                   <div style={{ padding: "1.75rem", flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
                     <div style={{ marginBottom: "1.5rem" }}>
                       <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.8125rem", marginBottom: "0.5rem" }}>
-                        <span style={{ color: "#94a3b8" }}>Progress</span>
+                        <span style={{ color: "var(--text-secondary)" }}>Progress</span>
                         <span style={{ color: "#f5a623", fontWeight: 700 }}>{progress}%</span>
                       </div>
                       <div style={{ width: "100%", height: 8, background: "rgba(255, 255, 255, 0.08)", borderRadius: 9999, overflow: "hidden" }}>
@@ -148,7 +148,7 @@ export default async function MyCoursesPage() {
                         style={{
                           flex: 1,
                           background: "#1e6fff",
-                          color: "#fff",
+                          color: "#ffffff",
                           padding: "0.875rem",
                           borderRadius: 10,
                           fontWeight: 700,

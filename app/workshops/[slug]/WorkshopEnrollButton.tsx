@@ -63,19 +63,19 @@ export default function WorkshopEnrollButton({
         disabled={loading}
         style={{
           width: "100%",
-          background: "linear-gradient(135deg, #1e6fff, #1658d4)",
+          background: "var(--accent-blue)",
           color: "#ffffff",
           fontWeight: 800,
           fontSize: "1.0625rem",
           padding: "1.125rem",
-          borderRadius: 14,
+          borderRadius: 12,
           border: "none",
           cursor: loading ? "not-allowed" : "pointer",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           gap: "0.625rem",
-          boxShadow: "0 0 30px rgba(30, 111, 255, 0.4)",
+          boxShadow: "var(--shadow-sm)",
           transition: "all 0.2s",
         }}
       >
@@ -96,8 +96,9 @@ export default function WorkshopEnrollButton({
           style={{
             position: "fixed",
             inset: 0,
-            background: "rgba(10, 15, 30, 0.85)",
+            background: "var(--bg-overlay)",
             backdropFilter: "blur(8px)",
+            WebkitBackdropFilter: "blur(8px)",
             zIndex: 100,
             display: "flex",
             alignItems: "center",
@@ -108,13 +109,13 @@ export default function WorkshopEnrollButton({
         >
           <div
             style={{
-              background: "#111827",
-              border: "1px solid rgba(255, 255, 255, 0.12)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-subtle)",
               borderRadius: 20,
               maxWidth: 480,
               width: "100%",
               padding: "2rem",
-              boxShadow: "0 25px 50px rgba(0,0,0,0.6)",
+              boxShadow: "var(--shadow-lg)",
               position: "relative",
             }}
             onClick={(e) => e.stopPropagation()}
@@ -123,8 +124,8 @@ export default function WorkshopEnrollButton({
               <div>
                 <span
                   style={{
-                    background: "rgba(30,111,255,0.15)",
-                    color: "#60a5fa",
+                    background: "var(--accent-blue-soft)",
+                    color: "var(--accent-blue-text)",
                     fontSize: "0.75rem",
                     fontWeight: 700,
                     padding: "0.2rem 0.5rem",
@@ -135,25 +136,25 @@ export default function WorkshopEnrollButton({
                 >
                   Direct Registration
                 </span>
-                <h3 style={{ fontSize: "1.25rem", fontWeight: 800, color: "#f9fafb", margin: 0 }}>
+                <h3 style={{ fontSize: "1.25rem", fontWeight: 800, color: "var(--text-primary)", margin: 0 }}>
                   Enter Your Details to Join
                 </h3>
               </div>
               <button
                 onClick={() => setShowModal(false)}
-                style={{ background: "none", border: "none", color: "#94a3b8", cursor: "pointer" }}
+                style={{ background: "none", border: "none", color: "var(--text-secondary)", cursor: "pointer" }}
               >
                 <X size={20} />
               </button>
             </div>
 
-            <p style={{ color: "#94a3b8", fontSize: "0.875rem", margin: "0 0 1.25rem", lineHeight: 1.5 }}>
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: "0 0 1.25rem", lineHeight: 1.5 }}>
               Your details are used to issue your verified <strong>Student ID</strong>, grant <strong>WhatsApp Workshop Access</strong>, and send the live session link.
             </p>
 
             <form onSubmit={handleProceedToPayment} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
               <div>
-                <label style={{ display: "block", color: "#cbd5e1", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
+                <label style={{ display: "block", color: "var(--text-primary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
                   Your Full Name *
                 </label>
                 <input
@@ -162,20 +163,12 @@ export default function WorkshopEnrollButton({
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="e.g. Rahul Sharma"
-                  style={{
-                    width: "100%",
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid rgba(255,255,255,0.12)",
-                    borderRadius: 10,
-                    padding: "0.75rem 1rem",
-                    color: "#fff",
-                    fontSize: "0.9375rem",
-                  }}
+                  className="input-field"
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", color: "#cbd5e1", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
+                <label style={{ display: "block", color: "var(--text-primary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
                   Email Address * (For Calendar & Zoom Invite)
                 </label>
                 <input
@@ -184,20 +177,12 @@ export default function WorkshopEnrollButton({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="e.g. rahul@example.com"
-                  style={{
-                    width: "100%",
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid rgba(255,255,255,0.12)",
-                    borderRadius: 10,
-                    padding: "0.75rem 1rem",
-                    color: "#fff",
-                    fontSize: "0.9375rem",
-                  }}
+                  className="input-field"
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", color: "#cbd5e1", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
+                <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
                   WhatsApp / Contact Number *
                 </label>
                 <input
@@ -208,18 +193,18 @@ export default function WorkshopEnrollButton({
                   placeholder="e.g. 9876543210"
                   style={{
                     width: "100%",
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid rgba(255,255,255,0.12)",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
                     borderRadius: 10,
                     padding: "0.75rem 1rem",
-                    color: "#fff",
+                    color: "var(--text-primary)",
                     fontSize: "0.9375rem",
                   }}
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", color: "#cbd5e1", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
+                <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
                   City *
                 </label>
                 <input
@@ -230,11 +215,11 @@ export default function WorkshopEnrollButton({
                   placeholder="e.g. Bengaluru / Mumbai / Delhi"
                   style={{
                     width: "100%",
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid rgba(255,255,255,0.12)",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
                     borderRadius: 10,
                     padding: "0.75rem 1rem",
-                    color: "#fff",
+                    color: "var(--text-primary)",
                     fontSize: "0.9375rem",
                   }}
                 />
@@ -282,7 +267,7 @@ export default function WorkshopEnrollButton({
                 {loading ? "Processing..." : `Proceed to Pay ₹${price}`}
               </button>
 
-              <p style={{ textAlign: "center", color: "#64748b", fontSize: "0.75rem", margin: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.375rem" }}>
+              <p style={{ textAlign: "center", color: "var(--text-muted)", fontSize: "0.75rem", margin: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.375rem" }}>
                 <Shield size={12} /> 100% Secure Checkout via Razorpay · UPI, Cards, Netbanking
               </p>
             </form>

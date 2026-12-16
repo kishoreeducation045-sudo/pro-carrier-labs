@@ -145,7 +145,7 @@ export default function CourseCatalog({ courses = DEFAULT_COURSES }: CourseCatal
       className="course-catalog-section"
       style={{
         padding: "5rem 1.5rem",
-        background: "linear-gradient(180deg, #0a0f1e 0%, #0d1526 100%)",
+        background: "var(--bg-page-alt)",
         position: "relative",
       }}
     >
@@ -165,9 +165,9 @@ export default function CourseCatalog({ courses = DEFAULT_COURSES }: CourseCatal
             <span
               style={{
                 display: "inline-block",
-                background: "rgba(30,111,255,0.1)",
-                border: "1px solid rgba(30,111,255,0.25)",
-                color: "#60a5fa",
+                background: "var(--accent-blue-soft)",
+                border: "1px solid var(--accent-blue-border)",
+                color: "var(--accent-blue-text)",
                 fontSize: "0.8125rem",
                 fontWeight: 700,
                 padding: "0.375rem 1rem",
@@ -183,14 +183,14 @@ export default function CourseCatalog({ courses = DEFAULT_COURSES }: CourseCatal
               style={{
                 fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)",
                 fontWeight: 800,
-                color: "#f9fafb",
+                color: "var(--text-primary)",
                 margin: "0 0 0.75rem",
                 letterSpacing: "-0.02em",
               }}
             >
               Learn. Grow. Earn.
             </h2>
-            <p style={{ color: "#94a3b8", fontSize: "1.0625rem", margin: 0 }}>
+            <p style={{ color: "var(--text-secondary)", fontSize: "1.0625rem", margin: 0 }}>
               Expert-led workshops designed for working professionals in India
             </p>
           </div>
@@ -278,32 +278,33 @@ export default function CourseCatalog({ courses = DEFAULT_COURSES }: CourseCatal
             >
               <div
                 style={{
-                  background: "rgba(17,24,39,0.9)",
-                  border: "1px solid rgba(255,255,255,0.06)",
+                  background: "var(--bg-surface)",
+                  border: "1px solid var(--border-subtle)",
                   borderRadius: 20,
                   overflow: "hidden",
                   height: "100%",
                   display: "flex",
                   flexDirection: "column",
+                  boxShadow: "var(--shadow-sm)",
                   transition: "all 0.25s ease",
                   cursor: "pointer",
                 }}
                 onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(30,111,255,0.35)";
-                  (e.currentTarget as HTMLElement).style.transform = "translateY(-6px)";
-                  (e.currentTarget as HTMLElement).style.boxShadow = "0 20px 48px rgba(30,111,255,0.15)";
+                  (e.currentTarget as HTMLElement).style.borderColor = "var(--accent-blue-border)";
+                  (e.currentTarget as HTMLElement).style.transform = "translateY(-4px)";
+                  (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-md)";
                 }}
                 onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.06)";
+                  (e.currentTarget as HTMLElement).style.borderColor = "var(--border-subtle)";
                   (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
-                  (e.currentTarget as HTMLElement).style.boxShadow = "none";
+                  (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-sm)";
                 }}
               >
                 {/* Card header */}
                 <div
                   style={{
-                    background: "linear-gradient(135deg, rgba(30,111,255,0.12), rgba(245,166,35,0.06))",
-                    borderBottom: "1px solid rgba(255,255,255,0.04)",
+                    background: "var(--bg-surface-subtle)",
+                    borderBottom: "1px solid var(--border-subtle)",
                     padding: "1.5rem",
                     position: "relative",
                   }}
@@ -350,7 +351,7 @@ export default function CourseCatalog({ courses = DEFAULT_COURSES }: CourseCatal
                     style={{
                       fontSize: "1.0625rem",
                       fontWeight: 700,
-                      color: "#f9fafb",
+                      color: "var(--text-primary)",
                       margin: 0,
                       lineHeight: 1.4,
                       minHeight: "2.8rem",
@@ -368,7 +369,7 @@ export default function CourseCatalog({ courses = DEFAULT_COURSES }: CourseCatal
                 <div style={{ padding: "1.375rem", flex: 1, display: "flex", flexDirection: "column", gap: "0.875rem" }}>
                   <p
                     style={{
-                      color: "#94a3b8",
+                      color: "var(--text-secondary)",
                       fontSize: "0.875rem",
                       margin: 0,
                       lineHeight: 1.5,
@@ -384,11 +385,11 @@ export default function CourseCatalog({ courses = DEFAULT_COURSES }: CourseCatal
 
                   {/* Meta */}
                   <div style={{ display: "flex", gap: "0.875rem", flexWrap: "wrap" }}>
-                    <span style={{ display: "flex", alignItems: "center", gap: "0.375rem", color: "#64748b", fontSize: "0.8125rem" }}>
+                    <span style={{ display: "flex", alignItems: "center", gap: "0.375rem", color: "var(--text-muted)", fontSize: "0.8125rem" }}>
                       <Clock size={13} />
                       {course.course_duration_hours}h
                     </span>
-                    <span style={{ display: "flex", alignItems: "center", gap: "0.375rem", color: "#64748b", fontSize: "0.8125rem" }}>
+                    <span style={{ display: "flex", alignItems: "center", gap: "0.375rem", color: "var(--text-muted)", fontSize: "0.8125rem" }}>
                       <Users size={13} />
                       {(course.enrollment_count ?? 1200).toLocaleString("en-IN")}+
                     </span>
@@ -398,7 +399,7 @@ export default function CourseCatalog({ courses = DEFAULT_COURSES }: CourseCatal
                         alignItems: "center",
                         gap: "0.375rem",
                         fontSize: "0.8125rem",
-                        color: DIFFICULTY_COLOR[course.difficulty_level?.toLowerCase()] ?? "#10b981",
+                        color: DIFFICULTY_COLOR[course.difficulty_level?.toLowerCase()] ?? "var(--accent-green)",
                         textTransform: "capitalize",
                       }}
                     >
@@ -408,13 +409,13 @@ export default function CourseCatalog({ courses = DEFAULT_COURSES }: CourseCatal
                   </div>
 
                   {/* Price & CTA */}
-                  <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: "0.875rem", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                  <div style={{ borderTop: "1px solid var(--border-subtle)", paddingTop: "0.875rem", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                     <div>
-                      <span style={{ fontSize: "1.25rem", fontWeight: 800, color: "#f9fafb" }}>
+                      <span style={{ fontSize: "1.25rem", fontWeight: 800, color: "var(--text-primary)" }}>
                         ₹{Number(course.price_inr).toLocaleString("en-IN")}
                       </span>
                       {course.original_price && (
-                        <span style={{ fontSize: "0.8125rem", color: "#64748b", textDecoration: "line-through", marginLeft: "0.5rem" }}>
+                        <span style={{ fontSize: "0.8125rem", color: "var(--text-muted)", textDecoration: "line-through", marginLeft: "0.5rem" }}>
                           ₹{Number(course.original_price).toLocaleString("en-IN")}
                         </span>
                       )}
@@ -424,7 +425,7 @@ export default function CourseCatalog({ courses = DEFAULT_COURSES }: CourseCatal
                         display: "flex",
                         alignItems: "center",
                         gap: "0.375rem",
-                        color: "#1e6fff",
+                        color: "var(--accent-blue)",
                         fontWeight: 600,
                         fontSize: "0.875rem",
                       }}

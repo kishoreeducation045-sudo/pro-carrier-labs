@@ -50,7 +50,7 @@ export default function PainPoints({
       className="pain-points-section"
       style={{
         padding: "5rem 1.5rem",
-        background: "linear-gradient(180deg, #0a0f1e 0%, #0d1526 100%)",
+        background: "var(--bg-page-alt)",
       }}
     >
       <div style={{ maxWidth: 900, margin: "0 auto" }}>
@@ -58,9 +58,9 @@ export default function PainPoints({
           <span
             style={{
               display: "inline-block",
-              background: "rgba(30,111,255,0.1)",
-              border: "1px solid rgba(30,111,255,0.25)",
-              color: "#60a5fa",
+              background: "var(--accent-blue-soft)",
+              border: "1px solid var(--accent-blue-border)",
+              color: "var(--accent-blue-text)",
               fontSize: "0.8125rem",
               fontWeight: 700,
               padding: "0.375rem 1rem",
@@ -76,14 +76,14 @@ export default function PainPoints({
             style={{
               fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)",
               fontWeight: 800,
-              color: "#f9fafb",
+              color: "var(--text-primary)",
               margin: "0 0 0.75rem",
               letterSpacing: "-0.02em",
             }}
           >
             {displayTitle}
           </h2>
-          <p style={{ color: "#94a3b8", margin: 0 }}>
+          <p style={{ color: "var(--text-secondary)", margin: 0 }}>
             {selected.size > 0
               ? `You selected ${selected.size} — this masterclass solves all of them.`
               : displaySubtitle}
@@ -112,12 +112,13 @@ export default function PainPoints({
                   gap: "0.5rem",
                   padding: "0.75rem 1.25rem",
                   borderRadius: 9999,
-                  border: `1px solid ${isSelected ? "#1e6fff" : "rgba(255,255,255,0.1)"}`,
-                  background: isSelected ? "rgba(30,111,255,0.15)" : "rgba(17,24,39,0.6)",
-                  color: isSelected ? "#60a5fa" : "#94a3b8",
-                  fontWeight: isSelected ? 600 : 400,
+                  border: `1px solid ${isSelected ? "var(--accent-blue)" : "var(--border-subtle)"}`,
+                  background: isSelected ? "var(--accent-blue-soft)" : "var(--bg-surface)",
+                  color: isSelected ? "var(--accent-blue-text)" : "var(--text-secondary)",
+                  fontWeight: isSelected ? 600 : 500,
                   fontSize: "0.9375rem",
                   cursor: "pointer",
+                  boxShadow: "var(--shadow-sm)",
                   transition: "all 0.2s ease",
                   textAlign: "left",
                   maxWidth: "100%",
@@ -125,7 +126,7 @@ export default function PainPoints({
                   whiteSpace: "normal",
                 }}
               >
-                {isSelected && <CheckCircle2 size={16} color="#1e6fff" />}
+                {isSelected && <CheckCircle2 size={16} color="var(--accent-blue)" />}
                 {point}
               </button>
             );
@@ -136,17 +137,18 @@ export default function PainPoints({
           <div
             style={{
               textAlign: "center",
-              background: "rgba(30,111,255,0.08)",
-              border: "1px solid rgba(30,111,255,0.2)",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--accent-blue-border)",
+              boxShadow: "var(--shadow-md)",
               borderRadius: 16,
               padding: "1.5rem",
               animation: "fade-up 0.4s ease",
             }}
           >
-            <p style={{ color: "#f9fafb", fontWeight: 700, fontSize: "1.125rem", margin: "0 0 0.5rem" }}>
+            <p style={{ color: "var(--text-primary)", fontWeight: 700, fontSize: "1.125rem", margin: "0 0 0.5rem" }}>
               🎯 This masterclass was built for you!
             </p>
-            <p style={{ color: "#94a3b8", margin: "0 0 1rem" }}>
+            <p style={{ color: "var(--text-secondary)", margin: "0 0 1rem" }}>
               Neeraj addresses every single one of these in 3 hours.
             </p>
             <Link
