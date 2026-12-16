@@ -21,11 +21,12 @@ export default function MarqueeTicker({ items = DEFAULT_ITEMS }: MarqueeTickerPr
   return (
     <div
       style={{
-        background: "linear-gradient(90deg, #1e6fff, #1658d4)",
+        background: "linear-gradient(90deg, #ffc609 0%, #ffda48 50%, #ffc609 100%)",
         overflow: "hidden",
-        padding: "0.45rem 0",
+        padding: "0.45rem 0 0.55rem",
         position: "relative",
-        borderBottom: "1px solid rgba(255,255,255,0.12)",
+        borderTop: "1px solid #10100f",
+        borderBottom: "2px solid #10100f",
       }}
       className="marquee-container"
     >
@@ -44,22 +45,35 @@ export default function MarqueeTicker({ items = DEFAULT_ITEMS }: MarqueeTickerPr
               alignItems: "center",
               whiteSpace: "nowrap",
               fontSize: "0.8125rem",
-              fontWeight: 600,
-              color: "#ffffff",
+              fontWeight: 800,
+              letterSpacing: "0.02em",
+              color: "#10100f",
               padding: "0 1.75rem",
               gap: "0.5rem",
             }}
             className="marquee-item"
           >
             {item}
-            <span style={{ color: "rgba(255,255,255,0.4)", marginLeft: "1.25rem" }}>•</span>
+            <span style={{ color: "rgba(16, 16, 15, 0.5)", marginLeft: "1.25rem", fontWeight: 900 }}>•</span>
           </span>
         ))}
       </div>
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: "4px",
+          background:
+            "repeating-linear-gradient(-45deg, #10100f 0px, #10100f 6px, #ffc609 6px, #ffc609 12px)",
+        }}
+      />
       <style jsx>{`
         @media (max-width: 640px) {
           .marquee-container {
-            padding: 0.35rem 0 !important;
+            padding: 0.35rem 0 0.45rem !important;
           }
           .marquee-item {
             font-size: 0.75rem !important;
