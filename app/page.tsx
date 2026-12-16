@@ -11,6 +11,7 @@ import FAQSection from "@/components/marketing/FAQSection";
 import Footer from "@/components/marketing/Footer";
 import FloatingCTA from "@/components/marketing/FloatingCTA";
 import LaunchOfferPopup from "@/components/marketing/LaunchOfferPopup";
+import LuckyWinnerPopup from "@/components/marketing/LuckyWinnerPopup";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -199,6 +200,9 @@ export default async function HomePage() {
 
       {/* Launch Offer Popup */}
       <LaunchOfferPopup />
+
+      {/* Lucky Winner Side Popup (slides in after 1st page) */}
+      <LuckyWinnerPopup />
     </main>
   );
 }
