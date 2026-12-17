@@ -123,6 +123,7 @@ export async function POST(request: NextRequest) {
     revalidatePath("/", "layout");
     revalidatePath("/");
     revalidatePath("/workshops");
+    revalidatePath("/workshops/[slug]", "page");
     revalidatePath("/admin/courses");
 
     return NextResponse.json({ success: true, course: result });
@@ -189,6 +190,7 @@ export async function DELETE(request: NextRequest) {
     revalidatePath("/", "layout");
     revalidatePath("/");
     revalidatePath("/workshops");
+    revalidatePath("/workshops/[slug]", "page");
     revalidatePath("/admin/courses");
 
     return NextResponse.json({ success: true, message: "Course deleted successfully" });

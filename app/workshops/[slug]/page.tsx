@@ -1,12 +1,11 @@
 import { notFound } from "next/navigation";
 import Navbar from "@/components/marketing/Navbar";
 import Footer from "@/components/marketing/Footer";
-import { createAdminClient } from "@/lib/supabase/server";
+import { createPublicAdminClient } from "@/lib/supabase/server";
 import WorkshopEnrollButton from "./WorkshopEnrollButton";
 import { Clock, CheckCircle2, Shield, Users, Award } from "lucide-react";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export const revalidate = 60;
 
 interface CurriculumModule {
   title?: string;
@@ -39,7 +38,7 @@ export default async function WorkshopDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const adminSupabase = await createAdminClient();
+  const adminSupabase = createPublicAdminClient();
 
   const { data: workshop } = await adminSupabase
     .from("courses")

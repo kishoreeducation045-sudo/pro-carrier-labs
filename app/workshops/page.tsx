@@ -1,11 +1,10 @@
 import Link from "next/link";
 import Navbar from "@/components/marketing/Navbar";
 import Footer from "@/components/marketing/Footer";
-import { createAdminClient } from "@/lib/supabase/server";
+import { createPublicAdminClient } from "@/lib/supabase/server";
 import { Clock, ArrowRight, CheckCircle2 } from "lucide-react";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export const revalidate = 60;
 
 interface WorkshopItem {
   id: string;
@@ -22,7 +21,7 @@ interface WorkshopItem {
 }
 
 export default async function WorkshopsCatalogPage() {
-  const adminSupabase = await createAdminClient();
+  const adminSupabase = createPublicAdminClient();
 
   const { data: rawWorkshops } = await adminSupabase
     .from("courses")

@@ -1,4 +1,4 @@
-import { createClient, createAdminClient } from "@/lib/supabase/server";
+import { createPublicAdminClient } from "@/lib/supabase/server";
 import Navbar from "@/components/marketing/Navbar";
 import HeroSection from "@/components/marketing/HeroSection";
 import FeaturedCohort from "@/components/marketing/FeaturedCohort";
@@ -13,14 +13,11 @@ import FloatingCTA from "@/components/marketing/FloatingCTA";
 import LaunchOfferPopup from "@/components/marketing/LaunchOfferPopup";
 import LuckyWinnerPopup from "@/components/marketing/LuckyWinnerPopup";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export const revalidate = 60;
 
 async function getHomeData() {
   try {
-    const supabase = process.env.SUPABASE_SERVICE_ROLE_KEY
-      ? await createAdminClient()
-      : await createClient();
+    const supabase = createPublicAdminClient();
 
     // Cohort settings (featured live session)
     const { data: cohort } = await supabase
