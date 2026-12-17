@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2, Zap, Shield, MessageSquare, X } from "lucide-react";
 import { initiateCourseCheckout } from "@/lib/checkout";
+import { createClient } from "@/lib/supabase/client";
 
 interface WorkshopEnrollButtonProps {
   workshopId: string;
@@ -15,8 +17,10 @@ export default function WorkshopEnrollButton({
   workshopTitle,
   price,
 }: WorkshopEnrollButtonProps) {
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [showModal, setShowModal] = useState(false);
+  const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
 
   // Registration Fields
   const [fullName, setFullName] = useState("");
@@ -24,7 +28,48 @@ export default function WorkshopEnrollButton({
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("");
 
-  const handleStartCheckout = () => {
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth.getUser().then(({ data }) => {
+      if (data.user?.email) {
+        const userEmail = data.user.email.toLowerCase();
+        setSignedInEmail(userEmail);
+        setEmail(userEmail);
+        const metaName = data.user.user_metadata?.full_name || data.user.user_metadata?.name;
+        if (metaName) setFullName((prev) => prev || String(metaName));
+      } else {
+        const match = document.cookie.match(/pcl_dev_auth=([^;]+)/);
+        if (match) {
+          try {
+            const dev = JSON.parse(decodeURIComponent(match[1]));
+            if (dev?.email) {
+              setSignedInEmail(String(dev.email).toLowerCase());
+              setEmail(String(dev.email).toLowerCase());
+              if (dev.full_name) setFullName((prev) => prev || String(dev.full_name));
+            }
+          } catch {}
+        }
+      }
+    });
+  }, []);
+
+  const handleStartCheckout = async () => {
+    if (!signedInEmail) {
+      // Double-check session before redirecting
+      const supabase = createClient();
+      const { data } = await supabase.auth.getUser();
+      if (data.user?.email) {
+        const userEmail = data.user.email.toLowerCase();
+        setSignedInEmail(userEmail);
+        setEmail(userEmail);
+        setShowModal(true);
+        return;
+      }
+      const nextUrl = typeof window !== "undefined" ? window.location.pathname : "/workshops";
+      router.push(`/login?next=${encodeURIComponent(nextUrl)}`);
+      return;
+    }
+    setEmail(signedInEmail);
     setShowModal(true);
   };
 
@@ -169,16 +214,25 @@ export default function WorkshopEnrollButton({
 
               <div>
                 <label style={{ display: "block", color: "var(--text-primary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
-                  Email Address * (For Calendar & Zoom Invite)
+                  Email Address * (Signed-in Account)
                 </label>
                 <input
                   type="email"
                   required
+                  readOnly={Boolean(signedInEmail)}
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => {
+                    if (!signedInEmail) setEmail(e.target.value);
+                  }}
                   placeholder="e.g. rahul@example.com"
                   className="input-field"
+                  style={signedInEmail ? { opacity: 0.85, cursor: "not-allowed" } : undefined}
                 />
+                {signedInEmail && (
+                  <p style={{ margin: "0.25rem 0 0", fontSize: "0.75rem", color: "var(--text-muted)" }}>
+                    Confirmation &amp; WhatsApp link will be sent to this signed-in email.
+                  </p>
+                )}
               </div>
 
               <div>

@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { painPoints, bonuses, instructor, faq } = body;
+    const { painPoints, bonuses, instructor, faq, emailDraft } = body;
 
     const upsertRows: Array<{ key: string; value: string; label: string; updated_by: string; updated_at: string }> = [];
     const now = new Date().toISOString();
@@ -239,6 +239,36 @@ export async function POST(request: NextRequest) {
           key: "faq_items",
           value: JSON.stringify(faq.items),
           label: "FAQ question and answer items",
+          updated_by: user.id,
+          updated_at: now,
+        });
+      }
+    }
+
+    if (emailDraft) {
+      if (emailDraft.whatsappLink !== undefined) {
+        upsertRows.push({
+          key: "enrollment_whatsapp_link",
+          value: String(emailDraft.whatsappLink),
+          label: "Enrollment WhatsApp community link",
+          updated_by: user.id,
+          updated_at: now,
+        });
+      }
+      if (emailDraft.subject !== undefined) {
+        upsertRows.push({
+          key: "enrollment_email_subject",
+          value: String(emailDraft.subject),
+          label: "Enrollment email draft subject",
+          updated_by: user.id,
+          updated_at: now,
+        });
+      }
+      if (emailDraft.body !== undefined) {
+        upsertRows.push({
+          key: "enrollment_email_body",
+          value: String(emailDraft.body),
+          label: "Enrollment email draft body",
           updated_by: user.id,
           updated_at: now,
         });

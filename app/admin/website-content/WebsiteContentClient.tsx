@@ -22,7 +22,12 @@ import {
   UserCheck,
   MessageSquare,
   Sliders,
+  Mail,
 } from "lucide-react";
+import EmailDraftTab, {
+  DEFAULT_EMAIL_SUBJECT,
+  DEFAULT_EMAIL_BODY,
+} from "./EmailDraftTab";
 import InstructorTab, {
   InstructorStat,
   DEFAULT_INSTRUCTOR_CREDENTIALS,
@@ -86,21 +91,27 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
   const router = useRouter();
   const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState<
-    "pain_points" | "bonuses" | "instructor" | "faq" | "site_settings"
-  >("pain_points");
-
-  useEffect(() => {
+    "pain_points" | "bonuses" | "instructor" | "faq" | "email_draft" | "site_settings"
+  >(() => {
     const tabParam = searchParams.get("tab");
-    if (tabParam === "site-settings" || tabParam === "site_settings") {
-      setActiveTab("site_settings");
-    } else if (tabParam === "instructor") {
-      setActiveTab("instructor");
-    } else if (tabParam === "faq") {
-      setActiveTab("faq");
-    } else if (tabParam === "bonuses") {
-      setActiveTab("bonuses");
-    }
-  }, [searchParams]);
+    if (tabParam === "site-settings" || tabParam === "site_settings") return "site_settings";
+    if (tabParam === "email-draft" || tabParam === "email_draft") return "email_draft";
+    if (tabParam === "instructor") return "instructor";
+    if (tabParam === "faq") return "faq";
+    if (tabParam === "bonuses") return "bonuses";
+    return "pain_points";
+  });
+
+  // --- Email Draft & WhatsApp State ---
+  const [whatsappLink, setWhatsappLink] = useState(
+    initialSettings.enrollment_whatsapp_link ?? ""
+  );
+  const [emailSubject, setEmailSubject] = useState(
+    initialSettings.enrollment_email_subject ?? DEFAULT_EMAIL_SUBJECT
+  );
+  const [emailBody, setEmailBody] = useState(
+    initialSettings.enrollment_email_body ?? DEFAULT_EMAIL_BODY
+  );
 
   // --- Pain Points State ---
   const [painBadge, setPainBadge] = useState(
@@ -382,6 +393,11 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
           badge: faqBadge,
           title: faqTitle,
           items: faqItems,
+        },
+        emailDraft: {
+          whatsappLink,
+          subject: emailSubject,
+          body: emailBody,
         },
       };
 
@@ -686,6 +702,30 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
           >
             {faqItems.length}
           </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab("email_draft")}
+          style={{
+            flex: "1 1 190px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "0.625rem",
+            padding: "0.875rem 1rem",
+            borderRadius: 10,
+            border: activeTab === "email_draft" ? "1px solid rgba(16,185,129,0.4)" : "1px solid transparent",
+            background: activeTab === "email_draft" ? "rgba(16,185,129,0.16)" : "transparent",
+            color: activeTab === "email_draft" ? "#10b981" : "var(--text-secondary)",
+            fontWeight: activeTab === "email_draft" ? 700 : 500,
+            fontSize: "0.875rem",
+            cursor: "pointer",
+            transition: "all 0.15s ease",
+          }}
+        >
+          <Mail size={17} color={activeTab === "email_draft" ? "#10b981" : "var(--text-secondary)"} />
+          <span>Email Draft &amp; WhatsApp</span>
         </button>
 
         <button
@@ -1909,7 +1949,21 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
       )}
 
       {/* ========================================================================= */}
-      {/* TAB 5: SITE & TICKER SETTINGS */}
+      {/* TAB 5: EMAIL DRAFT & WHATSAPP */}
+      {/* ========================================================================= */}
+      {activeTab === "email_draft" && (
+        <EmailDraftTab
+          whatsappLink={whatsappLink}
+          setWhatsappLink={setWhatsappLink}
+          emailSubject={emailSubject}
+          setEmailSubject={setEmailSubject}
+          emailBody={emailBody}
+          setEmailBody={setEmailBody}
+        />
+      )}
+
+      {/* ========================================================================= */}
+      {/* TAB 6: SITE & TICKER SETTINGS */}
       {/* ========================================================================= */}
       {activeTab === "site_settings" && (
         <SiteTickerTab initialSettings={initialSettings} />

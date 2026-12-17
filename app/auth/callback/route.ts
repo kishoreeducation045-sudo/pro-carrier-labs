@@ -110,16 +110,18 @@ export async function GET(request: NextRequest) {
       isAdminEmail(email) ||
       ["admin", "super_admin", "course_admin", "content_manager"].includes(assignedRole || "");
 
+    const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
     if (isAdmin) {
-      targetDestination = next && next.startsWith("/admin") ? next : "/admin";
+      targetDestination = safeNext || "/admin";
     } else {
-      targetDestination = "/";
+      targetDestination = safeNext || "/";
     }
   } catch (syncErr) {
     console.warn("[auth/callback] User sync warning:", syncErr);
     // Fall back to email-based role check
     const isAdmin = isAdminEmail(email);
-    targetDestination = isAdmin ? (next && next.startsWith("/admin") ? next : "/admin") : "/";
+    const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
+    targetDestination = safeNext || (isAdmin ? "/admin" : "/");
   }
 
   console.log(`[auth/callback] ${email} → ${targetDestination}`);

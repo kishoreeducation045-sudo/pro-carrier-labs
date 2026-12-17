@@ -120,15 +120,15 @@ function LoginForm() {
           } catch {}
         }
 
+        const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
         if (isAdmin) {
-          // When signed in with admin account, open the admin portal
-          const adminDest = next && next.startsWith("/admin") ? next : "/admin";
-          window.location.href = adminDest;
+          // When signed in with admin account, open the admin portal (or requested next page)
+          window.location.href = safeNext || "/admin";
           return;
         }
 
-        // Anyone else (non-admin), directly to the main page
-        window.location.href = "/";
+        // Anyone else (non-admin), return to requested page or main page
+        window.location.href = safeNext || "/";
       } else {
         setError("Invalid credentials. Please try again.");
         setLoading(false);

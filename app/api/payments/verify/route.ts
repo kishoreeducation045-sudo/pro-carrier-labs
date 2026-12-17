@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 import { verifyRazorpaySignature, fetchRazorpayPaymentDetails } from "@/lib/razorpay";
 import { sendEnrollmentConfirmationEmail } from "@/lib/resend";
-import { appendToGoogleSheet } from "@/lib/google-sheets";
+import { appendToGoogleSheet, sendEmailViaAppsScript } from "@/lib/google-sheets";
 
 export async function POST(request: NextRequest) {
   try {
@@ -203,9 +203,43 @@ export async function POST(request: NextRequest) {
       paymentOrUtrId: paymentDetails.utrId || razorpay_payment_id,
     });
 
-    // 7. Send confirmation email with student ID & UTR ID
+    // 7. Send confirmation email with student ID, draft context & WhatsApp link
     try {
       if (studentEmail) {
+        const { data: emailSettings } = await adminSupabase
+          .from("site_settings")
+          .select("key, value")
+          .in("key", [
+            "enrollment_whatsapp_link",
+            "enrollment_email_subject",
+            "enrollment_email_body",
+          ]);
+
+        const emailMap = Object.fromEntries(
+          (emailSettings ?? []).map((s: { key: string; value: string }) => [s.key, s.value])
+        );
+        const whatsappLink = emailMap.enrollment_whatsapp_link || "";
+        const rawSubject =
+          emailMap.enrollment_email_subject ||
+          "Welcome to {{workshop}}, {{name}}! Your WhatsApp Access";
+        const rawBody =
+          emailMap.enrollment_email_body ||
+          `Hi {{name}},\n\nThank you for enrolling in {{workshop}} (₹{{amount}})!\n\nYour Student ID: {{student_id}}\n\nJoin our private WhatsApp community for live session links, updates, and bonus materials:\n{{whatsapp_link}}\n\nSee you in the live session!\nTeam ProCareerLabs`;
+
+        const interpolate = (tpl: string) =>
+          tpl
+            .replace(/\{\{name\}\}/g, studentName)
+            .replace(/\{\{workshop\}\}/g, courseTitle)
+            .replace(/\{\{amount\}\}/g, String(amountPaid))
+            .replace(/\{\{student_id\}\}/g, studentProfile?.student_id || "PCL-PENDING")
+            .replace(/\{\{whatsapp_link\}\}/g, whatsappLink || "Link will be shared shortly.");
+
+        await sendEmailViaAppsScript({
+          to: studentEmail,
+          subject: interpolate(rawSubject),
+          body: interpolate(rawBody),
+        });
+
         await sendEnrollmentConfirmationEmail({
           to: studentEmail,
           name: studentName,
