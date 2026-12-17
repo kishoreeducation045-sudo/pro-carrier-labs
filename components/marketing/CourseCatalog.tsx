@@ -106,7 +106,16 @@ const DIFFICULTY_COLOR: Record<string, string> = {
 
 export default function CourseCatalog({ courses = DEFAULT_COURSES }: CourseCatalogProps) {
   const displayCourses = courses && courses.length > 0 ? courses : DEFAULT_COURSES;
-  const isHorizontalScroll = displayCourses.length > 4;
+  const count = displayCourses.length;
+  const isHorizontalScroll = count > 4;
+  const cardFlex = isHorizontalScroll
+    ? "0 0 min(290px, 82vw)"
+    : count === 1
+      ? "0 1 640px"
+      : count === 2
+        ? "1 1 380px"
+        : "0 1 290px";
+  const cardMaxWidth = isHorizontalScroll ? 310 : count === 1 ? 640 : count === 2 ? 520 : 310;
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -271,10 +280,10 @@ export default function CourseCatalog({ courses = DEFAULT_COURSES }: CourseCatal
               href={`/workshops/${course.slug}`}
               style={{
                 textDecoration: "none",
-                flex: isHorizontalScroll ? "0 0 min(290px, 82vw)" : "0 1 290px",
+                flex: cardFlex,
                 width: isHorizontalScroll ? undefined : "100%",
                 minWidth: isHorizontalScroll ? "min(290px, 82vw)" : undefined,
-                maxWidth: 310,
+                maxWidth: cardMaxWidth,
                 scrollSnapAlign: isHorizontalScroll ? "start" : undefined,
               }}
             >
@@ -356,7 +365,7 @@ export default function CourseCatalog({ courses = DEFAULT_COURSES }: CourseCatal
                       color: "var(--text-primary)",
                       margin: 0,
                       lineHeight: 1.4,
-                      minHeight: "2.8rem",
+                      minHeight: count === 1 ? undefined : "2.8rem",
                       display: "-webkit-box",
                       WebkitLineClamp: 2,
                       WebkitBoxOrient: "vertical",
@@ -377,7 +386,7 @@ export default function CourseCatalog({ courses = DEFAULT_COURSES }: CourseCatal
                       lineHeight: 1.5,
                       flex: 1,
                       display: "-webkit-box",
-                      WebkitLineClamp: 3,
+                      WebkitLineClamp: count <= 2 ? 5 : 3,
                       WebkitBoxOrient: "vertical",
                       overflow: "hidden",
                     }}
