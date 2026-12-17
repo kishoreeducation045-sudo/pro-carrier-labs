@@ -74,7 +74,7 @@ export async function initiateCourseCheckout(options: CheckoutOptions) {
       currency: orderData.currency || "INR",
       name: "ProCareerLabs",
       description: orderData.courseName || "AI Workshop Enrollment",
-      image: "https://procareerlabs.com/favicon.ico",
+      image: `${window.location.origin}/logo.jpeg`,
       order_id: orderData.orderId,
       prefill: {
         name: orderData.prefill?.name || additionalStudentData?.fullName || "",

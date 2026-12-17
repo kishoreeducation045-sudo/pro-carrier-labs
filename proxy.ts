@@ -2,11 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { isAdminEmail } from "@/lib/utils";
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Build a response that we can attach cookies to
-  let response = NextResponse.next({ request });
+  const response = NextResponse.next({ request });
 
   // ── Check dev authentication bypass (for instant local testing) ──
   const devAuthCookie = request.cookies.get("pcl_dev_auth");
