@@ -7,31 +7,6 @@ import { Clock, CheckCircle2, Shield, Users, Award } from "lucide-react";
 
 export const revalidate = 60;
 
-interface CurriculumModule {
-  title?: string;
-  description?: string;
-  duration_minutes?: number;
-}
-
-const STANDARD_WORKSHOP_AGENDA: CurriculumModule[] = [
-  {
-    title: "AI Basics Made Simple",
-    description: "Understand how AI tools work in plain English — no coding or tech background needed.",
-  },
-  {
-    title: "Save Time on Daily Work",
-    description: "Use AI for emails, documents, presentations, research, and everyday tasks.",
-  },
-  {
-    title: "Career Growth & Extra Income",
-    description: "Practical ways to apply AI skills at your job, freelancing, or side projects.",
-  },
-  {
-    title: "Live Walkthrough & Q&A",
-    description: "Step-by-step live demo, ready-to-use templates, and answers to all your questions.",
-  },
-];
-
 export default async function WorkshopDetailPage({
   params,
 }: {
@@ -51,7 +26,6 @@ export default async function WorkshopDetailPage({
   }
 
   const features = Array.isArray(workshop.features) ? workshop.features : [];
-  const curriculum = STANDARD_WORKSHOP_AGENDA;
   const originalPrice = workshop.original_price_inr || 2999;
   const discount = Math.round(
     ((originalPrice - workshop.price_inr) / originalPrice) * 100
@@ -157,7 +131,7 @@ export default async function WorkshopDetailPage({
             </div>
 
             {/* What You'll Learn / Features */}
-            <div style={{ marginBottom: "3rem" }}>
+            <div>
               <h2 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0 0 1.25rem", color: "var(--text-primary)" }}>
                 What&apos;s Included in this Workshop
               </h2>
@@ -182,52 +156,6 @@ export default async function WorkshopDetailPage({
                 ))}
               </div>
             </div>
-
-            {/* Curriculum breakdown */}
-            {curriculum.length > 0 && (
-              <div>
-                <h2 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0 0 1.25rem", color: "var(--text-primary)" }}>
-                  Workshop Agenda & Modules
-                </h2>
-                <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-                  {curriculum.map((mod: CurriculumModule, idx: number) => (
-                    <div
-                      key={idx}
-                      style={{
-                        background: "var(--bg-surface)",
-                        border: "1px solid var(--border-subtle)",
-                        boxShadow: "var(--shadow-sm)",
-                        borderRadius: 12,
-                        padding: "1rem 1.25rem",
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        gap: "1rem",
-                      }}
-                    >
-                      <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-                        <span style={{ background: "var(--accent-blue-soft)", color: "var(--accent-blue-text)", width: 28, height: 28, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.8125rem", fontWeight: 800, flexShrink: 0 }}>
-                          #{idx + 1}
-                        </span>
-                        <div>
-                          <p style={{ color: "var(--text-primary)", fontWeight: 700, margin: 0, fontSize: "0.9375rem" }}>
-                            {mod.title}
-                          </p>
-                          {mod.description && (
-                            <p style={{ color: "var(--text-secondary)", margin: 0, fontSize: "0.8125rem" }}>
-                              {mod.description}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-                      <span style={{ color: "var(--text-muted)", fontSize: "0.8125rem", flexShrink: 0 }}>
-                        {mod.duration_minutes ? `${mod.duration_minutes}m` : "Live"}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
 
           {/* Right Column: Sticky Pricing & Enrollment Card */}
