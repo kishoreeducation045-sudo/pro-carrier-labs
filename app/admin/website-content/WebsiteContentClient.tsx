@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   Save,
@@ -182,7 +182,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
   );
   const [instructorBio, setInstructorBio] = useState(
     initialSettings.instructor_bio ??
-      "Neeraj Kumar is India's leading AI & LinkedIn growth strategist. He has trained over 12,000 working professionals across the country to leverage AI tools and LinkedIn to build income streams — without writing a single line of code."
+    "Neeraj Kumar is India's leading AI & LinkedIn growth strategist. He has trained over 12,000 working professionals across the country to leverage AI tools and LinkedIn to build income streams — without writing a single line of code."
   );
   const [instructorImageUrl, setInstructorImageUrl] = useState(
     initialSettings.instructor_image_url ?? "/neeraj-suit.jpg"
@@ -1949,6 +1949,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
       )}
 
       {/* ========================================================================= */}
+      {/* TAB 5: SITE & TICKER SETTINGS */}
       {/* TAB 5: EMAIL DRAFT & WHATSAPP */}
       {/* ========================================================================= */}
       {activeTab === "email_draft" && (
