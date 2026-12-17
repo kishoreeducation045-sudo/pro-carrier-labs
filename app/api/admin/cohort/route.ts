@@ -125,10 +125,13 @@ export async function POST(request: NextRequest) {
 
     // ── 2. Upsert site_settings for hero + stats ──
     if (siteSettings && typeof siteSettings === "object") {
+      const now = new Date().toISOString();
       const upsertRows = Object.entries(siteSettings).map(([key, value]) => ({
         key,
-        value: value ?? "",
-        updated_at: new Date().toISOString(),
+        value: value == null ? "" : String(value),
+        label: key.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
+        updated_by: user.id,
+        updated_at: now,
       }));
 
       if (upsertRows.length > 0) {
@@ -138,12 +141,10 @@ export async function POST(request: NextRequest) {
 
         if (settingsError) {
           console.error("site_settings upsert error:", settingsError);
-          // Non-fatal — cohort update succeeded; report partial success
-          return NextResponse.json({
-            success: true,
-            cohort: cohortResult,
-            warning: "Cohort saved but site settings update failed: " + settingsError.message,
-          });
+          return NextResponse.json(
+            { error: "Cohort saved, but hero/stats settings failed to save: " + settingsError.message },
+            { status: 500 }
+          );
         }
       }
     }

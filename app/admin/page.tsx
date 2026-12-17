@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/server";
 import {
-  DollarSign,
+  IndianRupee,
   Users,
   BookOpen,
   TrendingUp,
@@ -135,7 +135,7 @@ export default async function AdminDashboardPage() {
         >
           <div style={{ display: "flex", justifyContent: "space-between", color: "var(--text-muted)", marginBottom: "0.75rem" }}>
             <span style={{ fontSize: "0.875rem", fontWeight: 600 }}>Total Collected Revenue</span>
-            <DollarSign size={20} color="#10b981" />
+            <IndianRupee size={20} color="#10b981" />
           </div>
           <div style={{ fontSize: "2rem", fontWeight: 900, color: "#10b981" }}>
             ₹{totalRevenue.toLocaleString("en-IN")}

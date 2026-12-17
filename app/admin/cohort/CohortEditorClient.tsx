@@ -166,6 +166,7 @@ export default function CohortEditorClient({
 
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to save");
+      if (data.warning) throw new Error(data.warning);
 
       setSuccessMsg("All changes saved and published to the live homepage!");
       router.refresh();
