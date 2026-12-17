@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 import { verifyRazorpaySignature, fetchRazorpayPaymentDetails } from "@/lib/razorpay";
 import { sendEnrollmentConfirmationEmail } from "@/lib/resend";
+import { appendToGoogleSheet } from "@/lib/google-sheets";
 
 export async function POST(request: NextRequest) {
   try {
@@ -187,7 +188,22 @@ export async function POST(request: NextRequest) {
       console.error("Error creating enrollment record:", enrollError);
     }
 
-    // 6. Send confirmation email with student ID & UTR ID
+    // 6. Sync verified payment to Google Sheets if configured
+    await appendToGoogleSheet({
+      event: "Payment Verified",
+      studentId: studentProfile?.student_id || "",
+      fullName: studentName,
+      email: studentEmail,
+      phone: phone || studentProfile?.phone || paymentDetails.contact || "",
+      city: city || studentProfile?.city || "",
+      workshopTitle: courseTitle,
+      amountInr: Number(amountPaid),
+      paymentStatus: "Paid",
+      orderId: razorpay_order_id,
+      paymentOrUtrId: paymentDetails.utrId || razorpay_payment_id,
+    });
+
+    // 7. Send confirmation email with student ID & UTR ID
     try {
       if (studentEmail) {
         await sendEnrollmentConfirmationEmail({

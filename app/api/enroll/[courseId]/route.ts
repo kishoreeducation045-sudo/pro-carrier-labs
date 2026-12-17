@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { razorpayInstance } from "@/lib/razorpay";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
+import { appendToGoogleSheet } from "@/lib/google-sheets";
 
 export async function POST(
   request: NextRequest,
@@ -140,6 +141,21 @@ export async function POST(
         currency: "INR",
       };
     }
+
+    // Sync "Proceed to Pay" lead + amount to Google Sheets if configured
+    await appendToGoogleSheet({
+      event: "Proceed to Pay",
+      studentId: profile?.student_id || "",
+      fullName: effectiveName,
+      email: effectiveEmail,
+      phone: effectivePhone || profile?.phone || "",
+      city: String(body.city || "").trim(),
+      workshopTitle: finalCourseTitle,
+      amountInr: Number(finalPrice),
+      paymentStatus: "Initiated",
+      orderId: order.id,
+      paymentOrUtrId: "",
+    });
 
     return NextResponse.json({
       orderId: order.id,

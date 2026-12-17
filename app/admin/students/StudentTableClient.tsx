@@ -1,15 +1,30 @@
 "use client";
 import { useState } from "react";
-import { Search, Phone, MapPin, Mail, Copy, Check } from "lucide-react";
+import { Search, Phone, MapPin, Mail, Copy, Check, Download } from "lucide-react";
+
+interface StudentTransaction {
+  id: string;
+  student_id_code?: string;
+  student_name?: string;
+  student_email?: string;
+  student_phone?: string;
+  student_address?: string;
+  amount_inr?: number;
+  status?: string;
+  razorpay_utr_id?: string;
+  razorpay_payment_id?: string;
+  razorpay_order_id?: string;
+  created_at?: string;
+  courses?: { title?: string } | null;
+}
 
 interface StudentTableClientProps {
-  initialTransactions: any[];
-  initialProfiles: any[];
+  initialTransactions: StudentTransaction[];
+  initialProfiles?: Record<string, unknown>[];
 }
 
 export default function StudentTableClient({
   initialTransactions,
-  initialProfiles,
 }: StudentTableClientProps) {
   const [searchTerm, setSearchTerm] = useState("");
   const [copiedUtr, setCopiedUtr] = useState<string | null>(null);
@@ -18,6 +33,49 @@ export default function StudentTableClient({
     navigator.clipboard.writeText(text);
     setCopiedUtr(text);
     setTimeout(() => setCopiedUtr(null), 2000);
+  };
+
+  const handleExportCsv = () => {
+    const headers = [
+      "Student ID",
+      "Full Name",
+      "Email",
+      "Phone",
+      "City / Address",
+      "Workshop",
+      "Amount Paid (INR)",
+      "Status",
+      "Razorpay Order ID",
+      "Razorpay Payment / UTR ID",
+      "Date",
+    ];
+    const escapeCell = (val: unknown) => {
+      const s = String(val ?? "").replace(/"/g, '""');
+      return `"${s}"`;
+    };
+    const rows = filteredTransactions.map((tx) => [
+      tx.student_id_code || "PCL-MEMBER",
+      tx.student_name || "Learner",
+      tx.student_email || "",
+      tx.student_phone || "",
+      tx.student_address || "",
+      tx.courses?.title || "AI Masterclass",
+      tx.amount_inr ?? 0,
+      tx.status || "success",
+      tx.razorpay_order_id || "",
+      tx.razorpay_utr_id || tx.razorpay_payment_id || "",
+      tx.created_at ? new Date(tx.created_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) : "",
+    ]);
+    const csv =
+      "\uFEFF" +
+      [headers.map(escapeCell).join(","), ...rows.map((r) => r.map(escapeCell).join(","))].join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `procareerlabs-students-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   const filteredTransactions = initialTransactions.filter((tx) => {
@@ -65,8 +123,32 @@ export default function StudentTableClient({
           />
         </div>
 
-        <div style={{ color: "var(--text-secondary)", fontSize: "0.875rem" }}>
-          Showing <strong>{filteredTransactions.length}</strong> records
+        <div style={{ display: "flex", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
+          <span style={{ color: "var(--text-secondary)", fontSize: "0.875rem" }}>
+            Showing <strong>{filteredTransactions.length}</strong> records
+          </span>
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            disabled={filteredTransactions.length === 0}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "0.5rem",
+              background: "var(--accent-blue)",
+              color: "#ffffff",
+              fontWeight: 700,
+              fontSize: "0.875rem",
+              padding: "0.625rem 1rem",
+              borderRadius: 10,
+              border: "none",
+              cursor: filteredTransactions.length === 0 ? "not-allowed" : "pointer",
+              opacity: filteredTransactions.length === 0 ? 0.55 : 1,
+            }}
+          >
+            <Download size={16} />
+            Export Excel (.csv)
+          </button>
         </div>
       </div>
 
@@ -187,13 +269,15 @@ export default function StudentTableClient({
 
                   {/* Date */}
                   <td style={{ padding: "1rem 1.25rem", color: "var(--text-muted)", fontSize: "0.75rem", whiteSpace: "nowrap" }}>
-                    {new Date(tx.created_at).toLocaleDateString("en-IN", {
-                      day: "2-digit",
-                      month: "short",
-                      year: "numeric",
-                      hour: "2-digit",
-                      minute: "2-digit",
-                    })}
+                    {tx.created_at
+                      ? new Date(tx.created_at).toLocaleDateString("en-IN", {
+                          day: "2-digit",
+                          month: "short",
+                          year: "numeric",
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })
+                      : "—"}
                   </td>
                 </tr>
               ))
