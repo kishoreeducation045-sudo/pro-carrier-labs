@@ -247,13 +247,14 @@ export default function CourseCatalog({ courses = DEFAULT_COURSES }: CourseCatal
           )}
         </div>
 
-        {/* Courses Container: Horizontal Scroll if > 4, or Grid if <= 4 */}
+        {/* Courses Container: Horizontal Scroll if > 4, or Centered Flex Wrap if <= 4 */}
         <div
           ref={scrollRef}
           className="course-catalog-container"
           style={{
-            display: isHorizontalScroll ? "flex" : "grid",
-            gridTemplateColumns: isHorizontalScroll ? undefined : "repeat(auto-fill, minmax(min(100%, 250px), 1fr))",
+            display: "flex",
+            flexWrap: isHorizontalScroll ? "nowrap" : "wrap",
+            justifyContent: isHorizontalScroll ? "flex-start" : "center",
             gap: "1.5rem",
             overflowX: isHorizontalScroll ? "auto" : "visible",
             scrollSnapType: isHorizontalScroll ? "x mandatory" : undefined,
@@ -270,9 +271,10 @@ export default function CourseCatalog({ courses = DEFAULT_COURSES }: CourseCatal
               href={`/workshops/${course.slug}`}
               style={{
                 textDecoration: "none",
-                flex: isHorizontalScroll ? "0 0 min(290px, 82vw)" : undefined,
+                flex: isHorizontalScroll ? "0 0 min(290px, 82vw)" : "0 1 290px",
+                width: isHorizontalScroll ? undefined : "100%",
                 minWidth: isHorizontalScroll ? "min(290px, 82vw)" : undefined,
-                maxWidth: isHorizontalScroll ? 310 : undefined,
+                maxWidth: 310,
                 scrollSnapAlign: isHorizontalScroll ? "start" : undefined,
               }}
             >
