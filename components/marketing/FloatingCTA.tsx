@@ -26,7 +26,7 @@ export default function FloatingCTA({ cohort }: FloatingCTAProps) {
         setIsVisible(false);
       }
     };
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [isDismissed]);
 
@@ -68,7 +68,7 @@ export default function FloatingCTA({ cohort }: FloatingCTAProps) {
       </div>
 
       <Link
-        href="/#cohort"
+        href="/workshops"
         className="floating-cta-btn"
         style={{
           display: "inline-flex",
