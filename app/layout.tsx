@@ -30,6 +30,11 @@ export const metadata: Metadata = {
   description:
     "Learn AI, LinkedIn Growth, and Career Skills with Neeraj Kumar. Join 12,000+ professionals who have transformed their careers with ProCareerLabs.",
   keywords: ["AI Masterclass", "LinkedIn growth", "career coaching", "Neeraj Kumar", "ProCareerLabs"],
+  icons: {
+    icon: [{ url: "/favicon.jpg", type: "image/jpeg" }],
+    shortcut: "/favicon.jpg",
+    apple: "/favicon.jpg",
+  },
   openGraph: {
     title: "ProCareerLabs | AI-Powered Education Platform",
     description: "Learn AI, LinkedIn Growth, and Career Skills with Neeraj Kumar.",
