@@ -279,7 +279,7 @@ export default function FaqTab({
             <div
               key={idx}
               style={{
-                background: "rgba(10, 15, 30, 0.7)",
+                background: "var(--bg-surface-subtle)",
                 border: "1px solid var(--border-subtle)",
                 borderRadius: 14,
                 padding: "1.125rem 1.25rem",
@@ -507,7 +507,7 @@ export default function FaqTab({
         >
           <div
             style={{
-              background: "rgba(17, 24, 39, 0.98)",
+              background: "var(--bg-surface)",
               border: "1px solid var(--border-default)",
               borderRadius: 20,
               padding: "2rem",

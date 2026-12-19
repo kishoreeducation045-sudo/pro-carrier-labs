@@ -1004,11 +1004,11 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                             }}
                             style={{
                               flex: 1,
-                              background: "rgba(0,0,0,0.4)",
+                              background: "var(--bg-surface)",
                               border: "1px solid #1e6fff",
                               borderRadius: 8,
                               padding: "0.5rem 0.75rem",
-                              color: "#ffffff",
+                              color: "var(--text-primary)",
                               fontSize: "0.9375rem",
                             }}
                           />
@@ -1031,7 +1031,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                             type="button"
                             onClick={() => setEditingPainIndex(null)}
                             style={{
-                              background: "rgba(255,255,255,0.1)",
+                              background: "var(--bg-surface-muted)",
                               border: "none",
                               color: "var(--text-secondary)",
                               borderRadius: 8,
@@ -1044,7 +1044,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
                           </button>
                         </div>
                       ) : (
-                        <div style={{ flex: 1, color: "#f1f5f9", fontSize: "0.9375rem" }}>
+                        <div style={{ flex: 1, color: "var(--text-primary)", fontSize: "0.9375rem" }}>
                           {item}
                         </div>
                       )}
