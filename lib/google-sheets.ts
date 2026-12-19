@@ -42,6 +42,7 @@ export interface AppsScriptEmailPayload {
   to: string;
   subject: string;
   body: string;
+  gifUrl?: string;
 }
 
 export async function sendEmailViaAppsScript(
@@ -63,6 +64,7 @@ export async function sendEmailViaAppsScript(
         to: payload.to,
         subject: payload.subject,
         body: payload.body,
+        gifUrl: payload.gifUrl || "",
       }),
       signal: controller.signal,
     });

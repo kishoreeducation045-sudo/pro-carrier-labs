@@ -106,6 +106,9 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
   const [whatsappLink, setWhatsappLink] = useState(
     initialSettings.enrollment_whatsapp_link ?? ""
   );
+  const [emailGifUrl, setEmailGifUrl] = useState(
+    initialSettings.enrollment_email_gif_url ?? ""
+  );
   const [emailSubject, setEmailSubject] = useState(
     initialSettings.enrollment_email_subject ?? DEFAULT_EMAIL_SUBJECT
   );
@@ -396,6 +399,7 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
         },
         emailDraft: {
           whatsappLink,
+          gifUrl: emailGifUrl,
           subject: emailSubject,
           body: emailBody,
         },
@@ -1956,6 +1960,8 @@ export default function WebsiteContentClient({ initialSettings }: WebsiteContent
         <EmailDraftTab
           whatsappLink={whatsappLink}
           setWhatsappLink={setWhatsappLink}
+          gifUrl={emailGifUrl}
+          setGifUrl={setEmailGifUrl}
           emailSubject={emailSubject}
           setEmailSubject={setEmailSubject}
           emailBody={emailBody}

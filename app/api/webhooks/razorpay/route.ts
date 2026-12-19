@@ -153,6 +153,7 @@ export async function POST(request: NextRequest) {
         .select("key, value")
         .in("key", [
           "enrollment_whatsapp_link",
+          "enrollment_email_gif_url",
           "enrollment_email_subject",
           "enrollment_email_body",
         ]);
@@ -161,6 +162,7 @@ export async function POST(request: NextRequest) {
         (emailSettings ?? []).map((s: { key: string; value: string }) => [s.key, s.value])
       );
       const whatsappLink = emailMap.enrollment_whatsapp_link || "";
+      const gifUrl = emailMap.enrollment_email_gif_url || "";
       const rawSubject =
         emailMap.enrollment_email_subject ||
         "Welcome to {{workshop}}, {{name}}! Your WhatsApp Access";
@@ -180,6 +182,7 @@ export async function POST(request: NextRequest) {
         to: studentEmail,
         subject: interpolate(rawSubject),
         body: interpolate(rawBody),
+        gifUrl,
       });
     }
 

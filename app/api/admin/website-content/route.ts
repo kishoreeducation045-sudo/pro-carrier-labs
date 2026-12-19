@@ -255,6 +255,15 @@ export async function POST(request: NextRequest) {
           updated_at: now,
         });
       }
+      if (emailDraft.gifUrl !== undefined) {
+        upsertRows.push({
+          key: "enrollment_email_gif_url",
+          value: String(emailDraft.gifUrl),
+          label: "Enrollment email inline GIF URL",
+          updated_by: user.id,
+          updated_at: now,
+        });
+      }
       if (emailDraft.subject !== undefined) {
         upsertRows.push({
           key: "enrollment_email_subject",

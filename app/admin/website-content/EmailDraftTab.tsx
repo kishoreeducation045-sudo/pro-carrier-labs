@@ -1,6 +1,7 @@
 "use client";
 
-import { Mail, MessageSquare, RotateCcw, Sparkles } from "lucide-react";
+import { Mail, MessageSquare, RotateCcw, Sparkles, Image as ImageIcon } from "lucide-react";
+import { formatGoogleDriveUrl } from "@/lib/utils";
 
 export const DEFAULT_EMAIL_SUBJECT =
   "Welcome to {{workshop}}, {{name}}! Your WhatsApp Access";
@@ -20,6 +21,8 @@ Team ProCareerLabs`;
 interface EmailDraftTabProps {
   whatsappLink: string;
   setWhatsappLink: (val: string) => void;
+  gifUrl: string;
+  setGifUrl: (val: string) => void;
   emailSubject: string;
   setEmailSubject: (val: string) => void;
   emailBody: string;
@@ -29,11 +32,15 @@ interface EmailDraftTabProps {
 export default function EmailDraftTab({
   whatsappLink,
   setWhatsappLink,
+  gifUrl,
+  setGifUrl,
   emailSubject,
   setEmailSubject,
   emailBody,
   setEmailBody,
 }: EmailDraftTabProps) {
+  const previewGifSrc = gifUrl.trim() ? formatGoogleDriveUrl(gifUrl.trim()) : "";
+
   const applyPlaceholders = (text: string) =>
     text
       .replace(/\{\{name\}\}/g, "Rahul Sharma")
@@ -44,6 +51,37 @@ export default function EmailDraftTab({
         /\{\{whatsapp_link\}\}/g,
         whatsappLink.trim() || "https://chat.whatsapp.com/your-group-link"
       );
+
+  const renderPreviewBody = () => {
+    const filled = applyPlaceholders(emailBody || DEFAULT_EMAIL_BODY);
+    if (!previewGifSrc) {
+      return filled.replace(/\{\{gif\}\}/g, "");
+    }
+    const parts = filled.includes("{{gif}}")
+      ? filled.split("{{gif}}")
+      : ["", "\n" + filled];
+
+    return parts.map((part, idx) => (
+      <span key={idx}>
+        {part}
+        {idx < parts.length - 1 && (
+          <span style={{ display: "block", margin: "0.75rem 0" }}>
+            <img
+              src={previewGifSrc}
+              alt="Email GIF preview"
+              style={{
+                maxWidth: "100%",
+                maxHeight: 220,
+                borderRadius: 10,
+                border: "1px solid var(--border-subtle)",
+                objectFit: "contain",
+              }}
+            />
+          </span>
+        )}
+      </span>
+    ));
+  };
 
   const handleReset = () => {
     setEmailSubject(DEFAULT_EMAIL_SUBJECT);
@@ -136,6 +174,32 @@ export default function EmailDraftTab({
           <div>
             <label
               style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "0.4rem",
+                fontSize: "0.8125rem",
+                fontWeight: 700,
+                color: "var(--text-primary)",
+                marginBottom: "0.5rem",
+              }}
+            >
+              <ImageIcon size={15} color="#1e6fff" /> Inline Email GIF Link (Google Drive or Direct .gif URL)
+            </label>
+            <input
+              type="url"
+              value={gifUrl}
+              onChange={(e) => setGifUrl(e.target.value)}
+              placeholder="https://drive.google.com/file/d/.../view"
+              className="input-field"
+            />
+            <p style={{ margin: "0.375rem 0 0", fontSize: "0.75rem", color: "var(--text-muted)" }}>
+              Share the Google Drive GIF as &ldquo;Anyone with the link&rdquo;, then place <code>{"{{gif}}"}</code> anywhere in the email body below.
+            </p>
+          </div>
+
+          <div>
+            <label
+              style={{
                 display: "block",
                 fontSize: "0.8125rem",
                 fontWeight: 700,
@@ -185,7 +249,7 @@ export default function EmailDraftTab({
               <span style={{ fontSize: "0.75rem", color: "var(--text-muted)", fontWeight: 600 }}>
                 Supported placeholders:
               </span>
-              {["{{name}}", "{{workshop}}", "{{amount}}", "{{student_id}}", "{{whatsapp_link}}"].map(
+              {["{{name}}", "{{workshop}}", "{{amount}}", "{{student_id}}", "{{whatsapp_link}}", "{{gif}}"].map(
                 (tag) => (
                   <code
                     key={tag}
@@ -240,7 +304,7 @@ export default function EmailDraftTab({
           <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--text-primary)", marginBottom: "0.75rem" }}>
             Subject: {applyPlaceholders(emailSubject || DEFAULT_EMAIL_SUBJECT)}
           </div>
-          <pre
+          <div
             style={{
               margin: 0,
               whiteSpace: "pre-wrap",
@@ -250,8 +314,8 @@ export default function EmailDraftTab({
               color: "var(--text-secondary)",
             }}
           >
-            {applyPlaceholders(emailBody || DEFAULT_EMAIL_BODY)}
-          </pre>
+            {renderPreviewBody()}
+          </div>
         </div>
       </div>
     </div>
