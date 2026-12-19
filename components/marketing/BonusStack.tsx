@@ -184,6 +184,10 @@ export default function BonusStack({
                 <img
                   src="/bluegiftbox.png"
                   alt="Bonus Gift Icon"
+                  width={34}
+                  height={34}
+                  loading="lazy"
+                  decoding="async"
                   style={{
                     width: 34,
                     height: 34,

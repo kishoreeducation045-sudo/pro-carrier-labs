@@ -121,8 +121,12 @@ export default function InstructorSection({
                 <img
                   src={displayImage}
                   alt={displayName}
+                  width={500}
+                  height={600}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
-                  style={{ width: "100%", height: "auto", display: "block", objectFit: "cover" }}
+                  style={{ width: "100%", height: "auto", display: "block", objectFit: "cover", aspectRatio: "5 / 6" }}
                 />
               ) : (
                 <Image

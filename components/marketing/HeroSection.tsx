@@ -303,6 +303,7 @@ export default function HeroSection({ cohort, heroContent }: HeroSectionProps) {
               overflow: "hidden",
               border: "1px solid var(--border-subtle)",
               boxShadow: "var(--shadow-lg)",
+              aspectRatio: "6 / 7",
             }}
           >
             {heroImageSrc && isGoogleDriveImage ? (
@@ -311,7 +312,11 @@ export default function HeroSection({ cohort, heroContent }: HeroSectionProps) {
               <img
                 src={heroImageSrc}
                 alt="Pro Career Labs Hero"
-                style={{ width: "100%", height: "auto", display: "block", maxHeight: 700, objectFit: "cover" }}
+                width={600}
+                height={700}
+                fetchPriority="high"
+                decoding="async"
+                style={{ width: "100%", height: "100%", display: "block", objectFit: "cover" }}
               />
             ) : heroImageSrc ? (
               <Image

@@ -112,21 +112,24 @@ export function isValidPhone(phone: string): boolean {
 export function formatGoogleDriveUrl(url: string): string {
   if (!url) return url;
 
-  // Already a direct lh3 or thumbnail URL — pass through
-  if (url.includes("lh3.googleusercontent.com") || url.includes("drive.google.com/thumbnail")) {
+  // Already a direct lh3 or thumbnail URL — ensure reasonable width cap
+  if (url.includes("lh3.googleusercontent.com")) {
+    return /=[ws]\d+/.test(url) ? url : `${url}=w800`;
+  }
+  if (url.includes("drive.google.com/thumbnail")) {
     return url;
   }
 
   // Extract file ID from /file/d/FILE_ID/
   const fileMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
   if (fileMatch) {
-    return `https://drive.google.com/thumbnail?id=${fileMatch[1]}&sz=w1200`;
+    return `https://drive.google.com/thumbnail?id=${fileMatch[1]}&sz=w800`;
   }
 
   // Extract file ID from ?id=FILE_ID or &id=FILE_ID
   const queryMatch = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
   if (queryMatch) {
-    return `https://drive.google.com/thumbnail?id=${queryMatch[1]}&sz=w1200`;
+    return `https://drive.google.com/thumbnail?id=${queryMatch[1]}&sz=w800`;
   }
 
   return url;

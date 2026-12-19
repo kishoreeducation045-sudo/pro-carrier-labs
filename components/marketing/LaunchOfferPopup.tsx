@@ -45,7 +45,7 @@ export default function LaunchOfferPopup() {
     const config = {
       checkoutUrl: "/workshops/ai-masterclass",
       autoOpen: true,
-      delay: 650,
+      delay: 2500,
       oncePerSession: true,
       storageKey: "workshop-launch-offer-v1",
       onClaim: null as (() => void | Promise<void>) | null,
