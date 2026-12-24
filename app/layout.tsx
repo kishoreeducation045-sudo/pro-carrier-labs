@@ -39,13 +39,51 @@ export const metadata: Metadata = {
     shortcut: "/favicon.jpg",
     apple: "/favicon.jpg",
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     title: "ProCareerLabs | AI-Powered Education Platform",
     description: "Learn AI, LinkedIn Growth, and Career Skills with Neeraj Kumar.",
     url: "https://www.procareerlab.in",
     siteName: "ProCareerLabs",
     type: "website",
+    images: [
+      {
+        url: "/logo.jpeg",
+        width: 512,
+        height: 512,
+        alt: "ProCareerLabs Logo",
+      },
+    ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "ProCareerLabs | AI-Powered Education Platform",
+    description: "Learn AI, LinkedIn Growth, and Career Skills with Neeraj Kumar.",
+    images: ["/logo.jpeg"],
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "ProCareerLabs",
+      url: "https://www.procareerlab.in",
+      logo: "https://www.procareerlab.in/logo.jpeg",
+      email: "procareerlab@gmail.com",
+      description:
+        "AI-powered education platform helping working professionals in India master AI tools, LinkedIn growth, and career skills.",
+    },
+    {
+      "@type": "WebSite",
+      name: "ProCareerLabs",
+      url: "https://www.procareerlab.in",
+    },
+  ],
 };
 
 const themeInitScript = `
@@ -68,6 +106,10 @@ export default function RootLayout({
     <html lang="en" className={`${plusJakarta.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
       <body className={plusJakarta.className}>
         <ThemeProvider>{children}</ThemeProvider>
