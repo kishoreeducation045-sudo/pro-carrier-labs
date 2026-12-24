@@ -26,10 +26,14 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.procareerlab.in"),
   title: "ProCareerLabs | AI-Powered Education Platform",
   description:
     "Learn AI, LinkedIn Growth, and Career Skills with Neeraj Kumar. Join 12,000+ professionals who have transformed their careers with ProCareerLabs.",
   keywords: ["AI Masterclass", "LinkedIn growth", "career coaching", "Neeraj Kumar", "ProCareerLabs"],
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: [{ url: "/favicon.jpg", type: "image/jpeg" }],
     shortcut: "/favicon.jpg",
@@ -38,7 +42,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "ProCareerLabs | AI-Powered Education Platform",
     description: "Learn AI, LinkedIn Growth, and Career Skills with Neeraj Kumar.",
-    url: "https://procareerlabs.com",
+    url: "https://www.procareerlab.in",
     siteName: "ProCareerLabs",
     type: "website",
   },
