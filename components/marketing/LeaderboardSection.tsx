@@ -55,7 +55,7 @@ export default function LeaderboardSection({ entries = [] }: LeaderboardSectionP
             Top Community Referrers
           </h2>
           <p style={{ color: "var(--text-secondary)", fontSize: "1rem", margin: 0 }}>
-            Invite friends, gift <strong>10% off</strong>, and earn <strong>₹20</strong> every time they join!
+            Invite friends, gift <strong>10% off</strong>
           </p>
         </div>
 
