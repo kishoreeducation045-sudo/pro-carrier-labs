@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Mail, Globe, MessageSquare, Share2 } from "lucide-react";
+import { Mail, Globe, Share2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 interface FooterWorkshop {
@@ -125,7 +125,27 @@ export default function Footer({ workshops: initialWorkshops }: FooterProps = {}
             <div style={{ display: "flex", gap: "0.75rem" }}>
               {[
                 { label: "LinkedIn", icon: <Globe size={16} />, href: "https://www.linkedin.com" },
-                { label: "Community", icon: <MessageSquare size={16} />, href: "https://chat.whatsapp.com" },
+                {
+                  label: "Instagram",
+                  icon: (
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                    </svg>
+                  ),
+                  href: "https://www.instagram.com/procareerlab/",
+                },
                 {
                   label: "Share",
                   icon: <Share2 size={16} />,
