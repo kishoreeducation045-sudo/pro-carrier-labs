@@ -41,7 +41,7 @@ export default function LeaderboardSection({ entries = [] }: LeaderboardSectionP
               marginBottom: "1rem",
             }}
           >
-            <Trophy size={14} /> Referral Leaderboard (Top 15)
+            <Trophy size={14} /> Leaderboard
           </span>
           <h2
             style={{
@@ -55,7 +55,7 @@ export default function LeaderboardSection({ entries = [] }: LeaderboardSectionP
             Top Community Referrers
           </h2>
           <p style={{ color: "var(--text-secondary)", fontSize: "1rem", margin: 0 }}>
-            Share your referral code after enrolling — your friends get <strong>10% off</strong> and you earn <strong>₹20 per referral</strong>!
+            Invite friends, gift <strong>10% off</strong>, and earn <strong>₹20</strong> every time they join!
           </p>
         </div>
 
@@ -71,11 +71,8 @@ export default function LeaderboardSection({ entries = [] }: LeaderboardSectionP
           {entries.length === 0 ? (
             <div style={{ padding: "3rem 1.5rem", textAlign: "center", color: "var(--text-secondary)" }}>
               <Award size={36} color="var(--accent-gold)" style={{ margin: "0 auto 0.75rem" }} />
-              <p style={{ margin: "0 0 0.35rem", fontWeight: 700, color: "var(--text-primary)" }}>
+              <p style={{ margin: 0, fontWeight: 700, color: "var(--text-primary)" }}>
                 Be the first on the Leaderboard!
-              </p>
-              <p style={{ margin: 0, fontSize: "0.875rem", color: "var(--text-muted)" }}>
-                Enroll in any workshop with <code>LAUNCH10</code> to unlock your personal referral code and start earning ₹20 per referral.
               </p>
             </div>
           ) : (
