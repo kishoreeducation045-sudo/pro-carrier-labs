@@ -66,7 +66,7 @@ export async function POST(request: NextRequest) {
 
     if (!isValid) {
       return NextResponse.json(
-        { error: `Invalid referral code. Use ${MASTER_COUPON} or a valid friend's referral code.` },
+        { error: "Invalid referral code. Use a valid friend's referral code." },
         { status: 404 }
       );
     }

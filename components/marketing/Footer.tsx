@@ -74,30 +74,28 @@ export default function Footer({ workshops: initialWorkshops }: FooterProps = {}
           <div>
             <Link
               href="/"
+              aria-label="ProCareerLabs Home"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "0.5rem",
                 textDecoration: "none",
                 marginBottom: "1rem",
+                cursor: "pointer",
               }}
             >
               <img
                 src="/logo.jpeg"
                 alt="ProCareerLabs Logo"
-                width={36}
-                height={36}
+                width={56}
+                height={56}
                 style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: 10,
+                  width: 56,
+                  height: 56,
+                  borderRadius: 12,
                   objectFit: "contain",
                   flexShrink: 0,
                 }}
               />
-              <span style={{ fontWeight: 800, fontSize: "1.125rem", color: "var(--text-primary)", letterSpacing: "-0.02em" }}>
-                Pro<span style={{ color: "var(--accent-blue)" }}>Career</span>Labs
-              </span>
             </Link>
             <p style={{ color: "var(--text-secondary)", fontSize: "0.9rem", lineHeight: 1.7, marginBottom: "1.5rem", maxWidth: 280 }}>
               AI-powered education platform helping Indian professionals earn more, grow faster, and build careers that matter.

@@ -336,7 +336,7 @@ export default function WorkshopEnrollButton({
               {/* Referral / Coupon Code */}
               <div>
                 <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
-                  Referral / Coupon Code (Optional — Use LAUNCH10 for 10% Off)
+                  Referral / Coupon Code
                 </label>
                 <div style={{ display: "flex", gap: "0.5rem" }}>
                   <input
@@ -347,7 +347,6 @@ export default function WorkshopEnrollButton({
                       if (couponError) setCouponError("");
                       if (appliedCoupon) setAppliedCoupon(null);
                     }}
-                    placeholder="e.g. LAUNCH10"
                     style={{
                       flex: 1,
                       background: "var(--bg-surface-muted)",

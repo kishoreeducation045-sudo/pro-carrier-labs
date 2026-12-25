@@ -132,39 +132,28 @@ export default function Navbar({ tickerItems }: NavbarProps = {}) {
           {/* Logo */}
           <Link
             href="/"
+            aria-label="ProCareerLabs Home"
             style={{
-              display: "flex",
+              display: "inline-flex",
               alignItems: "center",
-              gap: "0.5rem",
               textDecoration: "none",
               flexShrink: 0,
+              cursor: "pointer",
             }}
           >
             <img
               src="/logo.jpeg"
               alt="ProCareerLabs Logo"
-              width={34}
-              height={34}
+              width={48}
+              height={48}
               style={{
-                width: 34,
-                height: 34,
+                width: 48,
+                height: 48,
                 borderRadius: 10,
                 objectFit: "contain",
                 flexShrink: 0,
               }}
             />
-            <span
-              className="navbar-logo-text"
-              style={{
-                fontWeight: 800,
-                fontSize: "1.0625rem",
-                color: "var(--text-primary)",
-                letterSpacing: "-0.02em",
-                whiteSpace: "nowrap",
-              }}
-            >
-              Pro<span style={{ color: "var(--accent-blue)" }}>Career</span>Labs
-            </span>
           </Link>
 
           {/* Desktop Nav Links */}
