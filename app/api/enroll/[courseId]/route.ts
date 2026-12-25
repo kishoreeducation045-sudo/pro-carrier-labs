@@ -2,6 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { razorpayInstance } from "@/lib/razorpay";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 import { appendToGoogleSheet } from "@/lib/google-sheets";
+import {
+  MASTER_COUPON,
+  calculateDiscountedPrice,
+  findPaidEnrollmentForWorkshop,
+} from "@/lib/referrals";
 
 export async function POST(
   request: NextRequest,
@@ -105,7 +110,53 @@ export async function POST(
     const finalCourseId = targetCourse.id;
     const finalCourseTitle = targetCourse.title || "AI Masterclass";
     const finalCourseSlug = targetCourse.slug || "ai-masterclass";
-    const finalPrice = targetCourse.price_inr || 299;
+    const originalPrice = Number(targetCourse.price_inr || 299);
+
+    // Block duplicate paid registration for same email & workshop
+    const alreadyPaid = await findPaidEnrollmentForWorkshop(
+      adminSupabase,
+      effectiveEmail,
+      finalCourseId
+    );
+    if (alreadyPaid) {
+      return NextResponse.json(
+        { error: "You have already registered for this workshop with this email." },
+        { status: 409 }
+      );
+    }
+
+    // Validate optional referral / coupon code
+    let appliedCoupon = "";
+    let finalPrice = originalPrice;
+    const rawCoupon = String(body.couponCode || "").trim().toUpperCase();
+
+    if (rawCoupon) {
+      if (rawCoupon === MASTER_COUPON) {
+        appliedCoupon = MASTER_COUPON;
+        finalPrice = calculateDiscountedPrice(originalPrice);
+      } else {
+        const { data: refOwner } = await adminSupabase
+          .from("referral_codes")
+          .select("code, owner_email")
+          .eq("code", rawCoupon)
+          .maybeSingle();
+
+        if (!refOwner) {
+          return NextResponse.json(
+            { error: "Invalid referral or coupon code." },
+            { status: 400 }
+          );
+        }
+        if (refOwner.owner_email === effectiveEmail) {
+          return NextResponse.json(
+            { error: "You cannot apply your own referral code." },
+            { status: 400 }
+          );
+        }
+        appliedCoupon = refOwner.code;
+        finalPrice = calculateDiscountedPrice(originalPrice);
+      }
+    }
 
     // Check if student profile exists for pre-fill
     const { data: profile } = await adminSupabase
@@ -131,6 +182,9 @@ export async function POST(
           userEmail: effectiveEmail,
           userName: effectiveName,
           userPhone: effectivePhone || profile?.phone || "",
+          appliedCoupon,
+          originalPrice: String(originalPrice),
+          discountedPrice: String(finalPrice),
         },
       });
     } catch (orderErr) {
@@ -165,6 +219,9 @@ export async function POST(
       courseId: finalCourseId,
       courseName: finalCourseTitle,
       courseSlug: finalCourseSlug,
+      appliedCoupon,
+      originalPrice,
+      discountedPrice: finalPrice,
       userId: effectiveUserId,
       studentId: profile?.student_id,
       prefill: {

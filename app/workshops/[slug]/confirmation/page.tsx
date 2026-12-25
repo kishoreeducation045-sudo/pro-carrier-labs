@@ -8,7 +8,7 @@ export const revalidate = 0;
 
 interface ConfirmationPageProps {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ studentId?: string; utr?: string; orderId?: string }>;
+  searchParams: Promise<{ studentId?: string; utr?: string; orderId?: string; ref?: string }>;
 }
 
 export default async function WorkshopConfirmationPage({
@@ -16,7 +16,7 @@ export default async function WorkshopConfirmationPage({
   searchParams,
 }: ConfirmationPageProps) {
   const { slug } = await params;
-  const { studentId, utr, orderId } = await searchParams;
+  const { studentId, utr, orderId, ref } = await searchParams;
 
   const adminSupabase = await createAdminClient();
 
@@ -96,7 +96,7 @@ export default async function WorkshopConfirmationPage({
               border: "1px solid var(--border-subtle)",
               borderRadius: 16,
               padding: "1.5rem",
-              marginBottom: "2rem",
+              marginBottom: "1.5rem",
               textAlign: "left",
             }}
           >
@@ -126,6 +126,29 @@ export default async function WorkshopConfirmationPage({
               </div>
             </div>
           </div>
+
+          {ref && (
+            <div
+              style={{
+                background: "var(--accent-blue-soft)",
+                border: "1px solid var(--accent-blue-border)",
+                borderRadius: 16,
+                padding: "1.25rem 1.5rem",
+                marginBottom: "2rem",
+                textAlign: "center",
+              }}
+            >
+              <div style={{ fontSize: "0.75rem", fontWeight: 800, color: "var(--accent-blue-text)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "0.35rem" }}>
+                Your Active Referral Code — Earn ₹20 Per Referral
+              </div>
+              <div style={{ fontSize: "1.375rem", fontWeight: 900, fontFamily: "monospace", color: "var(--text-primary)", marginBottom: "0.35rem" }}>
+                {ref}
+              </div>
+              <p style={{ margin: 0, fontSize: "0.8125rem", color: "var(--text-secondary)" }}>
+                Share this code with friends! They get an instant 10% off, and you earn ₹20 and climb the Leaderboard.
+              </p>
+            </div>
+          )}
 
           {/* WhatsApp Workshop Access Banner */}
           <div

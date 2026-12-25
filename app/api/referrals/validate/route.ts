@@ -1,0 +1,94 @@
+import { NextRequest, NextResponse } from "next/server";
+import { createAdminClient } from "@/lib/supabase/server";
+import {
+  MASTER_COUPON,
+  calculateDiscountedPrice,
+  findPaidEnrollmentForWorkshop,
+  previewReferralCodeForUser,
+} from "@/lib/referrals";
+
+export async function POST(request: NextRequest) {
+  try {
+    const body = await request.json();
+    const code = String(body.code || "").trim().toUpperCase();
+    const fullName = String(body.fullName || "").trim();
+    const email = String(body.email || "").trim().toLowerCase();
+    const courseId = String(body.courseId || "").trim();
+
+    if (!code) {
+      return NextResponse.json({ error: "Please enter a referral or coupon code." }, { status: 400 });
+    }
+    if (!courseId) {
+      return NextResponse.json({ error: "Workshop ID is required." }, { status: 400 });
+    }
+
+    const adminSupabase = await createAdminClient();
+
+    if (email) {
+      const alreadyPaid = await findPaidEnrollmentForWorkshop(adminSupabase, email, courseId);
+      if (alreadyPaid) {
+        return NextResponse.json(
+          { error: "This email is already registered for this workshop." },
+          { status: 409 }
+        );
+      }
+    }
+
+    const { data: course } = await adminSupabase
+      .from("courses")
+      .select("id, price_inr")
+      .eq("id", courseId)
+      .maybeSingle();
+
+    if (!course) {
+      return NextResponse.json({ error: "Workshop not found." }, { status: 404 });
+    }
+
+    let isValid = code === MASTER_COUPON;
+
+    if (!isValid) {
+      const { data: refCode } = await adminSupabase
+        .from("referral_codes")
+        .select("code, owner_email")
+        .eq("code", code)
+        .maybeSingle();
+
+      if (refCode) {
+        if (email && refCode.owner_email === email) {
+          return NextResponse.json(
+            { error: "You cannot apply your own referral code." },
+            { status: 400 }
+          );
+        }
+        isValid = true;
+      }
+    }
+
+    if (!isValid) {
+      return NextResponse.json(
+        { error: `Invalid referral code. Use ${MASTER_COUPON} or a valid friend's referral code.` },
+        { status: 404 }
+      );
+    }
+
+    const originalPrice = Number(course.price_inr || 99);
+    const discountedPrice = calculateDiscountedPrice(originalPrice);
+    const previewReferralCode = await previewReferralCodeForUser(
+      adminSupabase,
+      fullName || email.split("@")[0] || "PCL",
+      email
+    );
+
+    return NextResponse.json({
+      valid: true,
+      appliedCode: code,
+      originalPrice,
+      discountedPrice,
+      discountPercent: 10,
+      previewReferralCode,
+    });
+  } catch (error: unknown) {
+    console.error("Error validating referral code:", error);
+    return NextResponse.json({ error: "Could not validate referral code." }, { status: 500 });
+  }
+}

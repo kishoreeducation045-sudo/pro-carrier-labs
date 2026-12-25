@@ -2,7 +2,10 @@
 
 declare global {
   interface Window {
-    Razorpay: any;
+    Razorpay: new (options: Record<string, unknown>) => {
+      open: () => void;
+      on: (event: string, cb: (res: { error?: { description?: string } }) => void) => void;
+    };
   }
 }
 
@@ -33,13 +36,14 @@ export interface StudentRegistrationData {
   city?: string;
   state?: string;
   pincode?: string;
+  couponCode?: string;
 }
 
 export interface CheckoutOptions {
   courseId: string;
   courseTitle?: string;
-  onSuccess?: (data: any) => void;
-  onError?: (err: any) => void;
+  onSuccess?: (data: Record<string, unknown>) => void;
+  onError?: (err: Error) => void;
   onClose?: () => void;
   additionalStudentData?: StudentRegistrationData;
 }
@@ -90,7 +94,11 @@ export async function initiateCourseCheckout(options: CheckoutOptions) {
           if (onClose) onClose();
         },
       },
-      handler: async function (response: any) {
+      handler: async function (response: {
+        razorpay_order_id: string;
+        razorpay_payment_id: string;
+        razorpay_signature: string;
+      }) {
         try {
           // 4. Verify payment on server & save UTR + details to DB
           const verifyRes = await fetch("/api/payments/verify", {
@@ -109,6 +117,8 @@ export async function initiateCourseCheckout(options: CheckoutOptions) {
               city: additionalStudentData?.city,
               state: additionalStudentData?.state,
               pincode: additionalStudentData?.pincode,
+              appliedCoupon: orderData.appliedCoupon || additionalStudentData?.couponCode || "",
+              originalPrice: orderData.originalPrice,
             }),
           });
 
@@ -125,25 +135,29 @@ export async function initiateCourseCheckout(options: CheckoutOptions) {
             const slug = verifyData.courseSlug || orderData.courseSlug || "ai-masterclass";
             const studentCode = verifyData.studentId || "";
             const utr = verifyData.utrId || "";
-            window.location.href = `/workshops/${slug}/confirmation?studentId=${encodeURIComponent(studentCode)}&utr=${encodeURIComponent(utr)}&orderId=${encodeURIComponent(response.razorpay_order_id)}`;
+            const refCode = verifyData.referralCode || "";
+            window.location.href = `/workshops/${slug}/confirmation?studentId=${encodeURIComponent(studentCode)}&utr=${encodeURIComponent(utr)}&orderId=${encodeURIComponent(response.razorpay_order_id)}&ref=${encodeURIComponent(refCode)}`;
           }
-        } catch (verifyErr: any) {
-          if (onError) onError(verifyErr);
-          else alert(`Verification failed: ${verifyErr.message}`);
+        } catch (verifyErr: unknown) {
+          const errObj = verifyErr instanceof Error ? verifyErr : new Error("Verification failed");
+          if (onError) onError(errObj);
+          else alert(`Verification failed: ${errObj.message}`);
         }
       },
     };
 
     const rzp = new window.Razorpay(rzpOptions);
-    rzp.on("payment.failed", function (response: any) {
-      if (onError) onError(response.error);
-      else alert(`Payment Failed: ${response.error?.description || "Transaction cancelled"}`);
+    rzp.on("payment.failed", function (response: { error?: { description?: string } }) {
+      const desc = response.error?.description || "Transaction cancelled";
+      if (onError) onError(new Error(desc));
+      else alert(`Payment Failed: ${desc}`);
     });
 
     rzp.open();
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Checkout initiation error:", error);
-    if (onError) onError(error);
-    else alert(`Checkout error: ${error.message}`);
+    const errObj = error instanceof Error ? error : new Error("Checkout error");
+    if (onError) onError(errObj);
+    else alert(`Checkout error: ${errObj.message}`);
   }
 }

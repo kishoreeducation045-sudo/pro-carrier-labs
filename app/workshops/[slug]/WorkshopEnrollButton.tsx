@@ -28,6 +28,19 @@ export default function WorkshopEnrollButton({
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("");
 
+  // Referral / Coupon state
+  const [couponInput, setCouponInput] = useState("");
+  const [applyingCoupon, setApplyingCoupon] = useState(false);
+  const [couponError, setCouponError] = useState("");
+  const [appliedCoupon, setAppliedCoupon] = useState<{
+    appliedCode: string;
+    originalPrice: number;
+    discountedPrice: number;
+    previewReferralCode: string;
+  } | null>(null);
+
+  const effectivePrice = appliedCoupon ? appliedCoupon.discountedPrice : price;
+
   useEffect(() => {
     const supabase = createClient();
     supabase.auth.getUser().then(({ data }) => {
@@ -73,6 +86,44 @@ export default function WorkshopEnrollButton({
     setShowModal(true);
   };
 
+  const handleApplyCoupon = async () => {
+    const cleanCode = couponInput.trim().toUpperCase();
+    if (!cleanCode) {
+      setCouponError("Please enter a referral or coupon code.");
+      return;
+    }
+    setApplyingCoupon(true);
+    setCouponError("");
+    try {
+      const res = await fetch("/api/referrals/validate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          code: cleanCode,
+          fullName: fullName.trim(),
+          email: email.trim().toLowerCase(),
+          courseId: workshopId,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setAppliedCoupon(null);
+        setCouponError(data.error || "Invalid referral code.");
+      } else {
+        setAppliedCoupon({
+          appliedCode: data.appliedCode,
+          originalPrice: data.originalPrice,
+          discountedPrice: data.discountedPrice,
+          previewReferralCode: data.previewReferralCode,
+        });
+      }
+    } catch {
+      setCouponError("Unable to verify referral code. Please try again.");
+    } finally {
+      setApplyingCoupon(false);
+    }
+  };
+
   const handleProceedToPayment = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -86,6 +137,7 @@ export default function WorkshopEnrollButton({
           email: email.trim().toLowerCase(),
           phone: phone.trim(),
           city: city.trim(),
+          couponCode: appliedCoupon?.appliedCode || "",
         },
         onError: (err) => {
           setLoading(false);
@@ -162,6 +214,8 @@ export default function WorkshopEnrollButton({
               padding: "2rem",
               boxShadow: "var(--shadow-lg)",
               position: "relative",
+              maxHeight: "90vh",
+              overflowY: "auto",
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -279,6 +333,84 @@ export default function WorkshopEnrollButton({
                 />
               </div>
 
+              {/* Referral / Coupon Code */}
+              <div>
+                <label style={{ display: "block", color: "var(--text-secondary)", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.375rem" }}>
+                  Referral / Coupon Code (Optional — Use LAUNCH10 for 10% Off)
+                </label>
+                <div style={{ display: "flex", gap: "0.5rem" }}>
+                  <input
+                    type="text"
+                    value={couponInput}
+                    onChange={(e) => {
+                      setCouponInput(e.target.value.toUpperCase());
+                      if (couponError) setCouponError("");
+                      if (appliedCoupon) setAppliedCoupon(null);
+                    }}
+                    placeholder="e.g. LAUNCH10"
+                    style={{
+                      flex: 1,
+                      background: "var(--bg-surface-muted)",
+                      border: "1px solid var(--border-default)",
+                      borderRadius: 10,
+                      padding: "0.75rem 1rem",
+                      color: "var(--text-primary)",
+                      fontSize: "0.9375rem",
+                      textTransform: "uppercase",
+                      fontWeight: 600,
+                    }}
+                  />
+                  <button
+                    type="button"
+                    onClick={handleApplyCoupon}
+                    disabled={applyingCoupon}
+                    style={{
+                      background: "var(--accent-blue-soft)",
+                      color: "var(--accent-blue-text)",
+                      border: "1px solid var(--accent-blue-border)",
+                      borderRadius: 10,
+                      padding: "0 1.125rem",
+                      fontWeight: 700,
+                      fontSize: "0.875rem",
+                      cursor: applyingCoupon ? "not-allowed" : "pointer",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {applyingCoupon ? "Checking..." : "Apply"}
+                  </button>
+                </div>
+
+                {couponError && (
+                  <p style={{ margin: "0.375rem 0 0", fontSize: "0.75rem", color: "#ef4444", fontWeight: 600 }}>
+                    {couponError}
+                  </p>
+                )}
+
+                {appliedCoupon && (
+                  <div
+                    role="status"
+                    style={{
+                      marginTop: "0.625rem",
+                      padding: "0.75rem 0.875rem",
+                      borderRadius: 10,
+                      background: "rgba(16, 185, 129, 0.12)",
+                      border: "1px solid rgba(16, 185, 129, 0.35)",
+                      color: "var(--text-primary)",
+                      fontSize: "0.8125rem",
+                      lineHeight: 1.5,
+                    }}
+                  >
+                    <strong style={{ color: "#10b981", display: "block", marginBottom: "0.2rem" }}>
+                      10% Off Applied ({appliedCoupon.appliedCode}) — Pay ₹{appliedCoupon.discountedPrice} instead of ₹{appliedCoupon.originalPrice}!
+                    </strong>
+                    <span>
+                      Your referral code: <code style={{ fontWeight: 800, color: "var(--accent-blue-text)" }}>{appliedCoupon.previewReferralCode}</code>
+                      {" "}(activates once payment is completed — earn ₹20 per referral!).
+                    </span>
+                  </div>
+                )}
+              </div>
+
               <div
                 style={{
                   display: "flex",
@@ -318,7 +450,7 @@ export default function WorkshopEnrollButton({
                 }}
               >
                 {loading ? <Loader2 size={18} className="animate-spin" /> : <Zap size={18} fill="#fff" />}
-                {loading ? "Processing..." : `Proceed to Pay ₹${price}`}
+                {loading ? "Processing..." : `Proceed to Pay ₹${effectivePrice}`}
               </button>
 
               <p style={{ textAlign: "center", color: "var(--text-muted)", fontSize: "0.75rem", margin: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.375rem" }}>

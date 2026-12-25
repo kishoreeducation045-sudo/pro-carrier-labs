@@ -61,7 +61,7 @@ export default function Navbar({ tickerItems }: NavbarProps = {}) {
   const navLinks = [
     { label: "Workshops", href: "/workshops" },
     { label: "About", href: "/#instructor" },
-    { label: "Testimonials", href: "/#testimonials" },
+    { label: "Leaderboard", href: "/#leaderboard" },
     { label: "FAQ", href: "/#faq" },
     { label: "Contact", href: "/contact" },
   ];

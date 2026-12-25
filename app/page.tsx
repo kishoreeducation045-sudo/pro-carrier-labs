@@ -6,6 +6,7 @@ import StatsSection from "@/components/marketing/StatsSection";
 import PainPoints from "@/components/marketing/PainPoints";
 import BonusStack from "@/components/marketing/BonusStack";
 import CourseCatalog from "@/components/marketing/CourseCatalog";
+import LeaderboardSection from "@/components/marketing/LeaderboardSection";
 import InstructorSection from "@/components/marketing/InstructorSection";
 import FAQSection from "@/components/marketing/FAQSection";
 import Footer from "@/components/marketing/Footer";
@@ -40,19 +41,39 @@ async function getHomeData() {
       .eq("status", "published")
       .order("order_index", { ascending: true });
 
+    // Top 15 Referral Leaderboard (non-fatal if table not yet created)
+    let leaderboardEntries: { slNo: number; name: string; referrals: number }[] = [];
+    try {
+      const { data: leaders } = await supabase
+        .from("referral_codes")
+        .select("owner_name, referrals_count")
+        .gt("referrals_count", 0)
+        .order("referrals_count", { ascending: false })
+        .order("created_at", { ascending: true })
+        .limit(15);
+
+      leaderboardEntries = (leaders ?? []).map(
+        (row: { owner_name: string; referrals_count: number }, idx: number) => ({
+          slNo: idx + 1,
+          name: row.owner_name,
+          referrals: row.referrals_count,
+        })
+      );
+    } catch {}
+
     const settingsMap = Object.fromEntries(
-      (settings ?? []).map((s: any) => [s.key, s.value])
+      (settings ?? []).map((s: { key: string; value: string }) => [s.key, s.value])
     );
 
-    return { cohort, settingsMap, courses };
+    return { cohort, settingsMap, courses, leaderboardEntries };
   } catch {
     // DB not configured yet — return nulls (fallback to defaults)
-    return { cohort: null, settingsMap: {}, courses: null };
+    return { cohort: null, settingsMap: {}, courses: null, leaderboardEntries: [] };
   }
 }
 
 export default async function HomePage() {
-  const { cohort, settingsMap, courses } = await getHomeData();
+  const { cohort, settingsMap, courses, leaderboardEntries } = await getHomeData();
 
   let tickerItems: string[] | undefined;
   try {
@@ -89,7 +110,7 @@ export default async function HomePage() {
   }
 
   // Free Bonuses from admin CMS
-  let bonusesItems: any[] | undefined;
+  let bonusesItems: { title: string; value: number; description: string }[] | undefined;
   try {
     bonusesItems = settingsMap.bonuses_items ? JSON.parse(settingsMap.bonuses_items) : undefined;
   } catch {
@@ -106,7 +127,7 @@ export default async function HomePage() {
     instructorCredentials = undefined;
   }
 
-  let instructorStats: any[] | undefined;
+  let instructorStats: { label: string; value: string }[] | undefined;
   try {
     instructorStats = settingsMap.instructor_stats
       ? JSON.parse(settingsMap.instructor_stats)
@@ -116,7 +137,7 @@ export default async function HomePage() {
   }
 
   // FAQ from admin CMS
-  let faqItems: any[] | undefined;
+  let faqItems: { q: string; a: string }[] | undefined;
   try {
     faqItems = settingsMap.faq_items
       ? JSON.parse(settingsMap.faq_items)
@@ -165,6 +186,11 @@ export default async function HomePage() {
 
       {/* Course Catalog */}
       <CourseCatalog courses={courses ?? undefined} />
+
+      <div className="section-divider" />
+
+      {/* Top 15 Referral Leaderboard */}
+      <LeaderboardSection entries={leaderboardEntries} />
 
       <div className="section-divider" />
 

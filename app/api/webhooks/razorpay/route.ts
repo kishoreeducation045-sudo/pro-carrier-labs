@@ -1,7 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import crypto from "crypto";
 import { createAdminClient } from "@/lib/supabase/server";
 import { appendToGoogleSheet, sendEmailViaAppsScript } from "@/lib/google-sheets";
+import {
+  ensureActiveReferralCode,
+  recordReferralUsageAndCredit,
+} from "@/lib/referrals";
 
 export async function POST(request: NextRequest) {
   try {
@@ -134,6 +139,33 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    let generatedReferralCode = "";
+    try {
+      if (studentEmail) {
+        generatedReferralCode = await ensureActiveReferralCode(adminSupabase, {
+          email: studentEmail,
+          fullName: studentName,
+          phone: studentPhone,
+        });
+      }
+      if (notes.appliedCoupon && studentEmail && courseId) {
+        await recordReferralUsageAndCredit(adminSupabase, {
+          usedCode: String(notes.appliedCoupon),
+          buyerEmail: studentEmail,
+          buyerName: studentName,
+          buyerPhone: studentPhone,
+          courseId,
+          courseTitle: courseName,
+          originalPrice: Number(notes.originalPrice || amountPaid),
+          discountedPrice: amountPaid,
+          paymentId: payment.id,
+        });
+        revalidatePath("/");
+      }
+    } catch (refErr) {
+      console.warn("Webhook referral warning:", refErr);
+    }
+
     await appendToGoogleSheet({
       event: "Payment Verified",
       studentId: studentCode,
@@ -176,6 +208,7 @@ export async function POST(request: NextRequest) {
           .replace(/\{\{workshop\}\}/g, courseName)
           .replace(/\{\{amount\}\}/g, String(amountPaid))
           .replace(/\{\{student_id\}\}/g, studentCode)
+          .replace(/\{\{referral_code\}\}/g, generatedReferralCode || "")
           .replace(/\{\{whatsapp_link\}\}/g, whatsappLink || "Link will be shared shortly.");
 
       await sendEmailViaAppsScript({

@@ -13,6 +13,7 @@ import {
   LogOut,
   ExternalLink,
   LayoutTemplate,
+  Trophy,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import ThemeToggle from "../ThemeToggle";
@@ -39,6 +40,7 @@ export default function AdminSidebar() {
     { name: "Changes in Website", href: "/admin/website-content", icon: <LayoutTemplate size={18} /> },
     { name: "Workshop Management", href: "/admin/workshops", icon: <BookOpen size={18} /> },
     { name: "Users & Details", href: "/admin/users", icon: <UserCheck size={18} /> },
+    { name: "Leaderboard", href: "/admin/leaderboard", icon: <Trophy size={18} /> },
     { name: "Students & UTRs", href: "/admin/students", icon: <Receipt size={18} /> },
     { name: "Refunds & Invoices", href: "/admin/refunds", icon: <RotateCcw size={18} /> },
     { name: "Admin Roles", href: "/admin/admins", icon: <Shield size={18} /> },

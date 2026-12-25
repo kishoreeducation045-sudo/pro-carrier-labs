@@ -47,6 +47,7 @@ export default function EmailDraftTab({
       .replace(/\{\{workshop\}\}/g, "AI Masterclass")
       .replace(/\{\{amount\}\}/g, "99")
       .replace(/\{\{student_id\}\}/g, "PCL-2026-12345")
+      .replace(/\{\{referral_code\}\}/g, "RAH-LAUNCH10")
       .replace(
         /\{\{whatsapp_link\}\}/g,
         whatsappLink.trim() || "https://chat.whatsapp.com/your-group-link"
@@ -249,7 +250,7 @@ export default function EmailDraftTab({
               <span style={{ fontSize: "0.75rem", color: "var(--text-muted)", fontWeight: 600 }}>
                 Supported placeholders:
               </span>
-              {["{{name}}", "{{workshop}}", "{{amount}}", "{{student_id}}", "{{whatsapp_link}}", "{{gif}}"].map(
+              {["{{name}}", "{{workshop}}", "{{amount}}", "{{student_id}}", "{{referral_code}}", "{{whatsapp_link}}", "{{gif}}"].map(
                 (tag) => (
                   <code
                     key={tag}

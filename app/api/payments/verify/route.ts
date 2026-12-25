@@ -1,8 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 import { verifyRazorpaySignature, fetchRazorpayPaymentDetails } from "@/lib/razorpay";
 import { sendEnrollmentConfirmationEmail } from "@/lib/resend";
 import { appendToGoogleSheet, sendEmailViaAppsScript } from "@/lib/google-sheets";
+import {
+  ensureActiveReferralCode,
+  recordReferralUsageAndCredit,
+} from "@/lib/referrals";
 
 export async function POST(request: NextRequest) {
   try {
@@ -28,6 +33,8 @@ export async function POST(request: NextRequest) {
       userId,
       email,
       fullName,
+      appliedCoupon,
+      originalPrice,
     } = body;
 
     if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature || !course_id) {
@@ -188,6 +195,34 @@ export async function POST(request: NextRequest) {
       console.error("Error creating enrollment record:", enrollError);
     }
 
+    // 5b. Activate buyer's own referral code (only after payment succeeds!) & credit referrer
+    let generatedReferralCode = "";
+    try {
+      if (studentEmail) {
+        generatedReferralCode = await ensureActiveReferralCode(adminSupabase, {
+          email: studentEmail,
+          fullName: studentName,
+          phone: phone || studentProfile?.phone || paymentDetails.contact || "",
+        });
+      }
+      if (appliedCoupon && studentEmail) {
+        await recordReferralUsageAndCredit(adminSupabase, {
+          usedCode: String(appliedCoupon),
+          buyerEmail: studentEmail,
+          buyerName: studentName,
+          buyerPhone: phone || studentProfile?.phone || paymentDetails.contact || "",
+          courseId: course_id,
+          courseTitle,
+          originalPrice: Number(originalPrice || course?.price_inr || amountPaid),
+          discountedPrice: Number(amountPaid),
+          paymentId: razorpay_payment_id,
+        });
+        revalidatePath("/");
+      }
+    } catch (refErr) {
+      console.warn("Referral activation/credit warning:", refErr);
+    }
+
     // 6. Sync verified payment to Google Sheets if configured
     await appendToGoogleSheet({
       event: "Payment Verified",
@@ -234,6 +269,7 @@ export async function POST(request: NextRequest) {
             .replace(/\{\{workshop\}\}/g, courseTitle)
             .replace(/\{\{amount\}\}/g, String(amountPaid))
             .replace(/\{\{student_id\}\}/g, studentProfile?.student_id || "PCL-PENDING")
+            .replace(/\{\{referral_code\}\}/g, generatedReferralCode || "")
             .replace(/\{\{whatsapp_link\}\}/g, whatsappLink || "Link will be shared shortly.");
 
         await sendEmailViaAppsScript({
@@ -263,6 +299,7 @@ export async function POST(request: NextRequest) {
       enrollmentId: enrollment?.id,
       studentId: studentProfile?.student_id,
       utrId: paymentDetails.utrId,
+      referralCode: generatedReferralCode,
       courseId: course_id,
       courseSlug,
     });
