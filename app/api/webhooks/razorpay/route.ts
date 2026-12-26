@@ -63,7 +63,32 @@ export async function POST(request: NextRequest) {
     const studentPhone = String(notes.userPhone || payment.contact || "").trim();
     let targetUserId = notes.userId || "";
 
-    if (!targetUserId && studentEmail) {
+    if (targetUserId) {
+      const { data: byId } = await adminSupabase
+        .from("users")
+        .select("id")
+        .eq("id", targetUserId)
+        .maybeSingle();
+      if (!byId) {
+        if (studentEmail) {
+          const { data: byEmail } = await adminSupabase
+            .from("users")
+            .select("id")
+            .eq("email", studentEmail)
+            .maybeSingle();
+          if (byEmail) {
+            targetUserId = byEmail.id;
+          } else {
+            await adminSupabase.from("users").insert({
+              id: targetUserId,
+              email: studentEmail,
+              full_name: studentName,
+              role: "student",
+            });
+          }
+        }
+      }
+    } else if (studentEmail) {
       const { data: existingUser } = await adminSupabase
         .from("users")
         .select("id")
@@ -160,8 +185,10 @@ export async function POST(request: NextRequest) {
           discountedPrice: amountPaid,
           paymentId: payment.id,
         });
-        revalidatePath("/");
       }
+      revalidatePath("/");
+      revalidatePath("/admin");
+      revalidatePath("/admin/leaderboard");
     } catch (refErr) {
       console.warn("Webhook referral warning:", refErr);
     }

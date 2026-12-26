@@ -41,28 +41,69 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Missing payment parameters" }, { status: 400 });
     }
 
-    // Determine target user ID
-    let targetUserId = user?.id || userId;
-    if (!targetUserId && email) {
+    // Determine target user ID & guarantee public.users row exists (prevents FK failures on transactions/enrollments)
+    const cleanInputEmail = String(email || user?.email || "").trim().toLowerCase();
+    const fallbackName = String(fullName || user?.user_metadata?.full_name || cleanInputEmail.split("@")[0] || "Workshop Attendee").trim();
+    let targetUserId = user?.id || userId || "";
+
+    if (targetUserId) {
+      const { data: byId } = await adminSupabase
+        .from("users")
+        .select("id")
+        .eq("id", targetUserId)
+        .maybeSingle();
+
+      if (!byId) {
+        if (cleanInputEmail) {
+          const { data: byEmail } = await adminSupabase
+            .from("users")
+            .select("id")
+            .eq("email", cleanInputEmail)
+            .maybeSingle();
+          if (byEmail) {
+            targetUserId = byEmail.id;
+          } else {
+            await adminSupabase.from("users").insert({
+              id: targetUserId,
+              email: cleanInputEmail,
+              full_name: fallbackName,
+              role: "student",
+            });
+          }
+        } else {
+          await adminSupabase.from("users").insert({
+            id: targetUserId,
+            email: `${razorpay_payment_id}@guest.procareerlabs.com`,
+            full_name: fallbackName,
+            role: "student",
+          });
+        }
+      }
+    } else if (cleanInputEmail) {
       const { data: u } = await adminSupabase
         .from("users")
         .select("id")
-        .eq("email", String(email).trim().toLowerCase())
+        .eq("email", cleanInputEmail)
         .maybeSingle();
-      if (u) targetUserId = u.id;
-    }
-
-    if (!targetUserId) {
-      // Auto-create user record if completely new
-      const newId = crypto.randomUUID();
-      const studentEmail = email || `${razorpay_payment_id}@guest.procareerlabs.com`;
+      if (u) {
+        targetUserId = u.id;
+      } else {
+        targetUserId = crypto.randomUUID();
+        await adminSupabase.from("users").insert({
+          id: targetUserId,
+          email: cleanInputEmail,
+          full_name: fallbackName,
+          role: "student",
+        });
+      }
+    } else {
+      targetUserId = crypto.randomUUID();
       await adminSupabase.from("users").insert({
-        id: newId,
-        email: studentEmail,
-        full_name: fullName || "Workshop Attendee",
+        id: targetUserId,
+        email: `${razorpay_payment_id}@guest.procareerlabs.com`,
+        full_name: fallbackName,
         role: "student",
       });
-      targetUserId = newId;
     }
 
     // 1. Verify Razorpay cryptographic HMAC signature
@@ -171,6 +212,10 @@ export async function POST(request: NextRequest) {
 
     if (txError) {
       console.error("Error creating transaction record:", txError);
+      return NextResponse.json(
+        { error: `Could not record payment transaction: ${txError.message}` },
+        { status: 500 }
+      );
     }
 
     // 5. Create or activate enrollment record
@@ -217,8 +262,10 @@ export async function POST(request: NextRequest) {
           discountedPrice: Number(amountPaid),
           paymentId: razorpay_payment_id,
         });
-        revalidatePath("/");
       }
+      revalidatePath("/");
+      revalidatePath("/admin");
+      revalidatePath("/admin/leaderboard");
     } catch (refErr) {
       console.warn("Referral activation/credit warning:", refErr);
     }

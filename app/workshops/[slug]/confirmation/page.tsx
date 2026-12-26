@@ -2,7 +2,7 @@ import Link from "next/link";
 import Navbar from "@/components/marketing/Navbar";
 import Footer from "@/components/marketing/Footer";
 import { createAdminClient } from "@/lib/supabase/server";
-import { CheckCircle2, MessageSquare, ArrowRight, Ticket } from "lucide-react";
+import { CheckCircle2, Ticket } from "lucide-react";
 
 export const revalidate = 0;
 
@@ -149,50 +149,6 @@ export default async function WorkshopConfirmationPage({
               </p>
             </div>
           )}
-
-          {/* WhatsApp Workshop Access Banner */}
-          <div
-            style={{
-              background: "var(--accent-green-soft)",
-              border: "1px solid var(--accent-green-border)",
-              borderRadius: 18,
-              padding: "1.75rem",
-              marginBottom: "2rem",
-              textAlign: "center",
-            }}
-          >
-            <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", color: "var(--accent-green)", fontWeight: 800, fontSize: "0.875rem", marginBottom: "0.5rem" }}>
-              <MessageSquare size={18} /> STEP 1: JOIN THE PRIVATE WHATSAPP GROUP
-            </div>
-            <h3 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "0 0 0.5rem", color: "var(--text-primary)" }}>
-              Receive Zoom Links, Prompts & Workbook
-            </h3>
-            <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", margin: "0 0 1.25rem", lineHeight: 1.5 }}>
-              Neeraj will share the private meeting links, agenda checklist, and all 5 free bonuses directly inside this group.
-            </p>
-
-            <a
-              href="https://chat.whatsapp.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.625rem",
-                background: "#25d366",
-                color: "#0a0f1e",
-                fontWeight: 900,
-                fontSize: "1rem",
-                padding: "0.875rem 2rem",
-                borderRadius: 9999,
-                textDecoration: "none",
-                boxShadow: "0 4px 20px rgba(37, 211, 102, 0.4)",
-                transition: "all 0.2s",
-              }}
-            >
-              <MessageSquare size={18} /> Join WhatsApp Workshop Group <ArrowRight size={18} />
-            </a>
-          </div>
 
           {/* Navigation Action */}
           <div style={{ display: "flex", justifyContent: "center", gap: "1rem" }}>

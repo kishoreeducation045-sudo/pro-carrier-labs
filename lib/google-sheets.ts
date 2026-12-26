@@ -19,7 +19,7 @@ export async function appendToGoogleSheet(row: SheetEnrollmentRow): Promise<void
 
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 4500);
+    const timer = setTimeout(() => controller.abort(), 12000);
     await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -55,7 +55,7 @@ export async function sendEmailViaAppsScript(
 
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5000);
+    const timer = setTimeout(() => controller.abort(), 12000);
     await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
