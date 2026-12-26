@@ -8,6 +8,7 @@ export default function ReconcilePaymentBox() {
   const router = useRouter();
   const [paymentId, setPaymentId] = useState("");
   const [couponCode, setCouponCode] = useState("");
+  const [resendIfExists, setResendIfExists] = useState(true);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
 
@@ -24,15 +25,18 @@ export default function ReconcilePaymentBox() {
         body: JSON.stringify({
           paymentId: paymentId.trim(),
           couponCode: couponCode.trim().toUpperCase(),
+          resendIfExists,
         }),
       });
       const data = await res.json();
       if (!res.ok) {
         setResult({ ok: false, text: data.error || "Failed to sync payment." });
       } else {
-        setResult({ ok: true, text: data.message });
-        setPaymentId("");
-        setCouponCode("");
+        setResult({ ok: data.success !== false, text: data.message });
+        if (data.success !== false) {
+          setPaymentId("");
+          setCouponCode("");
+        }
         router.refresh();
       }
     } catch {
@@ -116,6 +120,25 @@ export default function ReconcilePaymentBox() {
           {loading ? "Syncing..." : "Sync & Send Email"}
         </button>
       </form>
+
+      <label
+        style={{
+          marginTop: "0.625rem",
+          display: "inline-flex",
+          alignItems: "center",
+          gap: "0.4rem",
+          fontSize: "0.75rem",
+          color: "var(--text-secondary)",
+          cursor: "pointer",
+        }}
+      >
+        <input
+          type="checkbox"
+          checked={resendIfExists}
+          onChange={(e) => setResendIfExists(e.target.checked)}
+        />
+        Resend confirmation email even if payment is already synced
+      </label>
 
       {result && (
         <div

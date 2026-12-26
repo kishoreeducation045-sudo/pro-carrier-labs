@@ -37,6 +37,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const paymentId = String(body.paymentId || "").trim();
     const fallbackCoupon = String(body.couponCode || "").trim().toUpperCase();
+    const resendIfExists = Boolean(body.resendIfExists);
 
     if (!paymentId || !paymentId.startsWith("pay_")) {
       return NextResponse.json(
@@ -48,15 +49,91 @@ export async function POST(request: NextRequest) {
     // Check if already synced
     const { data: existingTx } = await adminSupabase
       .from("transactions")
-      .select("id")
+      .select("id, student_name, student_email, student_id_code, amount_inr, razorpay_utr_id, course_id")
       .eq("razorpay_payment_id", paymentId)
       .maybeSingle();
 
-    if (existingTx) {
+    if (existingTx && !resendIfExists) {
       return NextResponse.json(
         { error: `Payment ${paymentId} is already recorded in Platform Overview.` },
         { status: 409 }
       );
+    }
+
+    if (existingTx && resendIfExists) {
+      const targetEmail = String(existingTx.student_email || "").trim().toLowerCase();
+      const targetName = String(existingTx.student_name || "Learner").trim();
+      const targetCode = String(existingTx.student_id_code || "PCL-MEMBER");
+      const targetAmount = Number(existingTx.amount_inr || 90);
+      let courseTitle = "AI Workshop";
+      let zoomLink = "";
+      if (existingTx.course_id) {
+        const { data: c } = await adminSupabase
+          .from("courses")
+          .select("title, zoom_link")
+          .eq("id", existingTx.course_id)
+          .maybeSingle();
+        if (c) {
+          courseTitle = c.title || courseTitle;
+          zoomLink = c.zoom_link || "";
+        }
+      }
+      const refCode = targetEmail
+        ? await ensureActiveReferralCode(adminSupabase, { email: targetEmail, fullName: targetName })
+        : "";
+      const { data: emailSettings } = await adminSupabase
+        .from("site_settings")
+        .select("key, value")
+        .in("key", [
+          "enrollment_whatsapp_link",
+          "enrollment_email_gif_url",
+          "enrollment_email_subject",
+          "enrollment_email_body",
+        ]);
+      const emailMap = Object.fromEntries(
+        (emailSettings ?? []).map((s: { key: string; value: string }) => [s.key, s.value])
+      );
+      const whatsappLink = emailMap.enrollment_whatsapp_link || "";
+      const gifUrl = emailMap.enrollment_email_gif_url || "";
+      const rawSubject =
+        emailMap.enrollment_email_subject ||
+        "Welcome to {{workshop}}, {{name}}! Your WhatsApp Access";
+      const rawBody =
+        emailMap.enrollment_email_body ||
+        `Hi {{name}},\n\nThank you for enrolling in {{workshop}} (₹{{amount}})!\n\nYour Student ID: {{student_id}}\n\nJoin our private WhatsApp community for live session links, updates, and bonus materials:\n{{whatsapp_link}}\n\nSee you in the live session!\nTeam ProCareerLabs`;
+
+      const interpolate = (tpl: string) =>
+        tpl
+          .replace(/\{\{name\}\}/g, targetName)
+          .replace(/\{\{workshop\}\}/g, courseTitle)
+          .replace(/\{\{amount\}\}/g, String(targetAmount))
+          .replace(/\{\{student_id\}\}/g, targetCode)
+          .replace(/\{\{referral_code\}\}/g, refCode || "")
+          .replace(/\{\{whatsapp_link\}\}/g, whatsappLink || "Link will be shared shortly.");
+
+      const appsRes = await sendEmailViaAppsScript({
+        to: targetEmail,
+        subject: interpolate(rawSubject),
+        body: interpolate(rawBody),
+        gifUrl,
+      });
+
+      await sendEnrollmentConfirmationEmail({
+        to: targetEmail,
+        name: targetName,
+        courseTitle,
+        amount: targetAmount,
+        utrId: String(existingTx.razorpay_utr_id || paymentId),
+        studentId: targetCode,
+        zoomLink,
+      });
+
+      return NextResponse.json({
+        success: appsRes.ok,
+        message: appsRes.ok
+          ? `Confirmation email re-sent to ${targetEmail} (Referral code: ${refCode || "N/A"}).`
+          : `Payment already synced, but email failed: ${appsRes.detail}`,
+      });
     }
 
     // Fetch payment + order from Razorpay
@@ -285,6 +362,7 @@ export async function POST(request: NextRequest) {
       paymentOrUtrId: String(utrId),
     });
 
+    let emailNote = "No student email found on payment.";
     if (studentEmail) {
       const { data: emailSettings } = await adminSupabase
         .from("site_settings")
@@ -317,12 +395,13 @@ export async function POST(request: NextRequest) {
           .replace(/\{\{referral_code\}\}/g, generatedReferralCode || "")
           .replace(/\{\{whatsapp_link\}\}/g, whatsappLink || "Link will be shared shortly.");
 
-      await sendEmailViaAppsScript({
+      const appsRes = await sendEmailViaAppsScript({
         to: studentEmail,
         subject: interpolate(rawSubject),
         body: interpolate(rawBody),
         gifUrl,
       });
+      emailNote = appsRes.ok ? `Email sent to ${studentEmail}.` : `Email warning: ${appsRes.detail}`;
 
       await sendEnrollmentConfirmationEmail({
         to: studentEmail,
@@ -341,7 +420,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: `Synced ₹${amountPaid} payment for ${studentEmail || paymentId}, updated Leaderboard, and sent confirmation email.`,
+      message: `Synced ₹${amountPaid} payment for ${studentEmail || paymentId} & updated Leaderboard. ${emailNote}`,
     });
   } catch (error: unknown) {
     const msg = error instanceof Error ? error.message : "Failed to reconcile payment";

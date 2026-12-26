@@ -45,18 +45,28 @@ export interface AppsScriptEmailPayload {
   gifUrl?: string;
 }
 
+export interface EmailDispatchResult {
+  ok: boolean;
+  detail: string;
+}
+
 export async function sendEmailViaAppsScript(
   payload: AppsScriptEmailPayload
-): Promise<void> {
+): Promise<EmailDispatchResult> {
   const webhookUrl =
     process.env.GOOGLE_APPS_SCRIPT_EMAIL_URL?.trim() ||
     process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim();
-  if (!webhookUrl || !payload.to) return;
+  if (!webhookUrl) {
+    return { ok: false, detail: "GOOGLE_SHEETS_WEBHOOK_URL is not set in environment variables." };
+  }
+  if (!payload.to) {
+    return { ok: false, detail: "No recipient email address." };
+  }
 
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 12000);
-    await fetch(webhookUrl, {
+    const res = await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -69,7 +79,17 @@ export async function sendEmailViaAppsScript(
       signal: controller.signal,
     });
     clearTimeout(timer);
+    const text = await res.text().catch(() => "");
+    if (!res.ok) {
+      return { ok: false, detail: `Apps Script HTTP ${res.status}: ${text.slice(0, 160)}` };
+    }
+    if (/error|exception|not found|unauthorized/i.test(text) && !/"ok"\s*:\s*true|"success"\s*:\s*true/i.test(text)) {
+      return { ok: false, detail: `Apps Script error: ${text.slice(0, 160)}` };
+    }
+    return { ok: true, detail: `Email sent to ${payload.to}` };
   } catch (err) {
+    const msg = err instanceof Error ? err.message : "Unknown fetch error";
     console.warn("Apps Script email dispatch skipped:", err);
+    return { ok: false, detail: `Apps Script request failed: ${msg}` };
   }
 }
