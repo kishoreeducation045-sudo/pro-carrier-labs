@@ -3,8 +3,15 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 export const MASTER_COUPON = "LAUNCH10";
 export const COMMISSION_PER_REFERRAL_INR = 20;
 
-export function calculateDiscountedPrice(originalPrice: number): number {
-  return Math.ceil(Number(originalPrice) * 0.9);
+export function calculateDiscountedPrice(
+  originalPrice: number,
+  customDiscountInr?: number | null
+): number {
+  const base = Number(originalPrice);
+  if (customDiscountInr !== undefined && customDiscountInr !== null && !Number.isNaN(Number(customDiscountInr))) {
+    return Math.max(1, Math.round(base - Number(customDiscountInr)));
+  }
+  return Math.ceil(base * 0.9);
 }
 
 export function getNamePrefix(fullName: string): string {
@@ -156,11 +163,13 @@ export async function recordReferralUsageAndCredit(
   let referrerEmail: string | null = null;
   let referrerId: string | null = null;
   let currentCount = 0;
+  let commissionInr = COMMISSION_PER_REFERRAL_INR;
+  let offerNote = "";
 
   if (cleanCode !== MASTER_COUPON) {
     const { data: owner } = await adminSupabase
       .from("referral_codes")
-      .select("id, owner_email, referrals_count")
+      .select("id, owner_email, referrals_count, commission_inr, offer_note")
       .eq("code", cleanCode)
       .maybeSingle();
 
@@ -168,6 +177,10 @@ export async function recordReferralUsageAndCredit(
       referrerEmail = owner.owner_email;
       referrerId = owner.id;
       currentCount = Number(owner.referrals_count || 0);
+      if (owner.commission_inr !== null && owner.commission_inr !== undefined) {
+        commissionInr = Number(owner.commission_inr);
+      }
+      offerNote = owner.offer_note || "";
     }
   }
 
@@ -181,7 +194,8 @@ export async function recordReferralUsageAndCredit(
     course_title: params.courseTitle,
     original_price: params.originalPrice,
     discounted_price: params.discountedPrice,
-    commission_inr: referrerEmail ? COMMISSION_PER_REFERRAL_INR : 0,
+    commission_inr: referrerEmail ? commissionInr : 0,
+    offer_note: offerNote,
     payment_id: params.paymentId,
   });
 

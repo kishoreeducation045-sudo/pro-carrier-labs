@@ -91,3 +91,122 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ error: msg }, { status: 500 });
   }
 }
+
+export async function POST(request: NextRequest) {
+  const auth = await verifyAdmin();
+  if (!auth.ok) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: auth.status });
+  }
+
+  try {
+    const body = await request.json();
+    const code = String(body.code || "")
+      .trim()
+      .toUpperCase()
+      .replace(/\s+/g, "");
+    const ownerName = String(body.owner_name || "").trim();
+    const ownerEmail = String(body.owner_email || "").trim().toLowerCase();
+    const ownerPhone = String(body.owner_phone || "").trim();
+    const offerNote = String(body.offer_note || "").trim();
+
+    const rawDiscount = body.discount_inr;
+    const discountInr =
+      rawDiscount !== undefined && rawDiscount !== null && String(rawDiscount).trim() !== ""
+        ? Math.max(0, Math.round(Number(rawDiscount)))
+        : null;
+
+    const rawCommission = body.commission_inr;
+    const commissionInr =
+      rawCommission !== undefined && rawCommission !== null && String(rawCommission).trim() !== ""
+        ? Math.max(0, Math.round(Number(rawCommission)))
+        : null;
+
+    if (!code) {
+      return NextResponse.json({ error: "Referral code is required." }, { status: 400 });
+    }
+    if (code === "LAUNCH10") {
+      return NextResponse.json(
+        { error: "LAUNCH10 is the built-in master coupon and cannot be duplicated." },
+        { status: 400 }
+      );
+    }
+    if (!ownerName) {
+      return NextResponse.json({ error: "Owner name is required." }, { status: 400 });
+    }
+    if (!ownerEmail || !ownerEmail.includes("@")) {
+      return NextResponse.json({ error: "Valid owner email is required." }, { status: 400 });
+    }
+    if (discountInr !== null && Number.isNaN(discountInr)) {
+      return NextResponse.json({ error: "Custom discount must be a valid number." }, { status: 400 });
+    }
+    if (commissionInr !== null && Number.isNaN(commissionInr)) {
+      return NextResponse.json({ error: "Custom commission must be a valid number." }, { status: 400 });
+    }
+
+    const [{ data: existingCode }, { data: existingOwner }] = await Promise.all([
+      auth.adminSupabase.from("referral_codes").select("id").eq("code", code).maybeSingle(),
+      auth.adminSupabase.from("referral_codes").select("id, code").eq("owner_email", ownerEmail).maybeSingle(),
+    ]);
+
+    if (existingCode) {
+      return NextResponse.json({ error: `Referral code "${code}" already exists.` }, { status: 409 });
+    }
+    if (existingOwner) {
+      return NextResponse.json(
+        { error: `This email already owns referral code "${existingOwner.code}".` },
+        { status: 409 }
+      );
+    }
+
+    const insertPayload: Record<string, unknown> = {
+      code,
+      owner_name: ownerName,
+      owner_email: ownerEmail,
+      owner_phone: ownerPhone,
+      referrals_count: 0,
+      commission_paid_count: 0,
+      discount_inr: discountInr,
+      commission_inr: commissionInr,
+      offer_note: offerNote,
+    };
+
+    const { data: created, error: insertErr } = await auth.adminSupabase
+      .from("referral_codes")
+      .insert(insertPayload)
+      .select("*")
+      .single();
+
+    if (insertErr) throw insertErr;
+
+    return NextResponse.json({ success: true, code: created });
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : "Failed to create referral code";
+    return NextResponse.json({ error: msg }, { status: 500 });
+  }
+}
+
+export async function DELETE(request: NextRequest) {
+  const auth = await verifyAdmin();
+  if (!auth.ok) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: auth.status });
+  }
+
+  try {
+    const id = request.nextUrl.searchParams.get("id")?.trim() || "";
+    if (!id) {
+      return NextResponse.json({ error: "Referral code ID is required." }, { status: 400 });
+    }
+
+    const { error: deleteErr } = await auth.adminSupabase
+      .from("referral_codes")
+      .delete()
+      .eq("id", id);
+
+    if (deleteErr) throw deleteErr;
+
+    return NextResponse.json({ success: true });
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : "Failed to delete referral code";
+    return NextResponse.json({ error: msg }, { status: 500 });
+  }
+}

@@ -2,7 +2,13 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Plus, Edit2, Clock, Eye, Save, X, Loader2, Trash2, AlertTriangle } from "lucide-react";
+import { Plus, Edit2, Clock, Eye, Save, X, Loader2, Trash2, AlertTriangle, RotateCcw } from "lucide-react";
+
+const DEFAULT_CATALOG_HEADER = {
+  badgeText: "All Workshops & Masterclasses",
+  heading: "Learn. Grow. Earn.",
+  subtitle: "Expert-led workshops designed for working professionals in India",
+};
 
 interface Workshop {
   id: string;
@@ -24,11 +30,22 @@ interface Workshop {
 
 interface WorkshopManagerClientProps {
   initialWorkshops: Workshop[];
+  initialCatalogHeader?: {
+    badgeText: string;
+    heading: string;
+    subtitle: string;
+  };
 }
 
-export default function WorkshopManagerClient({ initialWorkshops }: WorkshopManagerClientProps) {
+export default function WorkshopManagerClient({
+  initialWorkshops,
+  initialCatalogHeader = DEFAULT_CATALOG_HEADER,
+}: WorkshopManagerClientProps) {
   const router = useRouter();
   const [workshops, setWorkshops] = useState<Workshop[]>(initialWorkshops);
+  const [catalogHeader, setCatalogHeader] = useState(initialCatalogHeader);
+  const [savingHeader, setSavingHeader] = useState(false);
+  const [headerMsg, setHeaderMsg] = useState("");
   const [editingWorkshop, setEditingWorkshop] = useState<Workshop | null>(null);
   const [deletingWorkshop, setDeletingWorkshop] = useState<Workshop | null>(null);
   const [isNew, setIsNew] = useState(false);
@@ -154,6 +171,208 @@ export default function WorkshopManagerClient({ initialWorkshops }: WorkshopMana
           {msg}
         </div>
       )}
+
+      {/* Workshops Section Header (Homepage 3 Lines) */}
+      <div
+        style={{
+          background: "var(--bg-surface)",
+          border: "1px solid var(--border-subtle)",
+          borderRadius: 18,
+          padding: "1.5rem",
+          marginBottom: "1.75rem",
+        }}
+      >
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem", flexWrap: "wrap", marginBottom: "1rem" }}>
+          <div>
+            <h2 style={{ fontSize: "1.0625rem", fontWeight: 800, margin: "0 0 0.25rem", color: "var(--text-primary)" }}>
+              Homepage Workshops Section Header
+            </h2>
+            <p style={{ fontSize: "0.8125rem", color: "var(--text-secondary)", margin: 0 }}>
+              Customize the 3 header lines above your workshop cards. The active workshop count <code>({workshops.filter((w) => w.status === "published").length})</code> is appended automatically to the badge.
+            </p>
+          </div>
+          <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+            <button
+              type="button"
+              onClick={() => {
+                setCatalogHeader({ badgeText: "", heading: "", subtitle: "" });
+                setHeaderMsg("");
+              }}
+              style={{
+                background: "var(--bg-surface-muted)",
+                border: "1px solid var(--border-default)",
+                color: "var(--text-secondary)",
+                borderRadius: 8,
+                padding: "0.5rem 0.875rem",
+                fontSize: "0.8125rem",
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              Clear
+            </button>
+            <button
+              type="button"
+              onClick={async () => {
+                setCatalogHeader(DEFAULT_CATALOG_HEADER);
+                setSavingHeader(true);
+                setHeaderMsg("");
+                try {
+                  const res = await fetch("/api/admin/site-settings", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      settings: [
+                        { key: "catalog_badge_text", value: DEFAULT_CATALOG_HEADER.badgeText, label: "Catalog Badge Text" },
+                        { key: "catalog_heading", value: DEFAULT_CATALOG_HEADER.heading, label: "Catalog Heading" },
+                        { key: "catalog_subtitle", value: DEFAULT_CATALOG_HEADER.subtitle, label: "Catalog Subtitle" },
+                      ],
+                    }),
+                  });
+                  const data = await res.json();
+                  if (!res.ok) throw new Error(data.error || "Failed to reset header");
+                  setHeaderMsg("Reset to default and saved to homepage.");
+                  router.refresh();
+                } catch (err: unknown) {
+                  alert(err instanceof Error ? err.message : "Failed to reset header");
+                } finally {
+                  setSavingHeader(false);
+                }
+              }}
+              disabled={savingHeader}
+              style={{
+                background: "var(--bg-surface-muted)",
+                border: "1px solid var(--border-default)",
+                color: "var(--text-secondary)",
+                borderRadius: 8,
+                padding: "0.5rem 0.875rem",
+                fontSize: "0.8125rem",
+                fontWeight: 600,
+                cursor: savingHeader ? "not-allowed" : "pointer",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.35rem",
+              }}
+            >
+              <RotateCcw size={13} /> Reset to Default
+            </button>
+            <button
+              type="button"
+              onClick={async () => {
+                setSavingHeader(true);
+                setHeaderMsg("");
+                try {
+                  const res = await fetch("/api/admin/site-settings", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      settings: [
+                        { key: "catalog_badge_text", value: catalogHeader.badgeText, label: "Catalog Badge Text" },
+                        { key: "catalog_heading", value: catalogHeader.heading, label: "Catalog Heading" },
+                        { key: "catalog_subtitle", value: catalogHeader.subtitle, label: "Catalog Subtitle" },
+                      ],
+                    }),
+                  });
+                  const data = await res.json();
+                  if (!res.ok) throw new Error(data.error || "Failed to save header");
+                  setHeaderMsg("Homepage workshops header updated!");
+                  router.refresh();
+                } catch (err: unknown) {
+                  alert(err instanceof Error ? err.message : "Failed to save header");
+                } finally {
+                  setSavingHeader(false);
+                }
+              }}
+              disabled={savingHeader}
+              style={{
+                background: "#1e6fff",
+                border: "none",
+                color: "#ffffff",
+                borderRadius: 8,
+                padding: "0.5rem 1rem",
+                fontSize: "0.8125rem",
+                fontWeight: 700,
+                cursor: savingHeader ? "not-allowed" : "pointer",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.35rem",
+              }}
+            >
+              {savingHeader ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
+              {savingHeader ? "Saving..." : "Save Header"}
+            </button>
+          </div>
+        </div>
+
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1rem" }}>
+          <div>
+            <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.35rem" }}>
+              Line 1 — Badge Label
+            </label>
+            <input
+              type="text"
+              value={catalogHeader.badgeText}
+              onChange={(e) => setCatalogHeader((prev) => ({ ...prev, badgeText: e.target.value }))}
+              placeholder="All Workshops & Masterclasses"
+              style={{
+                width: "100%",
+                background: "var(--bg-surface-muted)",
+                border: "1px solid var(--border-default)",
+                borderRadius: 10,
+                padding: "0.65rem 0.875rem",
+                color: "var(--text-primary)",
+                fontSize: "0.875rem",
+              }}
+            />
+          </div>
+          <div>
+            <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.35rem" }}>
+              Line 2 — Main Heading
+            </label>
+            <input
+              type="text"
+              value={catalogHeader.heading}
+              onChange={(e) => setCatalogHeader((prev) => ({ ...prev, heading: e.target.value }))}
+              placeholder="Learn. Grow. Earn."
+              style={{
+                width: "100%",
+                background: "var(--bg-surface-muted)",
+                border: "1px solid var(--border-default)",
+                borderRadius: 10,
+                padding: "0.65rem 0.875rem",
+                color: "var(--text-primary)",
+                fontSize: "0.875rem",
+              }}
+            />
+          </div>
+          <div>
+            <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.35rem" }}>
+              Line 3 — Subtitle
+            </label>
+            <input
+              type="text"
+              value={catalogHeader.subtitle}
+              onChange={(e) => setCatalogHeader((prev) => ({ ...prev, subtitle: e.target.value }))}
+              placeholder="Expert-led workshops designed for working professionals in India"
+              style={{
+                width: "100%",
+                background: "var(--bg-surface-muted)",
+                border: "1px solid var(--border-default)",
+                borderRadius: 10,
+                padding: "0.65rem 0.875rem",
+                color: "var(--text-primary)",
+                fontSize: "0.875rem",
+              }}
+            />
+          </div>
+        </div>
+
+        {headerMsg && (
+          <p style={{ margin: "0.75rem 0 0", fontSize: "0.8125rem", color: "#10b981", fontWeight: 600 }}>
+            {headerMsg}
+          </p>
+        )}
+      </div>
 
       {/* Workshop Cards Grid */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(350px, 1fr))", gap: "1.5rem" }}>

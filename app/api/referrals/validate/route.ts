@@ -45,11 +45,12 @@ export async function POST(request: NextRequest) {
     }
 
     let isValid = code === MASTER_COUPON;
+    let customDiscountInr: number | null = null;
 
     if (!isValid) {
       const { data: refCode } = await adminSupabase
         .from("referral_codes")
-        .select("code, owner_email")
+        .select("code, owner_email, discount_inr")
         .eq("code", code)
         .maybeSingle();
 
@@ -61,6 +62,9 @@ export async function POST(request: NextRequest) {
           );
         }
         isValid = true;
+        if (refCode.discount_inr !== null && refCode.discount_inr !== undefined) {
+          customDiscountInr = Number(refCode.discount_inr);
+        }
       }
     }
 
@@ -72,7 +76,9 @@ export async function POST(request: NextRequest) {
     }
 
     const originalPrice = Number(course.price_inr || 99);
-    const discountedPrice = calculateDiscountedPrice(originalPrice);
+    const discountedPrice = calculateDiscountedPrice(originalPrice, customDiscountInr);
+    const discountLabel =
+      customDiscountInr !== null ? `₹${customDiscountInr} Off` : "10% Off";
     const previewReferralCode = await previewReferralCodeForUser(
       adminSupabase,
       fullName || email.split("@")[0] || "PCL",
@@ -84,6 +90,7 @@ export async function POST(request: NextRequest) {
       appliedCode: code,
       originalPrice,
       discountedPrice,
+      discountLabel,
       discountPercent: 10,
       previewReferralCode,
     });

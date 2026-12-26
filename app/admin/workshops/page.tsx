@@ -7,10 +7,20 @@ export const revalidate = 0;
 export default async function AdminWorkshopsPage() {
   const adminSupabase = await createAdminClient();
 
-  const { data: workshops } = await adminSupabase
-    .from("courses")
-    .select("*")
-    .order("order_index", { ascending: true });
+  const [{ data: workshops }, { data: headerSettings }] = await Promise.all([
+    adminSupabase
+      .from("courses")
+      .select("*")
+      .order("order_index", { ascending: true }),
+    adminSupabase
+      .from("site_settings")
+      .select("key, value")
+      .in("key", ["catalog_badge_text", "catalog_heading", "catalog_subtitle"]),
+  ]);
+
+  const headerMap = Object.fromEntries(
+    (headerSettings ?? []).map((s: { key: string; value: string }) => [s.key, s.value])
+  );
 
   return (
     <div style={{ padding: "2.5rem 2rem", maxWidth: 1300, margin: "0 auto" }}>
@@ -26,7 +36,14 @@ export default async function AdminWorkshopsPage() {
         </p>
       </div>
 
-      <WorkshopManagerClient initialWorkshops={workshops || []} />
+      <WorkshopManagerClient
+        initialWorkshops={workshops || []}
+        initialCatalogHeader={{
+          badgeText: headerMap.catalog_badge_text ?? "All Workshops & Masterclasses",
+          heading: headerMap.catalog_heading ?? "Learn. Grow. Earn.",
+          subtitle: headerMap.catalog_subtitle ?? "Expert-led workshops designed for working professionals in India",
+        }}
+      />
     </div>
   );
 }

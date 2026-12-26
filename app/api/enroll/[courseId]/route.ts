@@ -137,7 +137,7 @@ export async function POST(
       } else {
         const { data: refOwner } = await adminSupabase
           .from("referral_codes")
-          .select("code, owner_email")
+          .select("code, owner_email, discount_inr")
           .eq("code", rawCoupon)
           .maybeSingle();
 
@@ -154,7 +154,7 @@ export async function POST(
           );
         }
         appliedCoupon = refOwner.code;
-        finalPrice = calculateDiscountedPrice(originalPrice);
+        finalPrice = calculateDiscountedPrice(originalPrice, refOwner.discount_inr);
       }
     }
 

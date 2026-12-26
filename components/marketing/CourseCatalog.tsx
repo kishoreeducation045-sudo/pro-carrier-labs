@@ -31,6 +31,9 @@ interface Course {
 
 interface CourseCatalogProps {
   courses?: Course[];
+  badgeText?: string;
+  heading?: string;
+  subtitle?: string;
 }
 
 const DEFAULT_COURSES: Course[] = [
@@ -104,7 +107,12 @@ const DIFFICULTY_COLOR: Record<string, string> = {
   advanced: "#ef4444",
 };
 
-export default function CourseCatalog({ courses = DEFAULT_COURSES }: CourseCatalogProps) {
+export default function CourseCatalog({
+  courses = DEFAULT_COURSES,
+  badgeText = "All Workshops & Masterclasses",
+  heading = "Learn. Grow. Earn.",
+  subtitle = "Expert-led workshops designed for working professionals in India",
+}: CourseCatalogProps) {
   const displayCourses = courses && courses.length > 0 ? courses : DEFAULT_COURSES;
   const count = displayCourses.length;
   const isHorizontalScroll = count > 4;
@@ -171,37 +179,43 @@ export default function CourseCatalog({ courses = DEFAULT_COURSES }: CourseCatal
           }}
         >
           <div style={{ textAlign: isHorizontalScroll ? "left" : "center", flex: isHorizontalScroll ? "1" : "auto" }}>
-            <span
-              style={{
-                display: "inline-block",
-                background: "var(--accent-blue-soft)",
-                border: "1px solid var(--accent-blue-border)",
-                color: "var(--accent-blue-text)",
-                fontSize: "0.8125rem",
-                fontWeight: 700,
-                padding: "0.375rem 1rem",
-                borderRadius: 9999,
-                letterSpacing: "0.05em",
-                textTransform: "uppercase",
-                marginBottom: "1rem",
-              }}
-            >
-              All Workshops & Masterclasses ({displayCourses.length})
-            </span>
-            <h2
-              style={{
-                fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)",
-                fontWeight: 800,
-                color: "var(--text-primary)",
-                margin: "0 0 0.75rem",
-                letterSpacing: "-0.02em",
-              }}
-            >
-              Learn. Grow. Earn.
-            </h2>
-            <p style={{ color: "var(--text-secondary)", fontSize: "1.0625rem", margin: 0 }}>
-              Expert-led workshops designed for working professionals in India
-            </p>
+            {badgeText.trim() ? (
+              <span
+                style={{
+                  display: "inline-block",
+                  background: "var(--accent-blue-soft)",
+                  border: "1px solid var(--accent-blue-border)",
+                  color: "var(--accent-blue-text)",
+                  fontSize: "0.8125rem",
+                  fontWeight: 700,
+                  padding: "0.375rem 1rem",
+                  borderRadius: 9999,
+                  letterSpacing: "0.05em",
+                  textTransform: "uppercase",
+                  marginBottom: "1rem",
+                }}
+              >
+                {badgeText} ({displayCourses.length})
+              </span>
+            ) : null}
+            {heading.trim() ? (
+              <h2
+                style={{
+                  fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)",
+                  fontWeight: 800,
+                  color: "var(--text-primary)",
+                  margin: "0 0 0.75rem",
+                  letterSpacing: "-0.02em",
+                }}
+              >
+                {heading}
+              </h2>
+            ) : null}
+            {subtitle.trim() ? (
+              <p style={{ color: "var(--text-secondary)", fontSize: "1.0625rem", margin: 0 }}>
+                {subtitle}
+              </p>
+            ) : null}
           </div>
 
           {/* Navigation Arrows for Horizontal Carousel */}

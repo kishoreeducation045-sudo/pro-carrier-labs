@@ -36,6 +36,7 @@ export default function WorkshopEnrollButton({
     appliedCode: string;
     originalPrice: number;
     discountedPrice: number;
+    discountLabel?: string;
     previewReferralCode: string;
   } | null>(null);
 
@@ -114,6 +115,7 @@ export default function WorkshopEnrollButton({
           appliedCode: data.appliedCode,
           originalPrice: data.originalPrice,
           discountedPrice: data.discountedPrice,
+          discountLabel: data.discountLabel,
           previewReferralCode: data.previewReferralCode,
         });
       }
@@ -400,7 +402,7 @@ export default function WorkshopEnrollButton({
                     }}
                   >
                     <strong style={{ color: "#10b981", display: "block", marginBottom: "0.2rem" }}>
-                      10% Off Applied ({appliedCoupon.appliedCode}) — Pay ₹{appliedCoupon.discountedPrice} instead of ₹{appliedCoupon.originalPrice}!
+                      {appliedCoupon.discountLabel || "10% Off"} Applied ({appliedCoupon.appliedCode}) — Pay ₹{appliedCoupon.discountedPrice} instead of ₹{appliedCoupon.originalPrice}!
                     </strong>
                     <span>
                       Your referral code: <code style={{ fontWeight: 800, color: "var(--accent-blue-text)" }}>{appliedCoupon.previewReferralCode}</code>

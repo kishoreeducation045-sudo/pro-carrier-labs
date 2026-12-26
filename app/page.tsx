@@ -185,7 +185,12 @@ export default async function HomePage() {
       <div className="section-divider" />
 
       {/* Course Catalog */}
-      <CourseCatalog courses={courses ?? undefined} />
+      <CourseCatalog
+        courses={courses ?? undefined}
+        badgeText={settingsMap.catalog_badge_text}
+        heading={settingsMap.catalog_heading}
+        subtitle={settingsMap.catalog_subtitle}
+      />
 
       <div className="section-divider" />
 
