@@ -1,5 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
-import { createClient as createSupabaseClient } from "@supabase/supabase-js";
+import { createClient as createSupabaseClient, type User } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 
 /** Cookie-free public client for ISR-cached pages (homepage, workshops catalog/details). */
@@ -39,26 +39,12 @@ export async function createClient() {
 
 /** Service-role client — bypasses RLS. Use only in trusted server contexts. */
 export async function createAdminClient() {
-  const cookieStore = await cookies();
-
-  return createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return cookieStore.getAll();
-        },
-        setAll(cookiesToSet) {
-          try {
-            cookiesToSet.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options)
-            );
-          } catch {}
-        },
-      },
-    }
-  );
+  const key =
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+  return createSupabaseClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
 }
 
 /** Get authenticated user or fallback to dev auth cookie */
@@ -78,13 +64,16 @@ export async function getEffectiveUser() {
     try {
       const dev = JSON.parse(devCookie.value);
       return {
-        id: dev.id || "usr_dev_1001",
-        email: dev.email || "admin@procareerlabs.com",
+        id: String(dev.id || "usr_dev_1001"),
+        email: String(dev.email || "admin@procareerlabs.com"),
+        app_metadata: {},
+        aud: "authenticated",
+        created_at: "",
         user_metadata: {
-          full_name: dev.name || dev.email?.split("@")[0] || "Admin",
-          role: dev.role || "super_admin",
+          full_name: String(dev.name || dev.email?.split("@")[0] || "Admin"),
+          role: String(dev.role || "super_admin"),
         },
-      } as any;
+      } as User;
     } catch {}
   }
   return null;
