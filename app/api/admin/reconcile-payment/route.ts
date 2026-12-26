@@ -111,12 +111,26 @@ export async function POST(request: NextRequest) {
           .replace(/\{\{referral_code\}\}/g, refCode || "")
           .replace(/\{\{whatsapp_link\}\}/g, whatsappLink || "Link will be shared shortly.");
 
-      const appsRes = await sendEmailViaAppsScript({
-        to: targetEmail,
-        subject: interpolate(rawSubject),
-        body: interpolate(rawBody),
-        gifUrl,
-      });
+      const [sheetRes, appsRes] = await Promise.all([
+        appendToGoogleSheet({
+          event: "Payment Verified",
+          studentId: targetCode,
+          fullName: targetName,
+          email: targetEmail,
+          phone: "",
+          workshopTitle: courseTitle,
+          amountInr: targetAmount,
+          paymentStatus: "Paid",
+          orderId: "",
+          paymentOrUtrId: String(existingTx.razorpay_utr_id || paymentId),
+        }),
+        sendEmailViaAppsScript({
+          to: targetEmail,
+          subject: interpolate(rawSubject),
+          body: interpolate(rawBody),
+          gifUrl,
+        }),
+      ]);
 
       await sendEnrollmentConfirmationEmail({
         to: targetEmail,
@@ -129,10 +143,8 @@ export async function POST(request: NextRequest) {
       });
 
       return NextResponse.json({
-        success: appsRes.ok,
-        message: appsRes.ok
-          ? `Confirmation email re-sent to ${targetEmail} (Referral code: ${refCode || "N/A"}).`
-          : `Payment already synced, but email failed: ${appsRes.detail}`,
+        success: appsRes.ok && sheetRes.ok,
+        message: `${sheetRes.detail} ${appsRes.ok ? `Confirmation email re-sent to ${targetEmail} (Referral code: ${refCode || "N/A"}).` : `Email failed: ${appsRes.detail}`}`,
       });
     }
 

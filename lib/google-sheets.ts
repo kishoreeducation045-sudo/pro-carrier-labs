@@ -13,14 +13,16 @@ export interface SheetEnrollmentRow {
   paymentOrUtrId?: string;
 }
 
-export async function appendToGoogleSheet(row: SheetEnrollmentRow): Promise<void> {
+export async function appendToGoogleSheet(row: SheetEnrollmentRow): Promise<EmailDispatchResult> {
   const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim();
-  if (!webhookUrl) return;
+  if (!webhookUrl) {
+    return { ok: false, detail: "GOOGLE_SHEETS_WEBHOOK_URL is not set." };
+  }
 
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 12000);
-    await fetch(webhookUrl, {
+    const res = await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -33,8 +35,15 @@ export async function appendToGoogleSheet(row: SheetEnrollmentRow): Promise<void
       signal: controller.signal,
     });
     clearTimeout(timer);
+    const text = await res.text().catch(() => "");
+    if (!res.ok) {
+      return { ok: false, detail: `Sheet HTTP ${res.status}: ${text.slice(0, 140)}` };
+    }
+    return { ok: true, detail: "Google Sheet updated." };
   } catch (err) {
+    const msg = err instanceof Error ? err.message : "Unknown error";
     console.warn("Google Sheets sync skipped:", err);
+    return { ok: false, detail: `Sheet sync failed: ${msg}` };
   }
 }
 
