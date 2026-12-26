@@ -3,7 +3,8 @@ import { revalidatePath } from "next/cache";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 import { verifyRazorpaySignature, fetchRazorpayPaymentDetails } from "@/lib/razorpay";
 import { sendEnrollmentConfirmationEmail } from "@/lib/resend";
-import { appendToGoogleSheet, sendEmailViaAppsScript } from "@/lib/google-sheets";
+import { appendToGoogleSheet } from "@/lib/google-sheets";
+import { sendWorkshopConfirmationEmailFromTemplate } from "@/lib/smtp";
 import {
   ensureActiveReferralCode,
   recordReferralUsageAndCredit,
@@ -270,62 +271,17 @@ export async function POST(request: NextRequest) {
       console.warn("Referral activation/credit warning:", refErr);
     }
 
-    // 6. Sync verified payment to Google Sheets if configured
-    await appendToGoogleSheet({
-      event: "Payment Verified",
-      studentId: studentProfile?.student_id || "",
-      fullName: studentName,
-      email: studentEmail,
-      phone: phone || studentProfile?.phone || paymentDetails.contact || "",
-      city: city || studentProfile?.city || "",
-      workshopTitle: courseTitle,
-      amountInr: Number(amountPaid),
-      paymentStatus: "Paid",
-      orderId: razorpay_order_id,
-      paymentOrUtrId: paymentDetails.utrId || razorpay_payment_id,
-      referralCode: generatedReferralCode,
-      mailStatus: "Sending...",
-    });
-
-    // 7. Send confirmation email with student ID, draft context & WhatsApp link
+    // 6. Send confirmation email via Gmail SMTP & sync verified payment to Google Sheets
+    let smtpResult = { ok: false, detail: "Skipped" };
     try {
       if (studentEmail) {
-        const { data: emailSettings } = await adminSupabase
-          .from("site_settings")
-          .select("key, value")
-          .in("key", [
-            "enrollment_whatsapp_link",
-            "enrollment_email_gif_url",
-            "enrollment_email_subject",
-            "enrollment_email_body",
-          ]);
-
-        const emailMap = Object.fromEntries(
-          (emailSettings ?? []).map((s: { key: string; value: string }) => [s.key, s.value])
-        );
-        const whatsappLink = emailMap.enrollment_whatsapp_link || "";
-        const gifUrl = emailMap.enrollment_email_gif_url || "";
-        const rawSubject =
-          emailMap.enrollment_email_subject ||
-          "Welcome to {{workshop}}, {{name}}! Your WhatsApp Access";
-        const rawBody =
-          emailMap.enrollment_email_body ||
-          `Hi {{name}},\n\nThank you for enrolling in {{workshop}} (₹{{amount}})!\n\nYour Student ID: {{student_id}}\n\nJoin our private WhatsApp community for live session links, updates, and bonus materials:\n{{whatsapp_link}}\n\nSee you in the live session!\nTeam ProCareerLabs`;
-
-        const interpolate = (tpl: string) =>
-          tpl
-            .replace(/\{\{name\}\}/g, studentName)
-            .replace(/\{\{workshop\}\}/g, courseTitle)
-            .replace(/\{\{amount\}\}/g, String(amountPaid))
-            .replace(/\{\{student_id\}\}/g, studentProfile?.student_id || "PCL-PENDING")
-            .replace(/\{\{referral_code\}\}/g, generatedReferralCode || "")
-            .replace(/\{\{whatsapp_link\}\}/g, whatsappLink || "Link will be shared shortly.");
-
-        await sendEmailViaAppsScript({
+        smtpResult = await sendWorkshopConfirmationEmailFromTemplate(adminSupabase, {
           to: studentEmail,
-          subject: interpolate(rawSubject),
-          body: interpolate(rawBody),
-          gifUrl,
+          studentName,
+          courseTitle,
+          amountPaid,
+          studentIdCode: studentProfile?.student_id || "PCL-PENDING",
+          referralCode: generatedReferralCode,
         });
 
         await sendEnrollmentConfirmationEmail({
@@ -341,6 +297,24 @@ export async function POST(request: NextRequest) {
     } catch (emailErr) {
       console.warn("Could not dispatch confirmation email:", emailErr);
     }
+
+    await appendToGoogleSheet({
+      event: "Payment Verified",
+      studentId: studentProfile?.student_id || "",
+      fullName: studentName,
+      email: studentEmail,
+      phone: phone || studentProfile?.phone || paymentDetails.contact || "",
+      city: city || studentProfile?.city || "",
+      workshopTitle: courseTitle,
+      amountInr: Number(amountPaid),
+      paymentStatus: "Paid",
+      orderId: razorpay_order_id,
+      paymentOrUtrId: paymentDetails.utrId || razorpay_payment_id,
+      referralCode: generatedReferralCode,
+      mailStatus: smtpResult.ok
+        ? `Sent via SMTP (${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })})`
+        : smtpResult.detail,
+    });
 
     return NextResponse.json({
       success: true,

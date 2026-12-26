@@ -3,7 +3,8 @@ import { revalidatePath } from "next/cache";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 import { razorpayInstance } from "@/lib/razorpay";
 import { isAdminEmail } from "@/lib/utils";
-import { appendToGoogleSheet, sendEmailViaAppsScript } from "@/lib/google-sheets";
+import { appendToGoogleSheet } from "@/lib/google-sheets";
+import { sendWorkshopConfirmationEmailFromTemplate } from "@/lib/smtp";
 import { sendEnrollmentConfirmationEmail } from "@/lib/resend";
 import { ensureActiveReferralCode, recordReferralUsageAndCredit } from "@/lib/referrals";
 
@@ -81,58 +82,32 @@ export async function POST(request: NextRequest) {
       const refCode = targetEmail
         ? await ensureActiveReferralCode(adminSupabase, { email: targetEmail, fullName: targetName })
         : "";
-      const { data: emailSettings } = await adminSupabase
-        .from("site_settings")
-        .select("key, value")
-        .in("key", [
-          "enrollment_whatsapp_link",
-          "enrollment_email_gif_url",
-          "enrollment_email_subject",
-          "enrollment_email_body",
-        ]);
-      const emailMap = Object.fromEntries(
-        (emailSettings ?? []).map((s: { key: string; value: string }) => [s.key, s.value])
-      );
-      const whatsappLink = emailMap.enrollment_whatsapp_link || "";
-      const gifUrl = emailMap.enrollment_email_gif_url || "";
-      const rawSubject =
-        emailMap.enrollment_email_subject ||
-        "Welcome to {{workshop}}, {{name}}! Your WhatsApp Access";
-      const rawBody =
-        emailMap.enrollment_email_body ||
-        `Hi {{name}},\n\nThank you for enrolling in {{workshop}} (₹{{amount}})!\n\nYour Student ID: {{student_id}}\n\nJoin our private WhatsApp community for live session links, updates, and bonus materials:\n{{whatsapp_link}}\n\nSee you in the live session!\nTeam ProCareerLabs`;
 
-      const interpolate = (tpl: string) =>
-        tpl
-          .replace(/\{\{name\}\}/g, targetName)
-          .replace(/\{\{workshop\}\}/g, courseTitle)
-          .replace(/\{\{amount\}\}/g, String(targetAmount))
-          .replace(/\{\{student_id\}\}/g, targetCode)
-          .replace(/\{\{referral_code\}\}/g, refCode || "")
-          .replace(/\{\{whatsapp_link\}\}/g, whatsappLink || "Link will be shared shortly.");
+      const smtpRes = await sendWorkshopConfirmationEmailFromTemplate(adminSupabase, {
+        to: targetEmail,
+        studentName: targetName,
+        courseTitle,
+        amountPaid: targetAmount,
+        studentIdCode: targetCode,
+        referralCode: refCode,
+      });
 
-      const [sheetRes, appsRes] = await Promise.all([
-        appendToGoogleSheet({
-          event: "Payment Verified",
-          studentId: targetCode,
-          fullName: targetName,
-          email: targetEmail,
-          phone: "",
-          workshopTitle: courseTitle,
-          amountInr: targetAmount,
-          paymentStatus: "Paid",
-          orderId: "",
-          paymentOrUtrId: String(existingTx.razorpay_utr_id || paymentId),
-          referralCode: refCode,
-          mailStatus: "Sending...",
-        }),
-        sendEmailViaAppsScript({
-          to: targetEmail,
-          subject: interpolate(rawSubject),
-          body: interpolate(rawBody),
-          gifUrl,
-        }),
-      ]);
+      const sheetRes = await appendToGoogleSheet({
+        event: "Payment Verified",
+        studentId: targetCode,
+        fullName: targetName,
+        email: targetEmail,
+        phone: "",
+        workshopTitle: courseTitle,
+        amountInr: targetAmount,
+        paymentStatus: "Paid",
+        orderId: "",
+        paymentOrUtrId: String(existingTx.razorpay_utr_id || paymentId),
+        referralCode: refCode,
+        mailStatus: smtpRes.ok
+          ? `Sent via SMTP (${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })})`
+          : smtpRes.detail,
+      });
 
       await sendEnrollmentConfirmationEmail({
         to: targetEmail,
@@ -145,8 +120,8 @@ export async function POST(request: NextRequest) {
       });
 
       return NextResponse.json({
-        success: appsRes.ok && sheetRes.ok,
-        message: `${sheetRes.detail} ${appsRes.ok ? `Confirmation email re-sent to ${targetEmail} (Referral code: ${refCode || "N/A"}).` : `Email failed: ${appsRes.detail}`}`,
+        success: smtpRes.ok,
+        message: `${sheetRes.detail} ${smtpRes.ok ? `${smtpRes.detail} (Referral code: ${refCode || "N/A"}).` : smtpRes.detail}`,
       });
     }
 
@@ -363,61 +338,16 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    await appendToGoogleSheet({
-      event: "Payment Verified",
-      studentId: studentCode,
-      fullName: studentName,
-      email: studentEmail,
-      phone: studentPhone,
-      workshopTitle: courseTitle || "AI Workshop",
-      amountInr: amountPaid,
-      paymentStatus: "Paid",
-      orderId: payment.order_id || "",
-      paymentOrUtrId: String(utrId),
-      referralCode: generatedReferralCode,
-      mailStatus: "Sending...",
-    });
-
-    let emailNote = "No student email found on payment.";
+    let smtpRes = { ok: false, detail: "No student email found on payment." };
     if (studentEmail) {
-      const { data: emailSettings } = await adminSupabase
-        .from("site_settings")
-        .select("key, value")
-        .in("key", [
-          "enrollment_whatsapp_link",
-          "enrollment_email_gif_url",
-          "enrollment_email_subject",
-          "enrollment_email_body",
-        ]);
-
-      const emailMap = Object.fromEntries(
-        (emailSettings ?? []).map((s: { key: string; value: string }) => [s.key, s.value])
-      );
-      const whatsappLink = emailMap.enrollment_whatsapp_link || "";
-      const gifUrl = emailMap.enrollment_email_gif_url || "";
-      const rawSubject =
-        emailMap.enrollment_email_subject ||
-        "Welcome to {{workshop}}, {{name}}! Your WhatsApp Access";
-      const rawBody =
-        emailMap.enrollment_email_body ||
-        `Hi {{name}},\n\nThank you for enrolling in {{workshop}} (₹{{amount}})!\n\nYour Student ID: {{student_id}}\n\nJoin our private WhatsApp community for live session links, updates, and bonus materials:\n{{whatsapp_link}}\n\nSee you in the live session!\nTeam ProCareerLabs`;
-
-      const interpolate = (tpl: string) =>
-        tpl
-          .replace(/\{\{name\}\}/g, studentName)
-          .replace(/\{\{workshop\}\}/g, courseTitle || "AI Workshop")
-          .replace(/\{\{amount\}\}/g, String(amountPaid))
-          .replace(/\{\{student_id\}\}/g, studentCode)
-          .replace(/\{\{referral_code\}\}/g, generatedReferralCode || "")
-          .replace(/\{\{whatsapp_link\}\}/g, whatsappLink || "Link will be shared shortly.");
-
-      const appsRes = await sendEmailViaAppsScript({
+      smtpRes = await sendWorkshopConfirmationEmailFromTemplate(adminSupabase, {
         to: studentEmail,
-        subject: interpolate(rawSubject),
-        body: interpolate(rawBody),
-        gifUrl,
+        studentName,
+        courseTitle: courseTitle || "AI Workshop",
+        amountPaid,
+        studentIdCode: studentCode,
+        referralCode: generatedReferralCode,
       });
-      emailNote = appsRes.ok ? `Email sent to ${studentEmail}.` : `Email warning: ${appsRes.detail}`;
 
       await sendEnrollmentConfirmationEmail({
         to: studentEmail,
@@ -430,13 +360,30 @@ export async function POST(request: NextRequest) {
       });
     }
 
+    const sheetRes = await appendToGoogleSheet({
+      event: "Payment Verified",
+      studentId: studentCode,
+      fullName: studentName,
+      email: studentEmail,
+      phone: studentPhone,
+      workshopTitle: courseTitle || "AI Workshop",
+      amountInr: amountPaid,
+      paymentStatus: "Paid",
+      orderId: payment.order_id || "",
+      paymentOrUtrId: String(utrId),
+      referralCode: generatedReferralCode,
+      mailStatus: smtpRes.ok
+        ? `Sent via SMTP (${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })})`
+        : smtpRes.detail,
+    });
+
     revalidatePath("/");
     revalidatePath("/admin");
     revalidatePath("/admin/leaderboard");
 
     return NextResponse.json({
-      success: true,
-      message: `Synced ₹${amountPaid} payment for ${studentEmail || paymentId} & updated Leaderboard. ${emailNote}`,
+      success: smtpRes.ok,
+      message: `Synced ₹${amountPaid} payment for ${studentEmail || paymentId}. ${sheetRes.detail} ${smtpRes.detail}`,
     });
   } catch (error: unknown) {
     const msg = error instanceof Error ? error.message : "Failed to reconcile payment";
