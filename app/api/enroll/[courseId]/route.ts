@@ -244,7 +244,7 @@ export async function POST(
       orderId: order.id,
       amount: amountInPaise,
       currency: "INR",
-      keyId: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || "rzp_test_placeholder",
+      keyId: (process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || "rzp_test_placeholder").trim(),
       courseId: finalCourseId,
       courseName: finalCourseTitle,
       courseSlug: finalCourseSlug,

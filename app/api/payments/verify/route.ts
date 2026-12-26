@@ -107,12 +107,34 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    // 1. Verify Razorpay cryptographic HMAC signature
-    const isValid = verifyRazorpaySignature({
+    // 1. Verify Razorpay cryptographic HMAC signature (with server-to-server Razorpay API fallback)
+    let isValid = verifyRazorpaySignature({
       razorpayOrderId: razorpay_order_id,
       razorpayPaymentId: razorpay_payment_id,
       razorpaySignature: razorpay_signature,
     });
+
+    const paymentDetails = await fetchRazorpayPaymentDetails(razorpay_payment_id);
+
+    if (!isValid) {
+      try {
+        const { razorpayInstance } = await import("@/lib/razorpay");
+        const rzpPayment = (await razorpayInstance.payments.fetch(razorpay_payment_id)) as {
+          id?: string;
+          order_id?: string;
+          status?: string;
+        };
+        if (
+          rzpPayment?.id === razorpay_payment_id &&
+          rzpPayment?.order_id === razorpay_order_id &&
+          (rzpPayment?.status === "captured" || rzpPayment?.status === "authorized")
+        ) {
+          isValid = true;
+        }
+      } catch (fallbackErr) {
+        console.warn("Razorpay API fallback check failed:", fallbackErr);
+      }
+    }
 
     if (!isValid) {
       return NextResponse.json({ error: "Invalid payment signature verification failed" }, { status: 400 });
@@ -140,9 +162,6 @@ export async function POST(request: NextRequest) {
         courseSlug: existingCourse?.slug || "ai-masterclass",
       });
     }
-
-    // 2. Fetch payment details & Acquirer UTR ID from Razorpay API
-    const paymentDetails = await fetchRazorpayPaymentDetails(razorpay_payment_id);
 
     // 3. Fetch or update student profile
     let { data: studentProfile } = await adminSupabase
