@@ -170,17 +170,51 @@ export async function POST(request: NextRequest) {
       offer_note: offerNote,
     };
 
-    const { data: created, error: insertErr } = await auth.adminSupabase
+    let { data: created, error: insertErr } = await auth.adminSupabase
       .from("referral_codes")
       .insert(insertPayload)
       .select("*")
       .single();
 
-    if (insertErr) throw insertErr;
+    if (insertErr && /column|schema cache/i.test(insertErr.message || "")) {
+      if (discountInr !== null || commissionInr !== null || offerNote) {
+        return NextResponse.json(
+          {
+            error:
+              "Custom discount/commission columns are missing in Supabase. Please run supabase/migrations/referral_custom_offers.sql in Supabase SQL Editor first.",
+          },
+          { status: 400 }
+        );
+      }
+      const fallbackRes = await auth.adminSupabase
+        .from("referral_codes")
+        .insert({
+          code,
+          owner_name: ownerName,
+          owner_email: ownerEmail,
+          owner_phone: ownerPhone,
+          referrals_count: 0,
+          commission_paid_count: 0,
+        })
+        .select("*")
+        .single();
+      created = fallbackRes.data;
+      insertErr = fallbackRes.error;
+    }
+
+    if (insertErr) {
+      return NextResponse.json(
+        { error: insertErr.message || "Failed to create referral code" },
+        { status: 500 }
+      );
+    }
 
     return NextResponse.json({ success: true, code: created });
   } catch (error: unknown) {
-    const msg = error instanceof Error ? error.message : "Failed to create referral code";
+    const msg =
+      error instanceof Error
+        ? error.message
+        : (error as { message?: string } | null)?.message || "Failed to create referral code";
     return NextResponse.json({ error: msg }, { status: 500 });
   }
 }

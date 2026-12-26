@@ -48,11 +48,23 @@ export async function POST(request: NextRequest) {
     let customDiscountInr: number | null = null;
 
     if (!isValid) {
-      const { data: refCode } = await adminSupabase
+      let refCode: { code: string; owner_email: string; discount_inr?: number | null } | null = null;
+      const { data, error: refErr } = await adminSupabase
         .from("referral_codes")
         .select("code, owner_email, discount_inr")
         .eq("code", code)
         .maybeSingle();
+
+      if (refErr && /column|schema cache/i.test(refErr.message || "")) {
+        const fallback = await adminSupabase
+          .from("referral_codes")
+          .select("code, owner_email")
+          .eq("code", code)
+          .maybeSingle();
+        refCode = fallback.data;
+      } else {
+        refCode = data;
+      }
 
       if (refCode) {
         if (email && refCode.owner_email === email) {

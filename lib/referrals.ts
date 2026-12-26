@@ -167,11 +167,30 @@ export async function recordReferralUsageAndCredit(
   let offerNote = "";
 
   if (cleanCode !== MASTER_COUPON) {
-    const { data: owner } = await adminSupabase
+    let owner: {
+      id: string;
+      owner_email: string;
+      referrals_count: number;
+      commission_inr?: number | null;
+      offer_note?: string;
+    } | null = null;
+
+    const { data, error: ownerErr } = await adminSupabase
       .from("referral_codes")
       .select("id, owner_email, referrals_count, commission_inr, offer_note")
       .eq("code", cleanCode)
       .maybeSingle();
+
+    if (ownerErr && /column|schema cache/i.test(ownerErr.message || "")) {
+      const fallback = await adminSupabase
+        .from("referral_codes")
+        .select("id, owner_email, referrals_count")
+        .eq("code", cleanCode)
+        .maybeSingle();
+      owner = fallback.data;
+    } else {
+      owner = data;
+    }
 
     if (owner && owner.owner_email !== cleanBuyerEmail) {
       referrerEmail = owner.owner_email;
@@ -184,7 +203,7 @@ export async function recordReferralUsageAndCredit(
     }
   }
 
-  await adminSupabase.from("referral_usages").insert({
+  const { error: usageErr } = await adminSupabase.from("referral_usages").insert({
     referral_code: cleanCode,
     referrer_email: referrerEmail,
     buyer_email: cleanBuyerEmail,
@@ -198,6 +217,22 @@ export async function recordReferralUsageAndCredit(
     offer_note: offerNote,
     payment_id: params.paymentId,
   });
+
+  if (usageErr && /column|schema cache/i.test(usageErr.message || "")) {
+    await adminSupabase.from("referral_usages").insert({
+      referral_code: cleanCode,
+      referrer_email: referrerEmail,
+      buyer_email: cleanBuyerEmail,
+      buyer_name: params.buyerName.trim(),
+      buyer_phone: (params.buyerPhone || "").trim(),
+      course_id: params.courseId,
+      course_title: params.courseTitle,
+      original_price: params.originalPrice,
+      discounted_price: params.discountedPrice,
+      commission_inr: referrerEmail ? commissionInr : 0,
+      payment_id: params.paymentId,
+    });
+  }
 
   if (referrerId) {
     await adminSupabase
