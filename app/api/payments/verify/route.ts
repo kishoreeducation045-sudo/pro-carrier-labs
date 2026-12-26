@@ -118,6 +118,29 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid payment signature verification failed" }, { status: 400 });
     }
 
+    // Idempotency: if webhook already recorded this payment, return success immediately
+    const { data: existingRows } = await adminSupabase
+      .from("transactions")
+      .select("id, student_id_code, razorpay_utr_id, course_id")
+      .eq("razorpay_payment_id", razorpay_payment_id)
+      .limit(1);
+
+    if (existingRows && existingRows.length > 0) {
+      const { data: existingCourse } = await adminSupabase
+        .from("courses")
+        .select("slug")
+        .eq("id", course_id)
+        .maybeSingle();
+      return NextResponse.json({
+        success: true,
+        alreadyProcessed: true,
+        studentId: existingRows[0].student_id_code,
+        utrId: existingRows[0].razorpay_utr_id,
+        courseId: course_id,
+        courseSlug: existingCourse?.slug || "ai-masterclass",
+      });
+    }
+
     // 2. Fetch payment details & Acquirer UTR ID from Razorpay API
     const paymentDetails = await fetchRazorpayPaymentDetails(razorpay_payment_id);
 

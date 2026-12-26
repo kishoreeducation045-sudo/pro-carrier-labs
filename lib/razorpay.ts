@@ -2,8 +2,8 @@ import Razorpay from "razorpay";
 import crypto from "crypto";
 
 export const razorpayInstance = new Razorpay({
-  key_id: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || "rzp_test_placeholder",
-  key_secret: process.env.RAZORPAY_KEY_SECRET || "rzp_secret_placeholder",
+  key_id: (process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || "rzp_test_placeholder").trim(),
+  key_secret: (process.env.RAZORPAY_KEY_SECRET || "rzp_secret_placeholder").trim(),
 });
 
 export interface VerifyPaymentParams {
@@ -17,7 +17,7 @@ export function verifyRazorpaySignature({
   razorpayPaymentId,
   razorpaySignature,
 }: VerifyPaymentParams): boolean {
-  const secret = process.env.RAZORPAY_KEY_SECRET || "rzp_secret_placeholder";
+  const secret = (process.env.RAZORPAY_KEY_SECRET || "rzp_secret_placeholder").trim();
   const body = `${razorpayOrderId}|${razorpayPaymentId}`;
 
   const expectedSignature = crypto
@@ -44,7 +44,24 @@ export interface PaymentDetails {
 
 export async function fetchRazorpayPaymentDetails(paymentId: string): Promise<PaymentDetails> {
   try {
-    const payment = (await razorpayInstance.payments.fetch(paymentId)) as any;
+    const payment = (await razorpayInstance.payments.fetch(paymentId)) as {
+      id: string;
+      amount?: number;
+      currency?: string;
+      status?: string;
+      method?: string;
+      email?: string;
+      contact?: string;
+      bank?: string;
+      wallet?: string;
+      vpa?: string;
+      acquirer_data?: {
+        utr?: string;
+        bank_transaction_id?: string;
+        rrn?: string;
+        auth_code?: string;
+      };
+    };
 
     // Extract UTR / Bank reference / Acquirer transaction ID
     const utrId =

@@ -17,21 +17,34 @@ function extractDriveFileId(url: string): string {
 
 async function fetchGifAttachment(gifUrl: string): Promise<Buffer | null> {
   if (!gifUrl) return null;
-  try {
-    const fileId = extractDriveFileId(gifUrl);
-    const downloadUrl = fileId
-      ? `https://drive.google.com/uc?export=download&id=${fileId}`
-      : gifUrl;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
-    const res = await fetch(downloadUrl, { signal: controller.signal });
-    clearTimeout(timer);
-    if (!res.ok) return null;
-    const arr = await res.arrayBuffer();
-    return Buffer.from(arr);
-  } catch {
-    return null;
+  const fileId = extractDriveFileId(gifUrl);
+  const candidateUrls = fileId
+    ? [
+        `https://drive.usercontent.google.com/download?id=${fileId}&export=download`,
+        `https://drive.google.com/uc?export=download&id=${fileId}`,
+      ]
+    : [gifUrl];
+
+  for (const downloadUrl of candidateUrls) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      const res = await fetch(downloadUrl, { signal: controller.signal, redirect: "follow" });
+      clearTimeout(timer);
+      if (!res.ok) continue;
+      const contentType = (res.headers.get("content-type") || "").toLowerCase();
+      if (contentType && !contentType.startsWith("image/") && !contentType.includes("octet-stream")) {
+        continue;
+      }
+      const arr = await res.arrayBuffer();
+      if (arr.byteLength > 0) {
+        return Buffer.from(arr);
+      }
+    } catch {
+      continue;
+    }
   }
+  return null;
 }
 
 export async function sendWorkshopConfirmationEmailFromTemplate(
@@ -95,7 +108,7 @@ export async function sendWorkshopConfirmationEmailFromTemplate(
 
     const subject = interpolate(rawSubject);
     const interpolatedBody = interpolate(rawBody);
-    const plainBody = interpolatedBody.replace(/\{\{gif\}\}/g, "");
+    const plainBody = interpolatedBody.replace(/\{\{gif\}\}/gi, "");
 
     let htmlBody = interpolatedBody
       .replace(/&/g, "&amp;")
@@ -109,7 +122,7 @@ export async function sendWorkshopConfirmationEmailFromTemplate(
       cid: string;
     }> = [];
 
-    if (htmlBody.includes("{{gif}}")) {
+    if (/\{\{gif\}\}/i.test(htmlBody)) {
       const gifBuf = await fetchGifAttachment(gifUrl);
       if (gifBuf) {
         attachments.push({
@@ -118,11 +131,11 @@ export async function sendWorkshopConfirmationEmailFromTemplate(
           cid: "promoGif",
         });
         htmlBody = htmlBody.replace(
-          /\{\{gif\}\}/g,
+          /\{\{gif\}\}/gi,
           '<div style="margin:16px 0;"><img src="cid:promoGif" alt="ProCareerLabs" style="max-width:100%;border-radius:12px;" /></div>'
         );
       } else {
-        htmlBody = htmlBody.replace(/\{\{gif\}\}/g, "");
+        htmlBody = htmlBody.replace(/\{\{gif\}\}/gi, "");
       }
     }
 

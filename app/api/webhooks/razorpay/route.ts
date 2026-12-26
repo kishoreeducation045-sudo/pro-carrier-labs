@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { revalidatePath } from "next/cache";
 import crypto from "crypto";
 import { createAdminClient } from "@/lib/supabase/server";
@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
     const payload = JSON.parse(rawBody);
     const event: string = payload.event || "";
 
-    if (event !== "payment.captured" && event !== "order.paid") {
+    if (event !== "payment.captured") {
       return NextResponse.json({ received: true, ignored: event });
     }
 
@@ -45,14 +45,14 @@ export async function POST(request: NextRequest) {
 
     const adminSupabase = await createAdminClient();
 
-    // Idempotency: skip if /api/payments/verify already recorded this payment
-    const { data: existingTx } = await adminSupabase
+    // Idempotency: skip if /api/payments/verify or an earlier webhook already recorded this payment
+    const { data: existingRows } = await adminSupabase
       .from("transactions")
       .select("id")
       .eq("razorpay_payment_id", payment.id)
-      .maybeSingle();
+      .limit(1);
 
-    if (existingTx) {
+    if (existingRows && existingRows.length > 0) {
       return NextResponse.json({ received: true, alreadyProcessed: true });
     }
 
@@ -194,33 +194,39 @@ export async function POST(request: NextRequest) {
       console.warn("Webhook referral warning:", refErr);
     }
 
-    let smtpResult = { ok: false, detail: "Skipped" };
-    if (studentEmail) {
-      smtpResult = await sendWorkshopConfirmationEmailFromTemplate(adminSupabase, {
-        to: studentEmail,
-        studentName,
-        courseTitle: courseName,
-        amountPaid,
-        studentIdCode: studentCode,
-        referralCode: generatedReferralCode,
-      });
-    }
+    after(async () => {
+      try {
+        let smtpResult = { ok: false, detail: "Skipped" };
+        if (studentEmail) {
+          smtpResult = await sendWorkshopConfirmationEmailFromTemplate(adminSupabase, {
+            to: studentEmail,
+            studentName,
+            courseTitle: courseName,
+            amountPaid,
+            studentIdCode: studentCode,
+            referralCode: generatedReferralCode,
+          });
+        }
 
-    await appendToGoogleSheet({
-      event: "Payment Verified",
-      studentId: studentCode,
-      fullName: studentName,
-      email: studentEmail,
-      phone: studentPhone,
-      workshopTitle: courseName,
-      amountInr: amountPaid,
-      paymentStatus: "Paid",
-      orderId: payment.order_id || "",
-      paymentOrUtrId: String(utrId),
-      referralCode: generatedReferralCode,
-      mailStatus: smtpResult.ok
-        ? `Sent via SMTP (${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })})`
-        : smtpResult.detail,
+        await appendToGoogleSheet({
+          event: "Payment Verified",
+          studentId: studentCode,
+          fullName: studentName,
+          email: studentEmail,
+          phone: studentPhone,
+          workshopTitle: courseName,
+          amountInr: amountPaid,
+          paymentStatus: "Paid",
+          orderId: payment.order_id || "",
+          paymentOrUtrId: String(utrId),
+          referralCode: generatedReferralCode,
+          mailStatus: smtpResult.ok
+            ? `Sent via SMTP (${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })})`
+            : smtpResult.detail,
+        });
+      } catch (bgErr) {
+        console.warn("Webhook background email/sheet warning:", bgErr);
+      }
     });
 
     return NextResponse.json({ received: true, processed: payment.id });
