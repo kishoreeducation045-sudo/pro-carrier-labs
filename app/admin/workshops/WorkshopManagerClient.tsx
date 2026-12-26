@@ -625,7 +625,7 @@ export default function WorkshopManagerClient({
                   <select
                     value={editingWorkshop.difficulty_level}
                     onChange={(e) => setEditingWorkshop({ ...editingWorkshop, difficulty_level: e.target.value })}
-                    style={{ width: "100%", background: "#1f2937", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "var(--text-primary)" }}
+                    style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "var(--text-primary)" }}
                   >
                     <option value="Beginner">Beginner</option>
                     <option value="Intermediate">Intermediate</option>
@@ -640,7 +640,7 @@ export default function WorkshopManagerClient({
                   <select
                     value={editingWorkshop.status}
                     onChange={(e) => setEditingWorkshop({ ...editingWorkshop, status: e.target.value })}
-                    style={{ width: "100%", background: "#1f2937", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "var(--text-primary)" }}
+                    style={{ width: "100%", background: "var(--bg-surface-muted)", border: "1px solid var(--border-default)", borderRadius: 8, padding: "0.625rem 0.875rem", color: "var(--text-primary)" }}
                   >
                     <option value="published">Published (Visible on site)</option>
                     <option value="draft">Draft (Hidden)</option>
