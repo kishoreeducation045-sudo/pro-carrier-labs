@@ -7,17 +7,46 @@ export const revalidate = 0;
 export default async function AdminStudentsPage() {
   const adminSupabase = await createAdminClient();
 
-  // Fetch all transactions with profile details
-  const { data: transactions } = await adminSupabase
-    .from("transactions")
-    .select("*, courses(title)")
-    .order("created_at", { ascending: false });
+  // Fetch transactions, student profiles, and referral/coupon usages
+  const [{ data: transactions }, { data: profiles }, { data: usages }] = await Promise.all([
+    adminSupabase
+      .from("transactions")
+      .select("*, courses(title)")
+      .order("created_at", { ascending: false }),
+    adminSupabase
+      .from("student_profiles")
+      .select("*, users(email, full_name)")
+      .order("created_at", { ascending: false }),
+    adminSupabase
+      .from("referral_usages")
+      .select("payment_id, buyer_email, course_id, referral_code"),
+  ]);
 
-  // Fetch all student profiles
-  const { data: profiles } = await adminSupabase
-    .from("student_profiles")
-    .select("*, users(email, full_name)")
-    .order("created_at", { ascending: false });
+  const byPaymentId = new Map<string, string>();
+  const byEmailCourse = new Map<string, string>();
+  for (const u of usages || []) {
+    if (u.payment_id && u.referral_code) {
+      byPaymentId.set(String(u.payment_id), String(u.referral_code));
+    }
+    if (u.buyer_email && u.course_id && u.referral_code) {
+      byEmailCourse.set(
+        `${String(u.buyer_email).trim().toLowerCase()}::${String(u.course_id)}`,
+        String(u.referral_code)
+      );
+    }
+  }
+
+  const enrichedTransactions = (transactions || []).map((tx) => {
+    const emailKey = `${String(tx.student_email || "").trim().toLowerCase()}::${String(tx.course_id || "")}`;
+    const appliedCode =
+      (tx.razorpay_payment_id ? byPaymentId.get(String(tx.razorpay_payment_id)) : undefined) ||
+      byEmailCourse.get(emailKey) ||
+      "";
+    return {
+      ...tx,
+      applied_code: appliedCode,
+    };
+  });
 
   return (
     <div style={{ padding: "2.5rem 2rem", maxWidth: 1400, margin: "0 auto" }}>
@@ -34,7 +63,7 @@ export default async function AdminStudentsPage() {
       </div>
 
       <StudentTableClient
-        initialTransactions={transactions || []}
+        initialTransactions={enrichedTransactions}
         initialProfiles={profiles || []}
       />
     </div>

@@ -14,6 +14,7 @@ interface StudentTransaction {
   razorpay_utr_id?: string;
   razorpay_payment_id?: string;
   razorpay_order_id?: string;
+  applied_code?: string;
   created_at?: string;
   courses?: { title?: string } | null;
 }
@@ -44,6 +45,7 @@ export default function StudentTableClient({
       "City / Address",
       "Workshop",
       "Amount Paid (INR)",
+      "Coupon / Referral Code",
       "Status",
       "Razorpay Order ID",
       "Razorpay Payment / UTR ID",
@@ -61,6 +63,7 @@ export default function StudentTableClient({
       tx.student_address || "",
       tx.courses?.title || "AI Masterclass",
       tx.amount_inr ?? 0,
+      tx.applied_code || "",
       tx.status || "success",
       tx.razorpay_order_id || "",
       tx.razorpay_utr_id || tx.razorpay_payment_id || "",
@@ -263,8 +266,25 @@ export default function StudentTableClient({
                   </td>
 
                   {/* Amount */}
-                  <td style={{ padding: "1rem 1.25rem", fontWeight: 800, color: "#10b981" }}>
-                    ₹{tx.amount_inr}
+                  <td style={{ padding: "1rem 1.25rem", whiteSpace: "nowrap" }}>
+                    <div style={{ fontWeight: 800, color: "#10b981" }}>₹{tx.amount_inr}</div>
+                    {tx.applied_code ? (
+                      <div style={{ marginTop: 4 }}>
+                        <code
+                          style={{
+                            fontSize: "0.6875rem",
+                            fontWeight: 800,
+                            padding: "0.15rem 0.45rem",
+                            borderRadius: 6,
+                            background: "var(--accent-blue-soft)",
+                            border: "1px solid var(--accent-blue-border)",
+                            color: "var(--accent-blue-text)",
+                          }}
+                        >
+                          {tx.applied_code}
+                        </code>
+                      </div>
+                    ) : null}
                   </td>
 
                   {/* Date */}
