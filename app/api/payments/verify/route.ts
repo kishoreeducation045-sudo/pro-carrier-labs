@@ -283,6 +283,8 @@ export async function POST(request: NextRequest) {
       paymentStatus: "Paid",
       orderId: razorpay_order_id,
       paymentOrUtrId: paymentDetails.utrId || razorpay_payment_id,
+      referralCode: generatedReferralCode,
+      mailStatus: "Sending...",
     });
 
     // 7. Send confirmation email with student ID, draft context & WhatsApp link

@@ -123,6 +123,8 @@ export async function POST(request: NextRequest) {
           paymentStatus: "Paid",
           orderId: "",
           paymentOrUtrId: String(existingTx.razorpay_utr_id || paymentId),
+          referralCode: refCode,
+          mailStatus: "Sending...",
         }),
         sendEmailViaAppsScript({
           to: targetEmail,
@@ -372,6 +374,8 @@ export async function POST(request: NextRequest) {
       paymentStatus: "Paid",
       orderId: payment.order_id || "",
       paymentOrUtrId: String(utrId),
+      referralCode: generatedReferralCode,
+      mailStatus: "Sending...",
     });
 
     let emailNote = "No student email found on payment.";

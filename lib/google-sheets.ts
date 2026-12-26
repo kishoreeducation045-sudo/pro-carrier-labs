@@ -11,6 +11,8 @@ export interface SheetEnrollmentRow {
   paymentStatus: string;
   orderId?: string;
   paymentOrUtrId?: string;
+  referralCode?: string;
+  mailStatus?: string;
 }
 
 export async function appendToGoogleSheet(row: SheetEnrollmentRow): Promise<EmailDispatchResult> {

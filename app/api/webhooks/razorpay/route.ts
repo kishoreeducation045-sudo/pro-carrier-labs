@@ -204,6 +204,8 @@ export async function POST(request: NextRequest) {
       paymentStatus: "Paid",
       orderId: payment.order_id || "",
       paymentOrUtrId: String(utrId),
+      referralCode: generatedReferralCode,
+      mailStatus: "Sending...",
     });
 
     if (studentEmail) {
