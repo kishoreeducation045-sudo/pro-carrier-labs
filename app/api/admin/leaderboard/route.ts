@@ -100,13 +100,20 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = await request.json();
+    const codeType = body.codeType === "coupon" ? "coupon" : "referral";
     const code = String(body.code || "")
       .trim()
       .toUpperCase()
       .replace(/\s+/g, "");
-    const ownerName = String(body.owner_name || "").trim();
-    const ownerEmail = String(body.owner_email || "").trim().toLowerCase();
-    const ownerPhone = String(body.owner_phone || "").trim();
+    const ownerName =
+      codeType === "coupon"
+        ? "Platform Coupon"
+        : String(body.owner_name || "").trim();
+    const ownerEmail =
+      codeType === "coupon"
+        ? `coupon+${code.toLowerCase()}@procareerlabs.internal`
+        : String(body.owner_email || "").trim().toLowerCase();
+    const ownerPhone = codeType === "coupon" ? "" : String(body.owner_phone || "").trim();
     const offerNote = String(body.offer_note || "").trim();
 
     const rawDiscount = body.discount_inr;
@@ -117,12 +124,17 @@ export async function POST(request: NextRequest) {
 
     const rawCommission = body.commission_inr;
     const commissionInr =
-      rawCommission !== undefined && rawCommission !== null && String(rawCommission).trim() !== ""
-        ? Math.max(0, Math.round(Number(rawCommission)))
-        : null;
+      codeType === "coupon"
+        ? 0
+        : rawCommission !== undefined && rawCommission !== null && String(rawCommission).trim() !== ""
+          ? Math.max(0, Math.round(Number(rawCommission)))
+          : null;
 
     if (!code) {
-      return NextResponse.json({ error: "Referral code is required." }, { status: 400 });
+      return NextResponse.json(
+        { error: codeType === "coupon" ? "Coupon code is required." : "Referral code is required." },
+        { status: 400 }
+      );
     }
     if (code === "LAUNCH10") {
       return NextResponse.json(
@@ -130,10 +142,13 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
-    if (!ownerName) {
+    if (codeType === "coupon" && discountInr === null) {
+      return NextResponse.json({ error: "Discount amount (₹) is required for coupon codes." }, { status: 400 });
+    }
+    if (codeType === "referral" && !ownerName) {
       return NextResponse.json({ error: "Owner name is required." }, { status: 400 });
     }
-    if (!ownerEmail || !ownerEmail.includes("@")) {
+    if (codeType === "referral" && (!ownerEmail || !ownerEmail.includes("@"))) {
       return NextResponse.json({ error: "Valid owner email is required." }, { status: 400 });
     }
     if (discountInr !== null && Number.isNaN(discountInr)) {

@@ -48,6 +48,7 @@ async function getHomeData() {
         .from("referral_codes")
         .select("owner_name, referrals_count")
         .gt("referrals_count", 0)
+        .not("owner_email", "like", "%@procareerlabs.internal")
         .order("referrals_count", { ascending: false })
         .order("created_at", { ascending: true })
         .limit(15);

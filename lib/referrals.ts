@@ -192,14 +192,17 @@ export async function recordReferralUsageAndCredit(
       owner = data;
     }
 
-    if (owner && owner.owner_email !== cleanBuyerEmail) {
-      referrerEmail = owner.owner_email;
-      referrerId = owner.id;
-      currentCount = Number(owner.referrals_count || 0);
-      if (owner.commission_inr !== null && owner.commission_inr !== undefined) {
-        commissionInr = Number(owner.commission_inr);
-      }
+    if (owner) {
       offerNote = owner.offer_note || "";
+      const isPlatformCoupon = owner.owner_email.endsWith("@procareerlabs.internal");
+      if (!isPlatformCoupon && owner.owner_email !== cleanBuyerEmail) {
+        referrerEmail = owner.owner_email;
+        referrerId = owner.id;
+        currentCount = Number(owner.referrals_count || 0);
+        if (owner.commission_inr !== null && owner.commission_inr !== undefined) {
+          commissionInr = Number(owner.commission_inr);
+        }
+      }
     }
   }
 

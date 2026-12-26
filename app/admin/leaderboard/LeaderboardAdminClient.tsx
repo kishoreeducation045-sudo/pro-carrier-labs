@@ -63,6 +63,7 @@ export default function LeaderboardAdminClient({
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [creating, setCreating] = useState(false);
   const [createError, setCreateError] = useState("");
+  const [codeType, setCodeType] = useState<"referral" | "coupon">("referral");
   const [newCodeForm, setNewCodeForm] = useState({
     code: "",
     owner_name: "",
@@ -150,7 +151,7 @@ export default function LeaderboardAdminClient({
       const res = await fetch("/api/admin/leaderboard", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(newCodeForm),
+        body: JSON.stringify({ ...newCodeForm, codeType }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to create referral code");
@@ -380,175 +381,311 @@ export default function LeaderboardAdminClient({
             marginBottom: "1.5rem",
           }}
         >
-          <div style={{ marginBottom: "1rem" }}>
-            <h3 style={{ fontSize: "1rem", fontWeight: 800, margin: "0 0 0.25rem", color: "var(--text-primary)" }}>
-              Create New Referral Code
-            </h3>
-            <p style={{ fontSize: "0.8125rem", color: "var(--text-secondary)", margin: 0 }}>
-              Stored directly in the referral system and immediately valid at checkout. Custom offer &amp; benefits appear only in Admin &rarr; Full Leaderboard &amp; Referral Details.
-            </p>
-          </div>
-
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "0.875rem", marginBottom: "1rem" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem", flexWrap: "wrap", marginBottom: "1rem" }}>
             <div>
-              <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.3rem" }}>
-                Referral Code *
-              </label>
-              <input
-                type="text"
-                required
-                value={newCodeForm.code}
-                onChange={(e) =>
-                  setNewCodeForm((prev) => ({
-                    ...prev,
-                    code: e.target.value.toUpperCase().replace(/\s+/g, ""),
-                  }))
-                }
-                placeholder="e.g. CAMPUS10 or KIS-LAUNCH10"
-                style={{
-                  width: "100%",
-                  background: "var(--bg-surface-muted)",
-                  border: "1px solid var(--border-default)",
-                  borderRadius: 10,
-                  padding: "0.65rem 0.875rem",
-                  color: "var(--text-primary)",
-                  fontSize: "0.875rem",
-                  fontWeight: 700,
-                  textTransform: "uppercase",
-                }}
-              />
+              <h3 style={{ fontSize: "1rem", fontWeight: 800, margin: "0 0 0.25rem", color: "var(--text-primary)" }}>
+                {codeType === "coupon" ? "Create New Coupon Code" : "Create New Referral Code"}
+              </h3>
+              <p style={{ fontSize: "0.8125rem", color: "var(--text-secondary)", margin: 0 }}>
+                {codeType === "coupon"
+                  ? "Discount-only coupon code (no referrer commission). Custom offer & benefits appear only in Admin → Full Leaderboard & Referral Details."
+                  : "Stored directly in the referral system and immediately valid at checkout. Custom offer & benefits appear only in Admin → Full Leaderboard & Referral Details."}
+              </p>
             </div>
 
-            <div>
-              <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.3rem" }}>
-                Owner Name *
-              </label>
-              <input
-                type="text"
-                required
-                value={newCodeForm.owner_name}
-                onChange={(e) => setNewCodeForm((prev) => ({ ...prev, owner_name: e.target.value }))}
-                placeholder="e.g. Rahul Sharma"
-                style={{
-                  width: "100%",
-                  background: "var(--bg-surface-muted)",
-                  border: "1px solid var(--border-default)",
-                  borderRadius: 10,
-                  padding: "0.65rem 0.875rem",
-                  color: "var(--text-primary)",
-                  fontSize: "0.875rem",
-                }}
-              />
-            </div>
-
-            <div>
-              <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.3rem" }}>
-                Owner Email *
-              </label>
-              <input
-                type="email"
-                required
-                value={newCodeForm.owner_email}
-                onChange={(e) => setNewCodeForm((prev) => ({ ...prev, owner_email: e.target.value }))}
-                placeholder="e.g. rahul@gmail.com"
-                style={{
-                  width: "100%",
-                  background: "var(--bg-surface-muted)",
-                  border: "1px solid var(--border-default)",
-                  borderRadius: 10,
-                  padding: "0.65rem 0.875rem",
-                  color: "var(--text-primary)",
-                  fontSize: "0.875rem",
-                }}
-              />
-            </div>
-
-            <div>
-              <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.3rem" }}>
-                Owner Phone (Optional)
-              </label>
-              <input
-                type="tel"
-                value={newCodeForm.owner_phone}
-                onChange={(e) => setNewCodeForm((prev) => ({ ...prev, owner_phone: e.target.value }))}
-                placeholder="e.g. 9876543210"
-                style={{
-                  width: "100%",
-                  background: "var(--bg-surface-muted)",
-                  border: "1px solid var(--border-default)",
-                  borderRadius: 10,
-                  padding: "0.65rem 0.875rem",
-                  color: "var(--text-primary)",
-                  fontSize: "0.875rem",
-                }}
-              />
-            </div>
-
-            <div>
-              <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.3rem" }}>
-                Custom Discount (₹ Off, Optional)
-              </label>
-              <input
-                type="number"
-                min="0"
-                value={newCodeForm.discount_inr}
-                onChange={(e) => setNewCodeForm((prev) => ({ ...prev, discount_inr: e.target.value }))}
-                placeholder="Blank = 10% off"
-                style={{
-                  width: "100%",
-                  background: "var(--bg-surface-muted)",
-                  border: "1px solid var(--border-default)",
-                  borderRadius: 10,
-                  padding: "0.65rem 0.875rem",
-                  color: "var(--text-primary)",
-                  fontSize: "0.875rem",
-                }}
-              />
-            </div>
-
-            <div>
-              <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.3rem" }}>
-                Referrer Commission (₹, Optional)
-              </label>
-              <input
-                type="number"
-                min="0"
-                value={newCodeForm.commission_inr}
-                onChange={(e) => setNewCodeForm((prev) => ({ ...prev, commission_inr: e.target.value }))}
-                placeholder="Blank = ₹20"
-                style={{
-                  width: "100%",
-                  background: "var(--bg-surface-muted)",
-                  border: "1px solid var(--border-default)",
-                  borderRadius: 10,
-                  padding: "0.65rem 0.875rem",
-                  color: "var(--text-primary)",
-                  fontSize: "0.875rem",
-                }}
-              />
-            </div>
-          </div>
-
-          <div style={{ marginBottom: "1rem" }}>
-            <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.3rem" }}>
-              Offer &amp; Referrer Benefits Note (Admin Only — Optional)
-            </label>
-            <input
-              type="text"
-              value={newCodeForm.offer_note}
-              onChange={(e) => setNewCodeForm((prev) => ({ ...prev, offer_note: e.target.value }))}
-              placeholder="e.g. ₹25 off for student + ₹30 commission + campus ambassador perk"
+            {/* Toggle Switch: Referral Code vs Coupon Code */}
+            <div
+              role="group"
+              aria-label="Code type toggle"
               style={{
-                width: "100%",
+                display: "inline-flex",
                 background: "var(--bg-surface-muted)",
                 border: "1px solid var(--border-default)",
                 borderRadius: 10,
-                padding: "0.65rem 0.875rem",
-                color: "var(--text-primary)",
-                fontSize: "0.875rem",
+                padding: 3,
+                gap: 4,
               }}
-            />
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  setCodeType("referral");
+                  setCreateError("");
+                }}
+                style={{
+                  padding: "0.45rem 0.875rem",
+                  borderRadius: 8,
+                  border: "none",
+                  fontSize: "0.8125rem",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                  background: codeType === "referral" ? "#1e6fff" : "transparent",
+                  color: codeType === "referral" ? "#ffffff" : "var(--text-secondary)",
+                }}
+              >
+                Referral Code
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setCodeType("coupon");
+                  setCreateError("");
+                }}
+                style={{
+                  padding: "0.45rem 0.875rem",
+                  borderRadius: 8,
+                  border: "none",
+                  fontSize: "0.8125rem",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                  background: codeType === "coupon" ? "#1e6fff" : "transparent",
+                  color: codeType === "coupon" ? "#ffffff" : "var(--text-secondary)",
+                }}
+              >
+                Coupon Code
+              </button>
+            </div>
           </div>
+
+          {codeType === "coupon" ? (
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "0.875rem", marginBottom: "1rem" }}>
+              <div>
+                <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.3rem" }}>
+                  Coupon Code *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={newCodeForm.code}
+                  onChange={(e) =>
+                    setNewCodeForm((prev) => ({
+                      ...prev,
+                      code: e.target.value.toUpperCase().replace(/\s+/g, ""),
+                    }))
+                  }
+                  placeholder="e.g. SAVE20 or FESTIVE50"
+                  style={{
+                    width: "100%",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
+                    borderRadius: 10,
+                    padding: "0.65rem 0.875rem",
+                    color: "var(--text-primary)",
+                    fontSize: "0.875rem",
+                    fontWeight: 700,
+                    textTransform: "uppercase",
+                  }}
+                />
+              </div>
+
+              <div>
+                <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.3rem" }}>
+                  Discount Amount (₹ Off, 0 or more) *
+                </label>
+                <input
+                  type="number"
+                  min="0"
+                  required
+                  value={newCodeForm.discount_inr}
+                  onChange={(e) => setNewCodeForm((prev) => ({ ...prev, discount_inr: e.target.value }))}
+                  placeholder="e.g. 0, 20, 50"
+                  style={{
+                    width: "100%",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
+                    borderRadius: 10,
+                    padding: "0.65rem 0.875rem",
+                    color: "var(--text-primary)",
+                    fontSize: "0.875rem",
+                  }}
+                />
+              </div>
+
+              <div style={{ gridColumn: "1 / -1" }}>
+                <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.3rem" }}>
+                  Offer &amp; Referrer Benefits Note (Admin Only — Optional)
+                </label>
+                <input
+                  type="text"
+                  value={newCodeForm.offer_note}
+                  onChange={(e) => setNewCodeForm((prev) => ({ ...prev, offer_note: e.target.value }))}
+                  placeholder="e.g. ₹50 off promo campaign for webinar attendees"
+                  style={{
+                    width: "100%",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
+                    borderRadius: 10,
+                    padding: "0.65rem 0.875rem",
+                    color: "var(--text-primary)",
+                    fontSize: "0.875rem",
+                  }}
+                />
+              </div>
+            </div>
+          ) : (
+            <>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "0.875rem", marginBottom: "1rem" }}>
+                <div>
+                  <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.3rem" }}>
+                    Referral Code *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={newCodeForm.code}
+                    onChange={(e) =>
+                      setNewCodeForm((prev) => ({
+                        ...prev,
+                        code: e.target.value.toUpperCase().replace(/\s+/g, ""),
+                      }))
+                    }
+                    placeholder="e.g. CAMPUS10 or KIS-LAUNCH10"
+                    style={{
+                      width: "100%",
+                      background: "var(--bg-surface-muted)",
+                      border: "1px solid var(--border-default)",
+                      borderRadius: 10,
+                      padding: "0.65rem 0.875rem",
+                      color: "var(--text-primary)",
+                      fontSize: "0.875rem",
+                      fontWeight: 700,
+                      textTransform: "uppercase",
+                    }}
+                  />
+                </div>
+
+                <div>
+                  <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.3rem" }}>
+                    Owner Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={newCodeForm.owner_name}
+                    onChange={(e) => setNewCodeForm((prev) => ({ ...prev, owner_name: e.target.value }))}
+                    placeholder="e.g. Rahul Sharma"
+                    style={{
+                      width: "100%",
+                      background: "var(--bg-surface-muted)",
+                      border: "1px solid var(--border-default)",
+                      borderRadius: 10,
+                      padding: "0.65rem 0.875rem",
+                      color: "var(--text-primary)",
+                      fontSize: "0.875rem",
+                    }}
+                  />
+                </div>
+
+                <div>
+                  <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.3rem" }}>
+                    Owner Email *
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={newCodeForm.owner_email}
+                    onChange={(e) => setNewCodeForm((prev) => ({ ...prev, owner_email: e.target.value }))}
+                    placeholder="e.g. rahul@gmail.com"
+                    style={{
+                      width: "100%",
+                      background: "var(--bg-surface-muted)",
+                      border: "1px solid var(--border-default)",
+                      borderRadius: 10,
+                      padding: "0.65rem 0.875rem",
+                      color: "var(--text-primary)",
+                      fontSize: "0.875rem",
+                    }}
+                  />
+                </div>
+
+                <div>
+                  <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.3rem" }}>
+                    Owner Phone (Optional)
+                  </label>
+                  <input
+                    type="tel"
+                    value={newCodeForm.owner_phone}
+                    onChange={(e) => setNewCodeForm((prev) => ({ ...prev, owner_phone: e.target.value }))}
+                    placeholder="e.g. 9876543210"
+                    style={{
+                      width: "100%",
+                      background: "var(--bg-surface-muted)",
+                      border: "1px solid var(--border-default)",
+                      borderRadius: 10,
+                      padding: "0.65rem 0.875rem",
+                      color: "var(--text-primary)",
+                      fontSize: "0.875rem",
+                    }}
+                  />
+                </div>
+
+                <div>
+                  <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.3rem" }}>
+                    Custom Discount (₹ Off, Optional)
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    value={newCodeForm.discount_inr}
+                    onChange={(e) => setNewCodeForm((prev) => ({ ...prev, discount_inr: e.target.value }))}
+                    placeholder="Blank = 10% off"
+                    style={{
+                      width: "100%",
+                      background: "var(--bg-surface-muted)",
+                      border: "1px solid var(--border-default)",
+                      borderRadius: 10,
+                      padding: "0.65rem 0.875rem",
+                      color: "var(--text-primary)",
+                      fontSize: "0.875rem",
+                    }}
+                  />
+                </div>
+
+                <div>
+                  <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.3rem" }}>
+                    Referrer Commission (₹, Optional)
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    value={newCodeForm.commission_inr}
+                    onChange={(e) => setNewCodeForm((prev) => ({ ...prev, commission_inr: e.target.value }))}
+                    placeholder="Blank = ₹20"
+                    style={{
+                      width: "100%",
+                      background: "var(--bg-surface-muted)",
+                      border: "1px solid var(--border-default)",
+                      borderRadius: 10,
+                      padding: "0.65rem 0.875rem",
+                      color: "var(--text-primary)",
+                      fontSize: "0.875rem",
+                    }}
+                  />
+                </div>
+              </div>
+
+              <div style={{ marginBottom: "1rem" }}>
+                <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.3rem" }}>
+                  Offer &amp; Referrer Benefits Note (Admin Only — Optional)
+                </label>
+                <input
+                  type="text"
+                  value={newCodeForm.offer_note}
+                  onChange={(e) => setNewCodeForm((prev) => ({ ...prev, offer_note: e.target.value }))}
+                  placeholder="e.g. ₹25 off for student + ₹30 commission + campus ambassador perk"
+                  style={{
+                    width: "100%",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
+                    borderRadius: 10,
+                    padding: "0.65rem 0.875rem",
+                    color: "var(--text-primary)",
+                    fontSize: "0.875rem",
+                  }}
+                />
+              </div>
+            </>
+          )}
 
           {createError && (
             <p style={{ margin: "0 0 0.75rem", fontSize: "0.8125rem", color: "#ef4444", fontWeight: 600 }}>
@@ -624,6 +761,7 @@ export default function LeaderboardAdminClient({
                 </tr>
               ) : (
                 filteredCodes.map((c, idx) => {
+                  const isPlatformCoupon = c.owner_email.endsWith("@procareerlabs.internal");
                   const perRefComm = c.commission_inr ?? 20;
                   const totalEarned = c.referrals_count * perRefComm;
                   const pendingCount = Math.max(0, c.referrals_count - (c.commission_paid_count || 0));
@@ -633,24 +771,47 @@ export default function LeaderboardAdminClient({
                     <tr key={c.id}>
                       <td style={{ fontWeight: 700, color: "var(--text-primary)" }}>#{idx + 1}</td>
                       <td>
-                        <code
-                          style={{
-                            background: "var(--accent-blue-soft)",
-                            border: "1px solid var(--accent-blue-border)",
-                            color: "var(--accent-blue-text)",
-                            padding: "0.25rem 0.6rem",
-                            borderRadius: 6,
-                            fontWeight: 800,
-                            fontSize: "0.8125rem",
-                          }}
-                        >
-                          {c.code}
-                        </code>
+                        <div style={{ display: "flex", alignItems: "center", gap: "0.4rem", flexWrap: "wrap" }}>
+                          <code
+                            style={{
+                              background: isPlatformCoupon ? "var(--accent-gold-soft)" : "var(--accent-blue-soft)",
+                              border: isPlatformCoupon ? "1px solid var(--accent-gold-border)" : "1px solid var(--accent-blue-border)",
+                              color: isPlatformCoupon ? "var(--accent-gold)" : "var(--accent-blue-text)",
+                              padding: "0.25rem 0.6rem",
+                              borderRadius: 6,
+                              fontWeight: 800,
+                              fontSize: "0.8125rem",
+                            }}
+                          >
+                            {c.code}
+                          </code>
+                          {isPlatformCoupon && (
+                            <span
+                              style={{
+                                fontSize: "0.65rem",
+                                fontWeight: 800,
+                                padding: "0.15rem 0.45rem",
+                                borderRadius: 9999,
+                                background: "var(--accent-gold-soft)",
+                                color: "var(--accent-gold)",
+                                border: "1px solid var(--accent-gold-border)",
+                              }}
+                            >
+                              COUPON · ₹{c.discount_inr ?? 0} OFF
+                            </span>
+                          )}
+                        </div>
                       </td>
                       <td>
                         <div style={{ fontWeight: 700, color: "var(--text-primary)" }}>{c.owner_name}</div>
                         <div style={{ fontSize: "0.75rem", color: "var(--text-secondary)", display: "flex", alignItems: "center", gap: "0.3rem" }}>
-                          <Mail size={12} /> {c.owner_email}
+                          {isPlatformCoupon ? (
+                            <span>Admin Promo Coupon</span>
+                          ) : (
+                            <>
+                              <Mail size={12} /> {c.owner_email}
+                            </>
+                          )}
                         </div>
                       </td>
                       <td>
