@@ -135,17 +135,22 @@ export async function POST(
         appliedCoupon = MASTER_COUPON;
         finalPrice = calculateDiscountedPrice(originalPrice);
       } else {
-        let refOwner: { code: string; owner_email: string; discount_inr?: number | null } | null = null;
+        let refOwner: {
+          code: string;
+          owner_email: string;
+          discount_inr?: number | null;
+          max_uses?: number | null;
+        } | null = null;
         const { data, error: refErr } = await adminSupabase
           .from("referral_codes")
-          .select("code, owner_email, discount_inr")
+          .select("code, owner_email, discount_inr, max_uses")
           .eq("code", rawCoupon)
           .maybeSingle();
 
         if (refErr && /column|schema cache/i.test(refErr.message || "")) {
           const fallback = await adminSupabase
             .from("referral_codes")
-            .select("code, owner_email")
+            .select("code, owner_email, discount_inr")
             .eq("code", rawCoupon)
             .maybeSingle();
           refOwner = fallback.data;
@@ -164,6 +169,18 @@ export async function POST(
             { error: "You cannot apply your own referral code." },
             { status: 400 }
           );
+        }
+        if (refOwner.max_uses !== null && refOwner.max_uses !== undefined) {
+          const { count } = await adminSupabase
+            .from("referral_usages")
+            .select("id", { count: "exact", head: true })
+            .eq("referral_code", rawCoupon);
+          if ((count ?? 0) >= Number(refOwner.max_uses)) {
+            return NextResponse.json(
+              { error: "This coupon code has expired (usage limit reached)." },
+              { status: 400 }
+            );
+          }
         }
         appliedCoupon = refOwner.code;
         finalPrice = calculateDiscountedPrice(originalPrice, refOwner.discount_inr);

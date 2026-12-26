@@ -4,6 +4,7 @@
 alter table public.referral_codes
   add column if not exists discount_inr integer,
   add column if not exists commission_inr integer,
+  add column if not exists max_uses integer,
   add column if not exists offer_note text not null default '';
 
 alter table public.referral_usages

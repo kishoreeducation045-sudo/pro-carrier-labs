@@ -24,6 +24,7 @@ export interface ReferralCodeRow {
   commission_paid_count: number;
   discount_inr?: number | null;
   commission_inr?: number | null;
+  max_uses?: number | null;
   offer_note?: string;
   created_at: string;
 }
@@ -71,8 +72,17 @@ export default function LeaderboardAdminClient({
     owner_phone: "",
     discount_inr: "",
     commission_inr: "",
+    max_uses: "",
     offer_note: "",
   });
+
+  const usageCountByCode = useMemo(() => {
+    const counts = new Map<string, number>();
+    initialUsages.forEach((u) => {
+      counts.set(u.referral_code, (counts.get(u.referral_code) || 0) + 1);
+    });
+    return counts;
+  }, [initialUsages]);
 
   const codeLookup = useMemo(() => {
     const map = new Map<string, ReferralCodeRow>();
@@ -164,6 +174,7 @@ export default function LeaderboardAdminClient({
         owner_phone: "",
         discount_inr: "",
         commission_inr: "",
+        max_uses: "",
         offer_note: "",
       });
       setShowCreateForm(false);
@@ -501,6 +512,28 @@ export default function LeaderboardAdminClient({
                 />
               </div>
 
+              <div>
+                <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.3rem" }}>
+                  Max Uses (Optional)
+                </label>
+                <input
+                  type="number"
+                  min="1"
+                  value={newCodeForm.max_uses}
+                  onChange={(e) => setNewCodeForm((prev) => ({ ...prev, max_uses: e.target.value }))}
+                  placeholder="Blank = Unlimited"
+                  style={{
+                    width: "100%",
+                    background: "var(--bg-surface-muted)",
+                    border: "1px solid var(--border-default)",
+                    borderRadius: 10,
+                    padding: "0.65rem 0.875rem",
+                    color: "var(--text-primary)",
+                    fontSize: "0.875rem",
+                  }}
+                />
+              </div>
+
               <div style={{ gridColumn: "1 / -1" }}>
                 <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.3rem" }}>
                   Offer &amp; Referrer Benefits Note (Admin Only — Optional)
@@ -762,6 +795,11 @@ export default function LeaderboardAdminClient({
               ) : (
                 filteredCodes.map((c, idx) => {
                   const isPlatformCoupon = c.owner_email.endsWith("@procareerlabs.internal");
+                  const usedCount = usageCountByCode.get(c.code) || 0;
+                  const isExpired =
+                    c.max_uses !== null &&
+                    c.max_uses !== undefined &&
+                    usedCount >= Number(c.max_uses);
                   const perRefComm = c.commission_inr ?? 20;
                   const totalEarned = c.referrals_count * perRefComm;
                   const pendingCount = Math.max(0, c.referrals_count - (c.commission_paid_count || 0));
@@ -798,6 +836,21 @@ export default function LeaderboardAdminClient({
                               }}
                             >
                               COUPON · ₹{c.discount_inr ?? 0} OFF
+                            </span>
+                          )}
+                          {c.max_uses !== null && c.max_uses !== undefined && (
+                            <span
+                              style={{
+                                fontSize: "0.65rem",
+                                fontWeight: 800,
+                                padding: "0.15rem 0.45rem",
+                                borderRadius: 9999,
+                                background: isExpired ? "rgba(239, 68, 68, 0.14)" : "var(--bg-surface-muted)",
+                                color: isExpired ? "#ef4444" : "var(--text-secondary)",
+                                border: isExpired ? "1px solid rgba(239, 68, 68, 0.35)" : "1px solid var(--border-default)",
+                              }}
+                            >
+                              {isExpired ? `EXPIRED (${usedCount}/${c.max_uses})` : `${usedCount}/${c.max_uses} uses`}
                             </span>
                           )}
                         </div>

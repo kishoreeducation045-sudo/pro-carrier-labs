@@ -130,6 +130,12 @@ export async function POST(request: NextRequest) {
           ? Math.max(0, Math.round(Number(rawCommission)))
           : null;
 
+    const rawMaxUses = body.max_uses;
+    const maxUses =
+      rawMaxUses !== undefined && rawMaxUses !== null && String(rawMaxUses).trim() !== ""
+        ? Math.max(1, Math.round(Number(rawMaxUses)))
+        : null;
+
     if (!code) {
       return NextResponse.json(
         { error: codeType === "coupon" ? "Coupon code is required." : "Referral code is required." },
@@ -157,6 +163,9 @@ export async function POST(request: NextRequest) {
     if (commissionInr !== null && Number.isNaN(commissionInr)) {
       return NextResponse.json({ error: "Custom commission must be a valid number." }, { status: 400 });
     }
+    if (maxUses !== null && Number.isNaN(maxUses)) {
+      return NextResponse.json({ error: "Max uses must be a valid number (1 or more)." }, { status: 400 });
+    }
 
     const [{ data: existingCode }, { data: existingOwner }] = await Promise.all([
       auth.adminSupabase.from("referral_codes").select("id").eq("code", code).maybeSingle(),
@@ -182,6 +191,7 @@ export async function POST(request: NextRequest) {
       commission_paid_count: 0,
       discount_inr: discountInr,
       commission_inr: commissionInr,
+      max_uses: maxUses,
       offer_note: offerNote,
     };
 
@@ -192,11 +202,11 @@ export async function POST(request: NextRequest) {
       .single();
 
     if (insertErr && /column|schema cache/i.test(insertErr.message || "")) {
-      if (discountInr !== null || commissionInr !== null || offerNote) {
+      if (discountInr !== null || commissionInr !== null || maxUses !== null || offerNote) {
         return NextResponse.json(
           {
             error:
-              "Custom discount/commission columns are missing in Supabase. Please run supabase/migrations/referral_custom_offers.sql in Supabase SQL Editor first.",
+              "New coupon columns (such as max_uses) are missing in Supabase. Please run: alter table public.referral_codes add column if not exists max_uses integer;",
           },
           { status: 400 }
         );
