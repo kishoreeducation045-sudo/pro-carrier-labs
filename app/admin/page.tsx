@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/server";
+import ReconcilePaymentBox from "./ReconcilePaymentBox";
 import {
   IndianRupee,
   Users,
@@ -46,11 +47,11 @@ export default async function AdminDashboardPage() {
     .single();
 
   const totalRevenue = (allTransactions || [])
-    .filter((tx: any) => tx.status === "success")
-    .reduce((acc: number, curr: any) => acc + (Number(curr.amount_inr) || 0), 0);
+    .filter((tx: { status: string; amount_inr: number | string }) => tx.status === "success")
+    .reduce((acc: number, curr: { amount_inr: number | string }) => acc + (Number(curr.amount_inr) || 0), 0);
 
   const totalSuccessfulOrders = (allTransactions || []).filter(
-    (tx: any) => tx.status === "success"
+    (tx: { status: string }) => tx.status === "success"
   ).length;
 
   return (
@@ -286,7 +287,16 @@ export default async function AdminDashboardPage() {
                 </tr>
               </thead>
               <tbody>
-                {transactions.map((tx: any) => (
+                {transactions.map((tx: {
+                  id: string;
+                  student_name?: string;
+                  student_email?: string;
+                  student_id_code?: string;
+                  razorpay_utr_id?: string;
+                  amount_inr: number | string;
+                  created_at: string;
+                  status: string;
+                }) => (
                   <tr key={tx.id} style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.04)" }}>
                     <td style={{ padding: "1rem 1.25rem" }}>
                       <div style={{ fontWeight: 700, color: "var(--text-primary)" }}>{tx.student_name || "Learner"}</div>
@@ -315,6 +325,7 @@ export default async function AdminDashboardPage() {
             </table>
           )}
         </div>
+        <ReconcilePaymentBox />
       </div>
     </div>
   );
